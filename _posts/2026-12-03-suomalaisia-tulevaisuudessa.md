@@ -12,7 +12,19 @@ tags:
 
 Kirjoituksessa arvioidaan sitä, miten suomalaisten määrä kehittyy jatkossa. Hurjimmissa ennusteissa kerrotaan, että suomalaiset ovat kuolemassa sukupuuttoon. Syntyvyyden lasku vähentää väestön määrää Suomessa. Suomalaistaustaisten määrä alenee, mutta jos maahanmuutto säilyy kohtuullisena, myös suomalaistaustaiset säilyvät jatkossakin merkittävänä joukkona. Suomalaiset eivät ole kuolemassa sukupuuttoon.
 
-1 Suomalaisten syntyvyys on edelleen matala
+1 Väestöpyramidi
+===
+
+Väestön ikärakennetta kuvataan usein väestöpyramidilla, joka näyttää sekä miesten että naisten lukumäärän ikäluokittain. Kun nuorempia on enemmän kuin vanhempia, saadaan pyramidi järjestämällä
+lukumäärät niin että ylhäältä on vanhimmat ja alhaalla nuorimmat. 
+
+![Väestöennuste ikärakenne](/images/demog/2026/pyramid_anim.gif)<br>
+_Kuvio 2. Suomessa asuvien ikärakenteen ennuste._
+
+Suomessa ikärakenne painottuu ikääntyneisiin matalasta syntyvyydestä johtuen. Toisaalta nettomaahanmuutto kasvattaa varsinkin 20-40 vuotiaiden määrää. Tällöin pyramidista muotoutuu tötterö, jossa
+nuoria onkin vähän (Kuvio 6).
+
+2 Suomalaisten syntyvyys on edelleen matala
 ===
 
 Väestö määrä ja rakenne muuttuvat hitaasti. Syntyvyyden muutos vaikuttaa hitaasti mutta vääjäämättömästi. Samoin nettomaahanmuutto muokkaa väestön määrää ja rakennetta, ja sen määrä on vaihdellut nopeasti viime vuosina. Kuolleisuus on toisaalta pienentynyt pikkuhiljaa, mikä kasvattaa väestön määrää. Näiden tekijöiden seurauksena väestöennusteiden pitkän aikavälin ennusteet väestön määrästä ovat muuttuneet aiemmasta.
@@ -25,15 +37,6 @@ _Kuvio 1. Kokonaishedelmällisyysluku Suomessa vuosina 1990-2026. Vuoden 2026 lu
 
 Huolimatta laskeneesta syntyvyydestä, väestön määrän arvioidaan nettomaahanmuuton ansiosta ensin hieman kasvavan ja sitten pysyvän aikalailla samana lähellä 6 miljoonaa (Kuvio 2). 
 
-Väestön ikärakennetta kuvataan usein väestöpyramidilla, joka näyttää sekä miesten että naisten lukumäärän ikäluokittain. Kun nuorempia on enemmän kuin vanhempia, saadaan pyramidi järjestämällä
-lukumäärät niin että ylhäältä on vanhimmat ja alhaalla nuorimmat. 
-
-![Väestöennuste ikärakenne](/images/demog/2026/pyramid_anim.gif)<br>
-_Kuvio 2. Suomessa asuvien ikärakenteen ennuste._
-
-Suomessa ikärakenne painottuu ikääntyneisiin matalasta syntyvyydestä johtuen. Toisaalta nettomaahanmuutto kasvattaa varsinkin 20-30 vuotiaiden miesten määrää. Tällöin pyramidista muotoutuu tötterö, jossa
-nuoria onkin vähän (Kuvio 6).
-
 ![Väestöennuste kokonaismäärä](/images/demog/2026/basepop.png)<br>
 _Kuvio 3. Suomessa asuvien kokonaismäärä._
 
@@ -42,7 +45,7 @@ Syntyneiden määrän on ylittänyt nettomaahanmuuton kaikkina vuosina paitsi vu
 ![Väestöennuste maahanmuutto](/images/demog/2026/migration.png)<br>
 _Kuvio 4. Syntyneiden lukumäärä ja nettomaahanmuutto Suomeen._
 
-2 Väestön määrä ja rakenne
+3 Syntyvyyden ja nettomaahanmuuton vaikutus väkilukuun
 ===
 
 Pitkällä aikavälillä syntyvyys vaikuttaa voimakkaasti väestömäärän, kuten Kuvio 3 osoittaa.
