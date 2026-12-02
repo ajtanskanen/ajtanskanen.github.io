@@ -27,7 +27,7 @@ google_site_verification: "wgHLMV5nNU_XelCEtsdMwKr_-vJDOX3Gm1BMsRjBmAE"
 
 # Posts
 permalink: /:categories/:title/
-paginate: 12
+paginate: 48
 paginate_path: /page:num/
 
 # Reading files
