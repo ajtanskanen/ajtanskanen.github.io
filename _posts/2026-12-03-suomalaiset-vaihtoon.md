@@ -1,5 +1,5 @@
 ---
-title: 'Kuolevatko suomalaiset sukupuuttoon?'
+title: 'Suomalaisten määrä tulevaisuudessa'
 date: 2026-12-03
 permalink: /posts/2026/12/sukupuuttoon/
 hidden: true
