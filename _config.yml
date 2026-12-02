@@ -9,7 +9,7 @@ words_per_minute: 160
 future: true
 
 # Header cover image for the front page (optional), e.g. images/cover.jpg
-cover:
+cover: images/A1.jpeg
 logo:
 favicon:
 avatar: images/profile.jpg

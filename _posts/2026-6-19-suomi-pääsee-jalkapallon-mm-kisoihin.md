@@ -2,8 +2,8 @@
 title: 'Suomi pääsee jalkapallon MM-kisoihin vuonna 2066'
 date: 2026-05-29
 permalink: /posts/2026/6/jalkapallon-mm-kisat/
-image: /images/jalkapallo/jalkapallo.png
-largeimage: /images/jalkapallo/jalkapallo.png
+image: /images/jalkapallo/jalkapallo-sarjakuva.png
+largeimage: /images/jalkapallo/jalkapallo-sarjakuva.png
 summary: 'Blogi | Suomen miesten maajoukkue ei ole päässyt jalkapallon MM-kisoihin kertaakaan. Joukkuemäärä kisoissa on pikkuhiljaa kasvanut. Kun sen ja Suomen jalkapallorankingin huomioi, päätyy tulokseen, että Suomi pääsee jalkapallon MM-kisoihin vuonna 2066.'
 tags:
   - jalkapallo
