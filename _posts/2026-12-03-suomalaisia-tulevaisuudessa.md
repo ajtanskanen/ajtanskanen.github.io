@@ -10,7 +10,7 @@ tags:
   - syntyvyys
 ---
 
-Kirjoituksessa arvioidaan sitä, miten suomalaisten määrä kehittyy jatkossa. Hurjimmissa ennusteissa kerrotaan, että suomalaiset ovat kuolemassa sukupuuttoon. Näin ei kuitenkaan ole. Suomalaiset eivät ole kuolemassa sukupuuttoon.
+Kirjoituksessa arvioidaan sitä, miten suomalaisten määrä kehittyy jatkossa. Hurjimmissa ennusteissa kerrotaan, että suomalaiset ovat kuolemassa sukupuuttoon. Syntyvyyden lasku vähentää väestön määrää Suomessa. Suomalaistaustaisten määrä alenee, mutta jos maahanmuutto säilyy kohtuullisena, myös suomalaistaustaiset säilyvät jatkossakin merkittävänä joukkona. Suomalaiset eivät ole kuolemassa sukupuuttoon.
 
 1 Suomalaisten syntyvyys on edelleen matala
 ===
@@ -93,9 +93,3 @@ _Kuvio 9. Suomessa asuvien kokonaismäärä._
 
 Suljetussa populaatiossa, jonka syntyvyys alittaa uusiutumistason, väestö väistämättä vähenee. Toisin kuin perusennusteessa, populaatiosta ei muodosteta parisuhteita populaation ulkopuolelta peräisin olevien kanssa eivätkä toisen polven maahanmuuttajat saa suomalaistaustaisia jälkeläisiä, koska uusia maahanmuuttajia ei ole.
 
-
-5 Johtopäätökset
-===
-
-Syntyvyyden lasku pienentää väkiluku Suomessa. Jos maahanmuutto säilyy kohtuullisena, myös väkiluku säilyy jatkossakin merkittävänä joukkona. Hieman yllättäen Suomeen suuntautuva maahanmuutto ylläpitää
-myös suomalaistaustaisten määrää. Suomalaiset eivät kuole sukupuuttoon.
