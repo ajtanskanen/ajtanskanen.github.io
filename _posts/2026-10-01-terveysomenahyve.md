@@ -2,8 +2,8 @@
 title: 'Melkein terveellinen omenahyve'
 date: 2026-10-01
 permalink: /posts/2022/09/budjettiriihi/
-image: /images/omenahyve.png
-largeimage: /images/omenahyve.png
+image: /images/omenahyve.jpeg
+largeimage: /images/omenahyve.jpeg
 summary: 'Blogi | Melkein terveellinen omenahyve on helppo ja nopea tehdä.'
 tags:
   - omenat
