@@ -25,37 +25,36 @@ _Kuvio 1. Kokonaishedelmällisyysluku Suomessa vuosina 1990-2026. Vuoden 2026 lu
 
 Huolimatta laskeneesta syntyvyydestä, väestön määrän arvioidaan nettomaahanmuuton ansiosta ensin hieman kasvavan ja sitten pysyvän aikalailla samana lähellä 6 miljoonaa (Kuvio 2). 
 
-![Väestöennuste kokonaismäärä](/images/demog/2026/basepop.png)<br>
-_Kuvio 2. Suomessa asuvien kokonaismäärä._
-
-Pitkällä aikavälillä syntyvyys vaikuttaa voimakkaasti väestömäärän, kuten Kuvio 3 osoittaa.
-
-![Väestöennuste syntyvyys](/images/demog/2026/tfr_on_pop.png)<br>
-_Kuvio 3. Kokonaishedelmällisyysluvun vaikutus väestönmäärään Suomessa._
-
-Myös maahanmuutto vaikuttaa väestömäärän, mutta lyhyemmällä aikavälillä kuin syntyvyys (Kuvio 3). 
-
-![Väestöennuste maahanmuutto](/images/demog/2026/nettomaahanmuutto.png)<br>
-_Kuvio 4. Nettomaahanmuuton vaikutus väestönmäärään Suomessa._
-
-Nykyisellä syntyvyydellä (tfr 1,34) ja nettomaahanmuutolla (31 233 hlö) Suomessa asuvien määrä säilyy melko hyvin ennallaan. Tämä vaikuttaisi olevan väestön määrän osalta juuri oikea, jos tavoitteena on säilyttää nykyinen väestön määrä.
-
-![Väestöennuste maahanmuutto](/images/demog/2026/migration.png)<br>
-_Kuvio 5. Syntyneiden lukumäärä ja nettomaahanmuutto Suomeen._
-
-
-
-2 Väestön määrä ja rakenne
-===
-
 Väestön ikärakennetta kuvataan usein väestöpyramidilla, joka näyttää sekä miesten että naisten lukumäärän ikäluokittain. Kun nuorempia on enemmän kuin vanhempia, saadaan pyramidi järjestämällä
 lukumäärät niin että ylhäältä on vanhimmat ja alhaalla nuorimmat. 
+
+![Väestöennuste ikärakenne](/images/demog/2026/pyramid_anim.gif)<br>
+_Kuvio 2. Suomessa asuvien ikärakenteen ennuste._
 
 Suomessa ikärakenne painottuu ikääntyneisiin matalasta syntyvyydestä johtuen. Toisaalta nettomaahanmuutto kasvattaa varsinkin 20-30 vuotiaiden miesten määrää. Tällöin pyramidista muotoutuu tötterö, jossa
 nuoria onkin vähän (Kuvio 6).
 
-![Väestöennuste ikärakenne](/images/demog/2026/pyramid_anim.gif)<br>
-_Kuvio 6. Suomessa asuvien ikärakenteen ennuste._
+![Väestöennuste kokonaismäärä](/images/demog/2026/basepop.png)<br>
+_Kuvio 3. Suomessa asuvien kokonaismäärä._
+
+2 Väestön määrä ja rakenne
+===
+
+Pitkällä aikavälillä syntyvyys vaikuttaa voimakkaasti väestömäärän, kuten Kuvio 3 osoittaa.
+
+![Väestöennuste syntyvyys](/images/demog/2026/tfr_on_pop.png)<br>
+_Kuvio 4. Kokonaishedelmällisyysluvun vaikutus väestönmäärään Suomessa._
+
+Myös maahanmuutto vaikuttaa väestömäärän, mutta lyhyemmällä aikavälillä kuin syntyvyys (Kuvio 3). 
+
+![Väestöennuste maahanmuutto](/images/demog/2026/nettomaahanmuutto.png)<br>
+_Kuvio 5. Nettomaahanmuuton vaikutus väestönmäärään Suomessa._
+
+Nykyisellä syntyvyydellä (tfr 1,34) ja nettomaahanmuutolla (31 233 hlö) Suomessa asuvien määrä säilyy melko hyvin ennallaan. Tämä vaikuttaisi olevan väestön määrän osalta juuri oikea, jos tavoitteena on säilyttää nykyinen väestön määrä.
+
+![Väestöennuste maahanmuutto](/images/demog/2026/migration.png)<br>
+_Kuvio 6. Syntyneiden lukumäärä ja nettomaahanmuutto Suomeen._
+
 
 3 Suomalaistaustaiset
 ===
