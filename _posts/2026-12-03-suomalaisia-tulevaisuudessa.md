@@ -12,8 +12,10 @@ tags:
 
 Kirjoituksessa arvioidaan sitä, miten suomalaisten määrä kehittyy jatkossa. Hurjimmissa ennusteissa kerrotaan, että suomalaiset ovat kuolemassa sukupuuttoon. Syntyvyyden lasku vähentää väestön määrää Suomessa. Suomalaistaustaisten määrä alenee, mutta jos maahanmuutto säilyy kohtuullisena, myös suomalaistaustaiset säilyvät jatkossakin merkittävänä joukkona. Suomalaiset eivät ole kuolemassa sukupuuttoon.
 
-1 Väestöpyramidi
+1 Väestön rakenne
 ===
+
+Väestö määrä ja rakenne muuttuvat hitaasti. Syntyvyyden muutos vaikuttaa hitaasti mutta vääjäämättömästi. Samoin nettomaahanmuutto muokkaa väestön määrää ja rakennetta, ja sen määrä on vaihdellut nopeasti viime vuosina. Kuolleisuus on toisaalta pienentynyt pikkuhiljaa, mikä kasvattaa väestön määrää. Näiden tekijöiden seurauksena väestöennusteiden pitkän aikavälin ennusteet väestön määrästä ovat muuttuneet aiemmasta.
 
 Väestön ikärakennetta kuvataan usein väestöpyramidilla, joka näyttää sekä miesten että naisten lukumäärän ikäluokittain. Kun nuorempia on enemmän kuin vanhempia, saadaan pyramidi järjestämällä
 lukumäärät niin että ylhäältä on vanhimmat ja alhaalla nuorimmat. 
@@ -24,10 +26,8 @@ _Kuvio 2. Suomessa asuvien ikärakenteen ennuste._
 Suomessa ikärakenne painottuu ikääntyneisiin matalasta syntyvyydestä johtuen. Toisaalta nettomaahanmuutto kasvattaa varsinkin 20-40 vuotiaiden määrää. Tällöin pyramidista muotoutuu tötterö, jossa
 nuoria onkin vähän (Kuvio 6).
 
-2 Suomalaisten syntyvyys on edelleen matala
+2 Suomalaisten syntyvyys on edelleen matalaa
 ===
-
-Väestö määrä ja rakenne muuttuvat hitaasti. Syntyvyyden muutos vaikuttaa hitaasti mutta vääjäämättömästi. Samoin nettomaahanmuutto muokkaa väestön määrää ja rakennetta, ja sen määrä on vaihdellut nopeasti viime vuosina. Kuolleisuus on toisaalta pienentynyt pikkuhiljaa, mikä kasvattaa väestön määrää. Näiden tekijöiden seurauksena väestöennusteiden pitkän aikavälin ennusteet väestön määrästä ovat muuttuneet aiemmasta.
 
 Syntyvyys laski Suomessa vuodesta 2010 aina vuoteen 2019 asti (Kuvio 1). Koronakriisi käänsi suunnan hetkeksi, mutta laskutrendi jatkui Koronan jälkeen, kunnes kääntyi uudelleen vuonna 2025. 
 Syntyvyys on jälleen kasvanut vuosina 2025 ja 2026. Vuonna 2025 nettomaahanmuutto oli 31 233 henkilöä.
@@ -60,7 +60,7 @@ _Kuvio 6. Nettomaahanmuuton vaikutus väestönmäärään Suomessa._
 
 Nykyisellä syntyvyydellä (tfr 1,34) ja nettomaahanmuutolla (31 233 hlö) Suomessa asuvien määrä säilyy melko hyvin ennallaan. Tämä vaikuttaisi olevan väestön määrän osalta juuri oikea, jos tavoitteena on säilyttää nykyinen väestön määrä.
 
-3 Suomalaistaustaiset
+4 Suomalaistaustaiset
 ===
 
 Jos halutaan ymmärtää _suomalaistaustaisten_ määrää ja sen muutoksia, on tärkeää määritellä suomalaistaustainen täsmällisesti. Tässä kirjoituksessa käytetään Tilastokeskuksen [määritelmää suomalaistaustaiselle henkilölle](https://stat.fi/meta/kas/suomalaistausta.html). 
@@ -80,7 +80,7 @@ Laskelmassa kokonaishedelmällisyysluku on 1,340 lasta naista kohden. Nettomaaha
 
 Tässä laskelmassa ulkomaalaistaustaisten lastenlapset ovat suomalaistaustaisia, koska heidän vanhempansa ovat syntyneet Suomessa. Tämä seuraa suoraan suomalaistaustaisen määritelmästä.
 
-4 Miten nettomaahanmuutto vaikuttaa väestörakenteeseen?
+5 Miten nettomaahanmuutto vaikuttaa väestörakenteeseen?
 ===
 
 Entä jos rajoitutaan tarkastelemaan _vain_ nykyisiä suomalaistaustaisia ja heidän jälkeläisiänsä? Tässä tapauksessa kuva on synkempi. Kuvio 8 esittää tilannetta, jossa maahanmuutto on yhtä suurta kuin maastamuutto, eikä nettomaahanmuutto kasvata väestöä.
