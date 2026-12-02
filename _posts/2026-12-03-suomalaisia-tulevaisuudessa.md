@@ -17,7 +17,7 @@ Kirjoituksessa arvioidaan sitä, miten suomalaisten määrä kehittyy jatkossa. 
 
 Väestö määrä ja rakenne muuttuvat hitaasti. Syntyvyyden muutos vaikuttaa hitaasti mutta vääjäämättömästi. Samoin nettomaahanmuutto muokkaa väestön määrää ja rakennetta, ja sen määrä on vaihdellut nopeasti viime vuosina. Kuolleisuus on toisaalta pienentynyt pikkuhiljaa, mikä kasvattaa väestön määrää. Näiden tekijöiden seurauksena väestöennusteiden pitkän aikavälin ennusteet väestön määrästä ovat muuttuneet aiemmasta.
 
-Syntyvyys laski Suomessa vuodesta 2010 aina vuoteen 2019 asti (Kuvio 1). Kronakriisi käänsi suunnan hetkeksi, mutta laskutrendi jatkui Koronan jälkeen, kunnes kääntyi uudelleen vuonna 2025. 
+Syntyvyys laski Suomessa vuodesta 2010 aina vuoteen 2019 asti (Kuvio 1). Koronakriisi käänsi suunnan hetkeksi, mutta laskutrendi jatkui Koronan jälkeen, kunnes kääntyi uudelleen vuonna 2025. 
 Syntyvyys on jälleen kasvanut vuosina 2025 ja 2026. Vuonna 2025 nettomaahanmuutto oli 31 233 henkilöä.
 
 ![Väestöennuste TFR](/images/demog/2026/tfr.png)<br>
@@ -41,17 +41,17 @@ _Kuvio 4. Nettomaahanmuuton vaikutus väestönmäärään Suomessa._
 Nykyisellä syntyvyydellä (tfr 1,34) ja nettomaahanmuutolla (31 233 hlö) Suomessa asuvien määrä säilyy melko hyvin ennallaan. Tämä vaikuttaisi olevan väestön määrän osalta juuri oikea, jos tavoitteena on säilyttää nykyinen väestön määrä.
 
 ![Väestöennuste maahanmuutto](/images/demog/2026/migration.png)<br>
-_Kuvio 5. Syntyneiden lukumäär ja nettomaahanmuutto Suomeen._
+_Kuvio 5. Syntyneiden lukumäärä ja nettomaahanmuutto Suomeen._
 
 
 
 2 Väestön määrä ja rakenne
 ===
 
-Väestön ikärakennetta kuvataan usein väestöpyramidilla, joka näyttää sekä miesten että naisten lukumäärän ikäluokittain. Kun uorempia on enemmän kuin vanhempia, saadaan pyramidi järjestämällä
+Väestön ikärakennetta kuvataan usein väestöpyramidilla, joka näyttää sekä miesten että naisten lukumäärän ikäluokittain. Kun nuorempia on enemmän kuin vanhempia, saadaan pyramidi järjestämällä
 lukumäärät niin että ylhäältä on vanhimmat ja alhaalla nuorimmat. 
 
-SUomessa ikärakenne painottuu ikääntyneisiin matalasta syntyvyydestä johtuen. Toisaalta nettomaahanmuutto kasvattaa varsinkin 20-30 vuotiaiden miesten määrää. Tällöin pyramidista muotoituu tötterö, jossa
+Suomessa ikärakenne painottuu ikääntyneisiin matalasta syntyvyydestä johtuen. Toisaalta nettomaahanmuutto kasvattaa varsinkin 20-30 vuotiaiden miesten määrää. Tällöin pyramidista muotoutuu tötterö, jossa
 nuoria onkin vähän (Kuvio 6).
 
 ![Väestöennuste ikärakenne](/images/demog/2026/pyramid_anim.gif)<br>
@@ -86,15 +86,16 @@ Entä jos rajoitutaan tarkastelemaan _vain_ nykyisiä suomalaistaustaisia ja hei
 _Kuvio 8. Väestön rakenne olettaen nettomaahanmuuton olevan nolla ja tfr 1,251 jaoteltuna suomalais- ja ulkomaalaistaustaisiin._
 
 Tässä etnonationalistisessa skenaariossa suomalaistaustaisia on erittäin vähän 2200-luvulla. Matala syntyvyys ja maahanmuuton puute vaikuttaa väestön kokonaismäärään. 
-Skenaatiossa suomalaistaustaisten määrä pienenee pikkuhiljaa. Sama näkyy väestöpyramidissa, joka näyttää miten miesten ja naisten lukumäärät poikkeava näissä kahdessa skenaariossa. Ero johtuu maahanmuutosta, mutta kaaviossa eroja ei selitä ulkomaalaistaustaisten osuus, koska kolmannen polven maahanmuuttajat ovat suomalaistaustaisia.
+Skenaariossa suomalaistaustaisten määrä pienenee pikkuhiljaa. Sama näkyy väestöpyramidissa, joka näyttää miten miesten ja naisten lukumäärät poikkeava näissä kahdessa skenaariossa. Ero johtuu maahanmuutosta, mutta kaaviossa eroja ei selitä ulkomaalaistaustaisten osuus, koska kolmannen polven maahanmuuttajat ovat suomalaistaustaisia.
 
 ![Väestöennuste ikärakenne](/images/demog/2026/pyramid4_anim.gif)<br>
 _Kuvio 9. Suomessa asuvien kokonaismäärä._
 
-Suljetussa populaatiossa, jonka syntyvyys alittaa uusiutumistason, väestö väistämättä vähenee. Toisin kuin perusennusteessa, populaatiosta ei muodoteta parisuhteita populaation ulkopuolelta peräisin olevien kanssa eivätkä toisen polven maahanmuuttajat saa suomalaistaustaisia jälkeläisiä, koska uusia maahabmuuttajia ei ole.
+Suljetussa populaatiossa, jonka syntyvyys alittaa uusiutumistason, väestö väistämättä vähenee. Toisin kuin perusennusteessa, populaatiosta ei muodosteta parisuhteita populaation ulkopuolelta peräisin olevien kanssa eivätkä toisen polven maahanmuuttajat saa suomalaistaustaisia jälkeläisiä, koska uusia maahanmuuttajia ei ole.
 
 
 5 Johtopäätökset
 ===
 
-Syntyvyyden lasku vähentää väestön määrää Suomessa. Suomalaistaustaisten määrä alenee, mutta jos maahanmuutto säilyy kohtuullisena, myös suomalaistaustaiset säilyvät jatkossakin merkittävänä joukkona. Suomalaiset eivät kuole sukupuuttoon.
+Syntyvyyden lasku pienentää väkiluku Suomessa. Jos maahanmuutto säilyy kohtuullisena, myös väkiluku säilyy jatkossakin merkittävänä joukkona. Hieman yllättäen Suomeen suuntautuva maahanmuutto ylläpitää
+myös suomalaistaustaisten määrää. Suomalaiset eivät kuole sukupuuttoon.
