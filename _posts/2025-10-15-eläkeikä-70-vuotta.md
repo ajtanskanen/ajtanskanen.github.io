@@ -2,6 +2,8 @@
 title: 'Eläkeikä 70 vuoteen'
 date: 2025-10-26
 permalink: /posts/2025/10/elakeika-70-vuotta/
+image: /images/images/lifecycle/2025/2024r70_comparison.png
+largeimage: /images/images/lifecycle/2025/2024r70_comparison.png
 summary: 'Blogi | Eläkeiän nostoa 70 ikävuoteen on esitetty tehtäväksi kerralla. Blogissa analysoidaan elinkaarimallilla tällaisen muutoksen seuraukset.'
 hidden: true
 tags:
