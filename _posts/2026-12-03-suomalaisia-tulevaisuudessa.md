@@ -43,12 +43,11 @@ Nykyisellä syntyvyydellä (tfr 1,34) ja nettomaahanmuutolla (31 233 hlö) Suome
 2 Väestön määrä ja rakenne
 ===
 
-Ikärakenne painottuu ikääntyneisiin. Nettomaahanmuutto kasvattaa varsinkin 20-30 vuotiaiden määrää.
+Ikärakenne painottuu ikääntyneisiin. Nettomaahanmuutto kasvattaa varsinkin 20-30 vuotiaiden miesten määrää.
 
 ![Väestöennuste ikärakenne](/images/demog/2026/pyramid_anim.gif)<br>
-_Kuvio 5. Suomessa asuvien kokonaismäärä._
+_Kuvio 5. Suomessa asuvien ikärakenteen ennuste._
 
-Entä suomalaistaustaiset?
 
 
 3 Suomalaistaustaiset
@@ -57,14 +56,16 @@ Entä suomalaistaustaiset?
 Jos halutaan ymmärtää _suomalaistaustaisten_ määrää ja sen muutoksia, on tärkeää määritellä suomalaistaustainen täsmällisesti. Tässä kirjoituksessa käytetään Tilastokeskuksen [määritelmää suomalaistaustaiselle henkilölle](https://stat.fi/meta/kas/suomalaistausta.html). 
 
 Suomalaistaustaisen henkilön _vanhemmista vähintään toinen_ on syntynyt Suomessa, kun taas ulkomaalaustaustaisella näin ei ole. Jos esimerkiksi äiti on syntynyt Suomessa, on lapsi suomalaistaustainen.
+Jos esimerkiksi kaikki isovanhemmat ovat syntyneet Suomessa, mutta kumpikaan vanhemmista ei, on lapsi ulkomaalaistaustainen. Suomeen muuttaneiden ulkomaalaistaustaisten Suomessa syntyneet lapset ovat ulkomaalaistaustaisia. Vasta heidän lapsensa ovat suomalaistaustaisia. Tätä tematiikkaa ja sen vaikutuksia on 
+avattu [vanhemmassa kirjoituksessa](https://ajtanskanen.github.io/posts/2024/4/migration/).
 
-Reaalimaailmassa suomalaistaustaiset eivät ole kuolemassa sukupuuttoon nykyisellä syntyvyydellä (Kuvio 4). 
+Suomalaistaustaiset eivät ole kuolemassa sukupuuttoon nykyisellä syntyvyydellä (Kuvio 4). 
 
-![Väestöennuste](/images/demog/2026/baseline1252_28000.gif)<br>
+![Väestöennuste](/images/demog/2026/baseline134_31233.gif)<br>
 _Kuvio 4. Väestön rakenne perusoletuksilla (tfr 1,340 ja nettomaahanmuutto 31 233/v) jaoteltuna suomalais- ja ulkomaalaistaustaisiin._
 
-Kokonaishedelmällisyysluku kertoo, montako lasta yksi nainen saa elämänsä aikana. Jos tarkastellaan suljettua populaatiota, pitäisi kokonaishedelmällisyysluvun olla hieman yli kaksi, jotta väestö ei ala pienentyä. Luvun pitäisi olla hieman yli kaksi, koska osa jälkeläisistä kuolee ennen kuin he saavat itse lapsia.
-Laskelmassa kokonaishedelmällisyysluku on 1,252 lasta naista kohden. Nettomaahanmuutto on noin 28400 hlö vuodessa perustuen vuoden 2025 alkuvuoden lukuihin skaalattuna vuositasolle. 
+Kokonaishedelmällisyysluku kertoo, montako lasta yksi nainen saa elämänsä aikana. Jos tarkastellaan suljettua populaatiota, pitäisi kokonaishedelmällisyysluvun olla hieman yli kaksi, jotta väestö ei ala pienentyä. Tämä johtuu siitä, että osa jälkeläisistä ei voi saada itse lapsia.
+Laskelmassa kokonaishedelmällisyysluku on 1,340 lasta naista kohden. Nettomaahanmuutto on noin 31 233 hlö vuodessa perustuen vuoden 2025 alkuvuoden lukuihin skaalattuna vuositasolle. 
 
 Tässä laskelmassa ulkomaalaistaustaisten lastenlapset ovat suomalaistaustaisia, koska heidän vanhempansa ovat syntyneet Suomessa. Tämä seuraa suoraan suomalaistaustaisen määritelmästä.
 
