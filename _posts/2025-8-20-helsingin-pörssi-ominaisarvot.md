@@ -2,6 +2,8 @@
 title: 'Montako faktoria ajaa tuottoja Helsingin pörssissä?'
 date: 2025-08-20
 permalink: /posts/2024/8/helsinginpörssi/
+image: /images/eigen/pm_vs_data.png
+largeimage: /images/eigen/pm_vs_data.png
 summary: 'Blogi | Bouchard ja Laloux, Potters näyttivät, että S&P 500 -indeksin osakkeiden korrelaatiomatriisissa on suuri satunnainen komponentti. Onko näin myös Helsingin Pörssin osakkeiden korrelaatiomatriisille? Blogissa tarkastellaan, montako lineaarista, kohinasta erottuvaa faktoria Helsingin Pörssistä erottuu. Tulosten mukaan viimeisen kymmenen vuoden tuottoja on ajanut 5 faktoria.'
 tags:
   - osaketuotot
