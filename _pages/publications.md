@@ -1,16 +1,16 @@
 ---
-layout: archive
 title: "Publications"
 permalink: /publications/
-author_profile: true
 ---
 
-{% if author.googlescholar %}
-  You can also find my articles on <u><a href="{{author.googlescholar}}">my Google Scholar profile</a>.</u>
-{% endif %}
+You can also find my articles on [my Google Scholar profile]({{ site.googlescholar }}).
 
-{% include base_path %}
-
-{% for post in site.publications reversed %}
-  {% include archive-single.html %}
+<ul class="publication-list">
+{% for pub in site.publications reversed %}
+  <li>
+    <a href="{{ pub.url | relative_url }}"><strong>{{ pub.title }}</strong></a>
+    <span class="publication-meta">{{ pub.date | date: '%Y' }}{% if pub.venue %} · {{ pub.venue | markdownify | strip_html | strip }}{% endif %}</span>
+    {% if pub.citation %}<span class="publication-citation">{{ pub.citation }}</span>{% endif %}
+  </li>
 {% endfor %}
+</ul>

@@ -1,0 +1,30 @@
+---
+layout: default
+title: "404 - Sivua ei löytynyt"
+class: error-template
+permalink: /404.html
+sitemap: false
+---
+<header class="site-header outer">
+    <div class="inner">
+        {% include site-nav.html %}
+    </div>
+</header>
+<main id="site-main" class="site-main outer" role="main">
+    <div class="inner">
+        <section class="error-message">
+            <h1 class="error-code">404</h1>
+            <p class="error-description">Sivua ei löytynyt</p>
+            <a class="error-link" href="{{ '/' | relative_url }}">Etusivulle →</a>
+        </section>
+    </div>
+</main>
+<aside class="outer">
+    <div class="inner">
+        <div class="post-feed">
+            {% for post in site.posts limit:3 %}
+                {% include post-card.html post=post %}
+            {% endfor %}
+        </div>
+    </div>
+</aside>

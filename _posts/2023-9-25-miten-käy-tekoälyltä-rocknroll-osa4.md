@@ -3,12 +3,12 @@ title: 'Miten käy tekoälyltä rock’n’roll, osa 3: GPT-4 haastaa Aukustin j
 date: 2024-9-25
 permalink: /posts/2024/09/Miten-käy-tekoälyltä-rocknroll-v4/
 image: /images/poppis1.jpg
-summary: 'Blogi | Yle Radio Suomen Poppikoulussa osallistujat kilpailevat priimuksen arvonimestä. Miten tekoäly pärjäisi kisassa? Kokeilun osa 4 uudella ChatGPT-o1:ll'.'
+summary: 'Blogi | Yle Radio Suomen Poppikoulussa osallistujat kilpailevat priimuksen arvonimestä. Miten tekoäly pärjäisi kisassa? Kokeilun osa 4 uudella ChatGPT-o1:llä.'
 tags:
   - musiikki
   - AI
-  - tekoäly 
-    poppikoulu
+  - tekoäly
+  - poppikoulu
 ---
 
 Jo lakkautetussa Radio Suomen Poppikoulussa osallistujat kilpailevit priimuksen arvonimestä. 

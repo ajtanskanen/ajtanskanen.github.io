@@ -1,0 +1,5 @@
+<ul class="nav" role="menu">
+    <li class="nav-home{% if page.current == 'home' %} nav-current{% endif %}" role="menuitem"><a href="{{ '/' | relative_url }}">Blogi</a></li>
+    <li class="nav-publications{% if page.url == '/publications/' %} nav-current{% endif %}" role="menuitem"><a href="{{ '/publications/' | relative_url }}">Publications</a></li>
+    <li class="nav-about{% if page.url == '/about/' %} nav-current{% endif %}" role="menuitem"><a href="{{ '/about/' | relative_url }}">About</a></li>
+</ul>

@@ -1,0 +1,34 @@
+---
+layout: default
+current: home
+class: 'home-template'
+navigation: True
+redirect_from:
+  - /year-archive/
+---
+
+<header class="site-header outer {% if site.cover %}" style="background-image: url({{ site.cover | relative_url }}){% else %}no-cover{% endif %}">
+    <div class="inner">
+        <div class="site-header-content">
+            <h1 class="site-title">
+                {% if site.logo %}
+                    <img class="site-logo" src="{{ site.logo | relative_url }}" alt="{{ site.title }}"/>
+                {% else %}
+                    {{ site.title }}
+                {% endif %}
+            </h1>
+            <h2 class="site-description">{{ site.description }}</h2>
+        </div>
+        {% include site-nav.html %}
+    </div>
+</header>
+
+<main id="site-main" class="site-main outer" role="main">
+    <div class="inner">
+        <div class="post-feed">
+            {% for post in paginator.posts %}
+                {% include post-card.html post=post %}
+            {% endfor %}
+        </div>
+    </div>
+</main>

@@ -1,31 +1,52 @@
----
-layout: compress
----
-
-{% include base_path %}
-
-<!doctype html>
-<html lang="{{ site.locale | slice: 0,2 }}" class="no-js">
-  <head>
+<!DOCTYPE html>
+<html lang="{{ site.language | default: 'fi' }}">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>{% if page.title %}{{ page.title }} - {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" type="text/css" href="{{ '/assets/built/screen.css' | relative_url }}" />
+    <link rel="stylesheet" type="text/css" href="{{ '/assets/built/screen.edited.css' | relative_url }}" />
+    <link rel="stylesheet" type="text/css" href="{{ '/assets/built/syntax.css' | relative_url }}" />
+    <link rel="stylesheet" type="text/css" href="{{ '/assets/css/custom.css' | relative_url }}" />
     {% include head.html %}
-    {% include head/custom.html %}
-  </head>
+    {% include mathjax.html %}
+    {% include analytics.html %}
+</head>
+<body class="{% if paginator.page > 1 %}paged archive-template{% elsif page.class %}{{ page.class }}{% else %}home-template{% endif %}">
 
-  <body>
+    <div class="site-wrapper">
+        {{ content }}
 
-    {% include browser-upgrade.html %}
-    {% include masthead.html %}
+        {% if page.current == 'home' and paginator.total_pages > 1 %}
+            {% include post_pagination.html %}
+        {% endif %}
 
-    {{ content }}
-
-    <div class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
-        {% include footer.html %}
-      </footer>
+        <footer class="site-footer outer">
+            <div class="site-footer-content inner">
+                <section class="copyright"><a href="{{ '/' | relative_url }}">{{ site.title }}</a> &copy; {{ site.time | date: '%Y' }}</section>
+                <nav class="site-footer-nav">
+                    <a href="{{ '/' | relative_url }}">Blogi</a>
+                    <a href="{{ '/publications/' | relative_url }}">Publications</a>
+                    {% if site.twitter %}<a href="https://twitter.com/{{ site.twitter }}" target="_blank" rel="noopener">Twitter</a>{% endif %}
+                    {% if site.github %}<a href="https://github.com/{{ site.github }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
+                    {% if site.googlescholar %}<a href="{{ site.googlescholar }}" target="_blank" rel="noopener">Scholar</a>{% endif %}
+                    <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+                </nav>
+            </div>
+        </footer>
     </div>
 
-    {% include scripts.html %}
+    <script src="https://code.jquery.com/jquery-3.2.1.min.js"
+        integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+        crossorigin="anonymous"></script>
+    <script type="text/javascript" src="{{ '/assets/js/jquery.fitvids.js' | relative_url }}"></script>
 
-  </body>
+    {% if page.class == "post-template" %}
+        {% include post-scripts.html %}
+    {% elsif page.class == "page-template" %}
+        {% include page-scripts.html %}
+    {% endif %}
+</body>
 </html>
