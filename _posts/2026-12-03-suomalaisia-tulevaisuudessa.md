@@ -37,6 +37,9 @@ nuoria onkin vähän (Kuvio 6).
 ![Väestöennuste kokonaismäärä](/images/demog/2026/basepop.png)<br>
 _Kuvio 3. Suomessa asuvien kokonaismäärä._
 
+![Väestöennuste maahanmuutto](/images/demog/2026/migration.png)<br>
+_Kuvio 6. Syntyneiden lukumäärä ja nettomaahanmuutto Suomeen._
+
 2 Väestön määrä ja rakenne
 ===
 
@@ -51,10 +54,6 @@ Myös maahanmuutto vaikuttaa väestömäärän, mutta lyhyemmällä aikavälill�
 _Kuvio 5. Nettomaahanmuuton vaikutus väestönmäärään Suomessa._
 
 Nykyisellä syntyvyydellä (tfr 1,34) ja nettomaahanmuutolla (31 233 hlö) Suomessa asuvien määrä säilyy melko hyvin ennallaan. Tämä vaikuttaisi olevan väestön määrän osalta juuri oikea, jos tavoitteena on säilyttää nykyinen väestön määrä.
-
-![Väestöennuste maahanmuutto](/images/demog/2026/migration.png)<br>
-_Kuvio 6. Syntyneiden lukumäärä ja nettomaahanmuutto Suomeen._
-
 
 3 Suomalaistaustaiset
 ===
