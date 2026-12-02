@@ -2,6 +2,8 @@
 title: 'Ylen uutisoinnin poliittisuus ja arvot'
 date: 2025-06-20
 permalink: /posts/2025/6/ylenuutisointi/
+image: /images/YLE.png
+largeimage: /images/YLE.png
 summary: 'Blogi | Ylen uutisointia on toisinaan pidetty vihervasemmistolaisena, toisinaan oikeistolaisena, vaikka uutisoinnin pitäisi olla neutraalia. Uutisoinnin neutraaliutta voi analysoida suurilla kielimalleilla. Tässä käytämme Anthropicin Claudea, jonka mukaan Ylen uutisointi on pääosin neutraalia, vaikka keskimäärin se on hieman kallellaan poliittiseen vasemmistoon ja arvoliberaaliin suuntaan.'
 tags:
   - ylen uutisointi
