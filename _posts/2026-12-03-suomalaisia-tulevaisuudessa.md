@@ -80,22 +80,18 @@ Tässä laskelmassa ulkomaalaistaustaisten lastenlapset ovat suomalaistaustaisia
 4 Miten nettomaahanmuutto vaikuttaa väestörakenteeseen?
 ===
 
-Toinen mahdollinen tapa käsitellä suomalaisia olisi tarkastella vain tämän hetken suomalaistaustaisia ja kylmästi olettaa heidän olevan täysin endogeeninen joukko, joka ei mene naimisiin muualta tulleiden kanssa. Tämä on toki melko synkkä ihmiskuva.
+Entä jos rajoitutaan tarkastelemaan _vain_ nykyisiä suomalaistaustaisia ja heidän jälkeläisiänsä? Tässä tapauksessa kuva on synkempi. Kuvio 8 esittää tilannetta, jossa maahanmuutto on yhtä suurta kuin maastamuutto, eikä nettomaahanmuutto kasvata väestöä.
 
-Entä jos rajoitutaan tarkastelemaan _vain_ nykyisiä suomalaistaustaisia ja heidän jälkeläisiänsä? Tässä tapauksessa kuva on synkempi. Kuvio 2 esittää tilannetta, jossa maahanmuutto on yhtä suurta kuin maastamuutto ja ulkomaalaistaustaisista ei voi tulla suomalaistaustaisia.
-
-![Väestöennuste](/images/demog/2026/baseline134_31233.gif)<br>
+![Väestöennuste](/images/demog/2026/current1340_0.gif)<br>
 _Kuvio 8. Väestön rakenne olettaen nettomaahanmuuton olevan nolla ja tfr 1,251 jaoteltuna suomalais- ja ulkomaalaistaustaisiin._
 
-2200-luvulla etnonationalistisessa skenaariossa suomalaistaustaisia on erittäin vähän. Matala syntyvyys ja maahanmuuton puute vaikuttaa väestön kokonaismäärään. Tässä skenaatiossa suomalaistaustaiset kuolevat pikku hiljaa pois.
-
-Verrataan skenaarioita väestöpyramidissa. Siinä näkyy selvästi, miten miesten ja naisten lukumäärät poikkeava näissä kahdessa skenaariossa. Ero johtuu maahanmuutosta, mutta kaaviossa eroja ei selitä ulkomaalaistaustaisten
-osuus, koska kolmannen polven maahanmuuttajat ovat suomalaistaustaisia.
+Tässä etnonationalistisessa skenaariossa suomalaistaustaisia on erittäin vähän 2200-luvulla. Matala syntyvyys ja maahanmuuton puute vaikuttaa väestön kokonaismäärään. 
+Skenaatiossa suomalaistaustaisten määrä pienenee pikkuhiljaa. Sama näkyy väestöpyramidissa, joka näyttää miten miesten ja naisten lukumäärät poikkeava näissä kahdessa skenaariossa. Ero johtuu maahanmuutosta, mutta kaaviossa eroja ei selitä ulkomaalaistaustaisten osuus, koska kolmannen polven maahanmuuttajat ovat suomalaistaustaisia.
 
 ![Väestöennuste ikärakenne](/images/demog/2026/pyramid4_anim.gif)<br>
 _Kuvio 9. Suomessa asuvien kokonaismäärä._
 
-Skenaario kuvaa tilannetta, että suljetussa populaatiossa, jonka syntyvyys alittaa uusiutumistason, väestö väistämättä vähenee. Toisin kuin perusennusteessa, populaatiosta muodoteta parisuhteita populaation ulkopuolelta peräisin olevien kanssa eivätkä toisen polven maahanmuuttajat saa suomalaistaustaisia jälkeläisiä, koska uusia maahabmuuttajia ei ole.
+Suljetussa populaatiossa, jonka syntyvyys alittaa uusiutumistason, väestö väistämättä vähenee. Toisin kuin perusennusteessa, populaatiosta ei muodoteta parisuhteita populaation ulkopuolelta peräisin olevien kanssa eivätkä toisen polven maahanmuuttajat saa suomalaistaustaisia jälkeläisiä, koska uusia maahabmuuttajia ei ole.
 
 
 5 Johtopäätökset
