@@ -2,6 +2,8 @@
 title: 'Values and politics of The Economist leaders'
 date: 2025-06-30
 permalink: /posts/2025/6/the_economist_leaders/
+image: /images/values.png
+largeimage: /images/values.png
 summary: 'Blogi | Leaders of The Economist consider current issues and take positions on them. We use LLM to analyze how opinions are position politically and with respect to values. Accrding to the results, The Economist is clearly a centrist journal that mostly leans to socially liberal side.'
 tags:
   - politics

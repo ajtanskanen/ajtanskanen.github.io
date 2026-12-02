@@ -2,6 +2,8 @@
 title: 'Helsingin Sanomien pääkirjoitusten poliittisuus ja arvot'
 date: 2025-06-21
 permalink: /posts/2025/6/paakirjoitukset/
+image: /images/arvot.png
+largeimage: /images/arvot.png
 summary: 'Blogi | Helsingin Sanomien pääkirjoituksissa otetaan usein kantaa ajankohtaisiin asioihin. Uutisoinnin neutraaliutta voi analysoida suurilla kielimalleilla. Tässä käytämme Anthropicin Claudea, jonka mukaan HS:n pääkirjoitukset painottuvat vahvasti arvoliberalismia kannattaviksi ja maltillisen vasemmistolaisiksi.'
 tags:
   - pääkirjoitukset
