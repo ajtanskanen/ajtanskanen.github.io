@@ -37,8 +37,10 @@ nuoria onkin vähän (Kuvio 6).
 ![Väestöennuste kokonaismäärä](/images/demog/2026/basepop.png)<br>
 _Kuvio 3. Suomessa asuvien kokonaismäärä._
 
+Syntyneiden määrän on ylittänyt nettomaahanmuuton kaikkina vuosina paitsi vuonsina 2023 ja 2024, jolloin nettomaahanmuutto oli poikkeuksellisen korkea.
+
 ![Väestöennuste maahanmuutto](/images/demog/2026/migration.png)<br>
-_Kuvio 6. Syntyneiden lukumäärä ja nettomaahanmuutto Suomeen._
+_Kuvio 4. Syntyneiden lukumäärä ja nettomaahanmuutto Suomeen._
 
 2 Väestön määrä ja rakenne
 ===
@@ -46,12 +48,12 @@ _Kuvio 6. Syntyneiden lukumäärä ja nettomaahanmuutto Suomeen._
 Pitkällä aikavälillä syntyvyys vaikuttaa voimakkaasti väestömäärän, kuten Kuvio 3 osoittaa.
 
 ![Väestöennuste syntyvyys](/images/demog/2026/tfr_on_pop.png)<br>
-_Kuvio 4. Kokonaishedelmällisyysluvun vaikutus väestönmäärään Suomessa._
+_Kuvio 5. Kokonaishedelmällisyysluvun vaikutus väestönmäärään Suomessa._
 
 Myös maahanmuutto vaikuttaa väestömäärän, mutta lyhyemmällä aikavälillä kuin syntyvyys (Kuvio 3). 
 
 ![Väestöennuste maahanmuutto](/images/demog/2026/nettomaahanmuutto.png)<br>
-_Kuvio 5. Nettomaahanmuuton vaikutus väestönmäärään Suomessa._
+_Kuvio 6. Nettomaahanmuuton vaikutus väestönmäärään Suomessa._
 
 Nykyisellä syntyvyydellä (tfr 1,34) ja nettomaahanmuutolla (31 233 hlö) Suomessa asuvien määrä säilyy melko hyvin ennallaan. Tämä vaikuttaisi olevan väestön määrän osalta juuri oikea, jos tavoitteena on säilyttää nykyinen väestön määrä.
 
