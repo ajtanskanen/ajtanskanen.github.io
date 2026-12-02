@@ -29,8 +29,8 @@ _Kuvio 2. Kokonaishedelmällisyysluvun vaikutus väestönmäärään Suomessa._
 
 Myös maahanmuutto vaikuttaa väestömäärän, mutta lyhyemmällä aikavälillä kuin syntyvyys (Kuvio 3). Vuonna 2025 nettomaahanmuutto oli 31 233 henkilöä.
 
-![Väestöennuste maahanmuutto](/images/demog/2026/tfr_on_pop.png)<br>
-_Kuvio 3. Kokonaishedelmällisyysluvun vaikutus väestönmäärään Suomessa._
+![Väestöennuste maahanmuutto](/images/demog/2026/nettomaahanmuutto.png)<br>
+_Kuvio 3. Nettomaahanmuuton vaikutus väestönmäärään Suomessa._
 
 Nykyisellä syntyvyydellä (tfr 1,34) ja nettomaahanmuutolla (31 233 hlö) Suomessa asuvien määrä säilyy melko hyvin ennallaan.
 
