@@ -1,5 +1,5 @@
 ---
-title: 'Eläkejahti: nuori sukupolvi sokkelossa'
+title: 'Eläke-Pacman: nuori sukupolvi sokkelossa'
 date: 2026-12-03
 permalink: /posts/2026/12/elakejahti/
 image: /images/elakejahti/kansi.jpg

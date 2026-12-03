@@ -20,6 +20,7 @@
   var msgEl = root.querySelector('.linna3d-msg');
   var moneyEl = root.querySelector('.linna3d-money'), ballsEl = root.querySelector('.linna3d-balls');
   var passEl = root.querySelector('.linna3d-pass'), treasureEl = root.querySelector('.linna3d-treasure');
+  var pillowEl = root.querySelector('.linna3d-pillows'), gunEl = root.querySelector('.linna3d-gun'), swapBtn = root.querySelector('.linna3d-swap');
   var roomEl = root.querySelector('.linna3d-room'), bestEl = root.querySelector('.linna3d-best');
 
   // ---------- castle: the same nine rooms as the 2D game ----------
@@ -47,6 +48,13 @@
   };
   var SHOUTS = ['Eläääkettä…', 'Maaaksa maksuuut…', 'Indeeeksiii…', 'Huoltosuuuhde…', 'Nuoreeen rahaaa…', 'Minä maaaksoin omaaani…', 'TyEEEL…', 'Taitettuuu indeeeksi…', 'Mökkiiin…'];
   var DRYING = ['Hyi, märkää maalia…', 'Vaaleanpunaista? Minulle?', 'Pitää käydä saunassa…', 'Osuma. Odotan kuivumista…'];
+  // Tela's "I ♥ eläke" pillows: room and interior tile
+  var PILLOWS = [['1,2', 14, 5], ['0,1', 1, 5], ['1,1', 8, 6], ['2,1', 8, 2], ['1,0', 12, 4], ['2,2', 4, 9]];
+  var NAP_TIME = 25;
+  // Pillow shotgun: lies in the great hall; each shell sprays five pillows
+  var SHOTGUN = ['1,1', 16, 5], SHOTGUN_SHELLS = 8, SHOTGUN_GAP = 0.75, SHOTGUN_SPREAD = 5;
+  // Tela's media wall: the outer south wall of the entrance hall, tiles x 4..15 on row 41
+  var MEDIA_Y = 41, MEDIA_X0 = 4, MEDIA_X1 = 15, TEX_MEDIA = 11;
   var CASH = [['Kesätyöpalkka', 120], ['Osinko', 80], ['Veronpalautus', 150], ['Opintotuki', 90], ['Pullonpalautus', 40]];
   var LOOT = [
     { balls: 25, text: 'Arkussa oli 25 maalikuulaa.' },
@@ -56,7 +64,7 @@
 
   // ---------- state ----------
   var state = 'idle', world, roomTex, sprites, zombies, balls = [], invoices = [], faceTex = {}, keys = {};
-  var player, money, ammo, passes, treasure, toast, elapsed, last, acc, clock = 0, best = 0, result, visited, fireT = 0, recoil = 0, hurtT = 0, flash = null;
+  var player, money, ammo, pillows = 0, weapon = 'paint', shotgun = false, shells = 0, passes, treasure, toast, elapsed, last, acc, clock = 0, best = 0, result, visited, fireT = 0, recoil = 0, hurtT = 0, flash = null;
   var zbuf = new Float32Array(COLS);
   try { best = +localStorage.getItem(BEST_KEY) || 0; } catch (e) { best = 0; }
 
@@ -115,6 +123,23 @@
     x.fillStyle = '#873600'; x.fillRect(6, 6, 52, 58); x.fillStyle = '#1e8449'; x.fillRect(12, 10, 40, 12);
     x.fillStyle = '#fff'; x.font = '700 10px ' + FONT; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('ULOS', 32, 16.5);
     x.fillStyle = '#f4d03f'; x.fillRect(48, 36, 4, 4); t[TEX_EXIT] = c;
+    // Tela's media wall: one wide LED screen, sliced into a texture per wall tile
+    var n = MEDIA_X1 - MEDIA_X0 + 1, big = document.createElement('canvas'); big.width = TEX * n; big.height = TEX;
+    x = big.getContext('2d');
+    x.fillStyle = '#1b1f24'; x.fillRect(0, 0, big.width, TEX); // frame
+    var g = x.createLinearGradient(0, 4, 0, 58); g.addColorStop(0, '#0b1f3a'); g.addColorStop(1, '#14365f');
+    x.fillStyle = g; x.fillRect(4, 4, big.width - 8, 54);
+    x.fillStyle = 'rgba(255,255,255,0.05)'; for (i = 4; i < 58; i += 2) x.fillRect(4, i, big.width - 8, 1); // LED rows
+    x.fillStyle = '#2c3e50'; x.fillRect(0, 58, big.width, 6);
+    x.textBaseline = 'middle'; x.textAlign = 'left'; x.font = '900 44px ' + FONT;
+    var parts = [['I ', '#ffffff'], ['♥', '#ff3b4e'], [' eläke', '#ffffff']], tw = 0;
+    parts.forEach(function (p) { tw += x.measureText(p[0]).width; });
+    var px = (big.width - tw) / 2;
+    x.shadowColor = 'rgba(120,190,255,0.9)'; x.shadowBlur = 10;
+    parts.forEach(function (p) { x.fillStyle = p[1]; x.shadowColor = p[1] === '#ff3b4e' ? 'rgba(255,60,80,0.9)' : 'rgba(120,190,255,0.9)'; x.fillText(p[0], px, 31); px += x.measureText(p[0]).width; });
+    x.shadowBlur = 0; x.font = '700 8px ' + FONT; x.fillStyle = '#85c1e9';
+    x.fillText('TELA · TYÖELÄKEVAKUUTTAJAT', 14, 51); x.textAlign = 'right'; x.fillText('MEDIASEINÄ', big.width - 14, 51);
+    for (i = 0; i < n; i++) { c = mk(); c.getContext('2d').drawImage(big, i * TEX, 0, TEX, TEX, 0, 0, TEX, TEX); t[TEX_MEDIA + i] = c; }
     return t;
   }
 
@@ -135,6 +160,18 @@
     x.fillStyle = '#58d68d'; x.fillRect(18, 48, 28, 14); x.fillStyle = '#1e8449'; x.font = '800 10px ' + FONT; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('€', 32, 55.5); SPR.cash = c;
     c = mk(); x = c.getContext('2d'); // invoice
     x.fillStyle = '#f5b7b1'; x.fillRect(22, 22, 20, 24); x.fillStyle = '#922b21'; x.font = '800 12px ' + FONT; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('€', 32, 34); SPR.invoice = c;
+    c = mk(); x = c.getContext('2d'); // Tela's "I ♥ eläke" pillow
+    x.fillStyle = '#fdfefe'; x.beginPath(); x.moveTo(8, 36); x.quadraticCurveTo(32, 30, 56, 36); x.quadraticCurveTo(60, 49, 56, 62); x.quadraticCurveTo(32, 58, 8, 62); x.quadraticCurveTo(4, 49, 8, 36); x.fill();
+    x.strokeStyle = '#d5d8dc'; x.lineWidth = 1; x.stroke();
+    x.fillStyle = '#1c2833'; x.font = '800 9px ' + FONT; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('I', 17, 47.5); x.fillText('eläke', 40, 47.5);
+    x.fillStyle = '#e74c3c'; x.font = '800 11px ' + FONT; x.fillText('♥', 26, 47.5); SPR.pillow = c;
+    c = mk(); x = c.getContext('2d'); // pillow shotgun lying on the floor
+    x.fillStyle = '#6e2c00'; x.beginPath(); x.moveTo(6, 52); x.lineTo(22, 46); x.lineTo(24, 56); x.lineTo(8, 60); x.closePath(); x.fill(); // stock
+    x.fillStyle = '#5d6d7e'; x.fillRect(22, 46, 36, 4); x.fillRect(22, 51, 36, 4); // double barrel
+    x.fillStyle = '#f1948a'; x.fillRect(24, 56, 14, 4);
+    x.fillStyle = '#fdfefe'; x.beginPath(); x.ellipse(58, 50, 6, 8, 0, 0, Math.PI * 2); x.fill(); // pillow in the muzzle
+    x.fillStyle = '#e74c3c'; x.font = '800 8px ' + FONT; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('♥', 58, 50.5);
+    x.fillStyle = '#f4d03f'; x.font = '800 9px ' + FONT; x.fillText('✦', 32, 38); SPR.shotgun = c;
   }
 
   // Front view of a zombie; pose 0/1 = shambling frames, 2 = sitting
@@ -193,6 +230,12 @@
       door(rx + 1, ry, [[RW - 1, 6], [RW - 1, 7]]);
       if (key === START_ROOM) { world[oy + 6][ox] = EXIT; world[oy + 7][ox] = EXIT; }
     });
+    PILLOWS.forEach(function (pp) {
+      var q = pp[0].split(','), tx = +q[0] * RW + pp[1] + 1, ty = +q[1] * RH + pp[2] + 1;
+      if (world[ty][tx] === FLOOR) sprites.push({ kind: 'pillow', x: tx + 0.5, y: ty + 0.5 });
+    });
+    var sq = SHOTGUN[0].split(','), sgx = +sq[0] * RW + SHOTGUN[1] + 1, sgy = +sq[1] * RH + SHOTGUN[2] + 1;
+    sprites.push({ kind: 'shotgun', x: sgx + 0.5, y: sgy + 0.5 });
   }
 
   function makeZombie(type, x, y) {
@@ -233,7 +276,7 @@
     buildWorld();
     faceTex = {}; balls = []; invoices = [];
     player = { x: 2.5, y: RH * 2 + 7, a: 0, bob: 0 };
-    money = START_MONEY; ammo = START_BALLS; passes = 0; treasure = false; elapsed = 0; result = null; visited = {};
+    money = START_MONEY; ammo = START_BALLS; pillows = 0; weapon = 'paint'; shotgun = false; shells = 0; passes = 0; treasure = false; elapsed = 0; result = null; visited = {};
     toast = null; fireT = 0; recoil = 0; hurtT = 0; flash = null;
     state = 'run'; startBtn.textContent = 'Tauko';
     say('Etsi eläkeaarre linnan perältä ja tuo se ulos eteisen ovesta. Zombit haluavat rahasi nykyeläkkeisiin.');
@@ -249,6 +292,8 @@
     if (moneyEl) moneyEl.textContent = fmt(money == null ? START_MONEY : money) + ' €';
     if (ballsEl) ballsEl.textContent = String(ammo == null ? START_BALLS : ammo);
     if (passEl) passEl.textContent = String(passes || 0);
+    if (pillowEl) pillowEl.textContent = String(pillows || 0);
+    if (gunEl) gunEl.textContent = shotgun ? shells + ' panosta' + (weapon === 'shotgun' ? ' (käytössä)' : '') : 'Ei vielä';
     if (treasureEl) treasureEl.textContent = treasure ? 'Mukana!' : 'Ei vielä';
     if (roomEl) roomEl.textContent = player ? ROOMS[roomOf(player.x, player.y)].name : 'Eteinen';
     if (bestEl) bestEl.textContent = best ? fmt(best) + ' €' : '–';
@@ -273,7 +318,9 @@
       if (moveBy(player, mx / l * sp, my / l * sp, 0.22)) player.bob += dt * 10;
     }
     fireT -= dt;
-    if (keys.fire && fireT <= 0) { fireT = FIRE_GAP; shoot(); }
+    if (keys.fire && fireT <= 0) {
+      if (weapon === 'shotgun') { fireT = SHOTGUN_GAP; shootPillows(); } else { fireT = FIRE_GAP; shoot(); }
+    }
 
     var rk = roomOf(player.x, player.y);
     if (!visited[rk]) { visited[rk] = true; if (elapsed > 0.5) showToast(ROOMS[rk].name, treasure ? 'Aarre mukana. Kohti eteistä!' : '', '#d6eaf8'); }
@@ -290,6 +337,12 @@
     // things in front of or next to the player
     for (var i = sprites.length - 1; i >= 0; i--) {
       var s = sprites[i], d = Math.hypot(s.x - player.x, s.y - player.y);
+      if (s.kind === 'pillow' && d < 0.55) { pillows++; sprites.splice(i, 1); showToast('I ♥ eläke -tyyny', 'Telan tyyny rauhoittaa zombin. Kävele zombia kohti, niin se saa tyynyn.', '#f1948a'); continue; }
+      if (s.kind === 'shotgun' && d < 0.6) {
+        shotgun = true; shells += SHOTGUN_SHELLS; weapon = 'shotgun'; sprites.splice(i, 1);
+        showToast('Tyynyhaulikko!', SHOTGUN_SHELLS + ' panosta, joka laukauksessa viisi I ♥ eläke -tyynyä. Vaihda asetta X:llä.', '#f1948a');
+        continue;
+      }
       if (s.kind === 'cash' && d < 0.5) { money += s.value; showToast(s.label, '+' + s.value + ' € säästöihin', '#82e0aa'); sprites.splice(i, 1); }
       else if (s.kind === 'chest' && d < 1.0) {
         s.kind = 'open';
@@ -325,6 +378,12 @@
     if (dist > 22) return; // far away zombies rest
     z.step += dt * 6;
     if (z.bubble) { z.bubble.t -= dt; if (z.bubble.t <= 0) z.bubble = null; }
+    if (z.mode === 'nap') {
+      z.stunT -= dt;
+      if (!z.bubble || z.bubble.t < 0.2) z.bubble = { text: rnd(['Zzz… I ♥ eläke…', 'Zzz… indeksi… zzz…', 'Niin pehmeä… zzz…', 'Zzz… mökki… zzz…']), t: 3 };
+      if (z.stunT <= 0) { z.mode = 'patrol'; z.sprite = null; z.paint = 0; z.bubble = { text: 'Hyvät päiväunet. Missä se nuori?', t: 2 }; }
+      return;
+    }
     if (z.mode === 'stun') {
       z.stunT -= dt;
       if (z.stunT <= 0) { z.mode = 'patrol'; z.paint = 0; z.sprite = null; z.bubble = { text: 'Kuivui… Eläääke…', t: 1.6 }; }
@@ -357,11 +416,24 @@
       if (!moveBy(z, Math.cos(z.ang) * ps, Math.sin(z.ang) * ps, 0.25) || z.turnT <= 0) { z.ang = rnd([0, Math.PI / 2, Math.PI, -Math.PI / 2]); z.turnT = 1.5 + Math.random() * 2.5; }
     }
     z.hitT -= dt;
+    if (dist < 0.6 && z.hitT <= 0 && pillows > 0) {
+      pillows--; giveNap(z);
+      showToast('Annoit tyynyn', z.def.name + ' halaa I ♥ eläke -tyynyä ja nukahtaa.', '#f1948a');
+      return;
+    }
     if (dist < 0.6 && z.hitT <= 0) {
       z.hitT = 0.8; money -= z.def.take; hurtT = 0.5;
       var k = dist || 1; moveBy(player, dx / k * 0.4, dy / k * 0.4, 0.22);
       showToast('-' + z.def.take + ' € eläkemaksuihin', z.def.name + ': "' + rnd(SHOUTS) + '"', '#f1948a');
     }
+  }
+
+  function giveNap(z) {
+    z.mode = 'nap'; z.stunT = NAP_TIME; z.bubble = { text: 'Oi! I ♥ eläke… zzz…', t: 2.5 };
+    z.sprite = mk(); var x = z.sprite.getContext('2d');
+    x.drawImage(SPR[z.type + 'sit'], 0, 0);
+    x.drawImage(SPR.pillow, 0, 0, 64, 64, 12, 8, 40, 40); // hugged pillow in front of the chest
+    x.fillStyle = '#1c2833'; x.fillRect(25, 30, 6, 1); x.fillRect(33, 30, 6, 1); // closed eyes over the glasses
   }
 
   function shoot() {
@@ -370,6 +442,17 @@
     var a = player.a + (Math.random() - 0.5) * 0.03, c = rnd(PAINT);
     balls.push({ x: player.x + Math.cos(a) * 0.3, y: player.y + Math.sin(a) * 0.3, vx: Math.cos(a) * 13, vy: Math.sin(a) * 13, life: 1.4, color: c, h: 0.46 + Math.random() * 0.04 });
     flash = { c: c, t: 0.06 };
+  }
+
+  function shootPillows() {
+    if (shells <= 0) { if (!toast || toast.title !== 'Tyynyt loppuivat') showToast('Tyynyt loppuivat', 'Haulikko on tyhjä. Vaihdetaan väriläiskäaseeseen.', '#f5b7b1'); weapon = 'paint'; return; }
+    shells--; recoil = 22;
+    for (var k = 0; k < SHOTGUN_SPREAD; k++) {
+      var a = player.a + (k - (SHOTGUN_SPREAD - 1) / 2) * 0.09 + (Math.random() - 0.5) * 0.03, sp = 8 + Math.random() * 1.5;
+      balls.push({ x: player.x + Math.cos(a) * 0.3, y: player.y + Math.sin(a) * 0.3, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1.1, pillow: true, h: 0.3 + Math.random() * 0.12, spin: Math.random() * 6 });
+    }
+    flash = { c: '#fdfefe', t: 0.1 };
+    if (!shells) showToast('Viimeinen panos', 'Haulikko on nyt tyhjä.', '#f5b7b1');
   }
 
   function updateBalls(dt) {
@@ -382,12 +465,18 @@
           var tx = Math.floor(b.x), ty = Math.floor(b.y), face, u;
           if (Math.floor(px) !== tx) { face = b.vx > 0 ? 'W' : 'E'; u = py - Math.floor(py); }
           else { face = b.vy > 0 ? 'N' : 'S'; u = px - Math.floor(px); }
-          wallSplat(tx, ty, face, u, b.color);
+          if (!b.pillow) wallSplat(tx, ty, face, u, b.color);
           return false;
         }
         for (var i = 0; i < zombies.length; i++) {
           var z = zombies[i];
-          if (Math.hypot(z.x - b.x, z.y - b.y) > 0.32) continue;
+          if (Math.hypot(z.x - b.x, z.y - b.y) > (b.pillow ? 0.4 : 0.32)) continue;
+          if (b.pillow) {
+            if (z.mode === 'nap') continue; // already asleep: the pillow flies past
+            giveNap(z); showToast('Tyynyosuma!', z.def.name + ' nappaa I ♥ eläke -tyynyn ja nukahtaa.', '#f1948a');
+            return false;
+          }
+          if (z.mode === 'nap') { paintZombie(z, b.color); return false; }
           if (z.mode === 'stun') z.stunT = Math.min(z.stunT + 1, z.def.stun + 3);
           else { z.mode = 'stun'; z.stunT = z.def.stun; z.bubble = { text: rnd(DRYING), t: 2.2 }; }
           paintZombie(z, b.color);
@@ -439,6 +528,7 @@
     var t = world[ty][tx];
     if (t === LOCK) return TEX_LOCK;
     if (t === EXIT) return TEX_EXIT;
+    if (ty === MEDIA_Y && tx >= MEDIA_X0 && tx <= MEDIA_X1) return TEX_MEDIA + (MEDIA_X1 - tx); // read from inside, facing south
     return roomTex[ty][tx];
   }
 
@@ -507,12 +597,12 @@
 
   function drawSprites(dirX, dirY, plX, plY, half) {
     var list = [];
-    sprites.forEach(function (s) { list.push({ x: s.x, y: s.y, img: SPR[s.kind], scale: s.kind === 'cash' ? 0.6 : 0.8, h: 0 }); });
+    sprites.forEach(function (s) { list.push({ x: s.x, y: s.y, img: SPR[s.kind], scale: s.kind === 'cash' ? 0.6 : s.kind === 'pillow' ? 0.55 : s.kind === 'shotgun' ? 0.7 : 0.8, h: 0 }); });
     zombies.forEach(function (z) {
-      var img = z.mode === 'stun' ? (z.sprite || SPR[z.type + 'sit']) : SPR[z.type][Math.floor(z.step) % 2];
+      var img = z.mode === 'stun' || z.mode === 'nap' ? (z.sprite || SPR[z.type + 'sit']) : SPR[z.type][Math.floor(z.step) % 2];
       list.push({ x: z.x, y: z.y, img: img, scale: 1.05, h: 0, z: z });
     });
-    balls.forEach(function (b) { list.push({ x: b.x, y: b.y, ball: b.color, scale: 0.08, h: b.h }); });
+    balls.forEach(function (b) { list.push(b.pillow ? { x: b.x, y: b.y, img: SPR.pillow, scale: 0.4, h: b.h - 0.2 } : { x: b.x, y: b.y, ball: b.color, scale: 0.08, h: b.h }); });
     invoices.forEach(function (p) { list.push({ x: p.x, y: p.y, img: SPR.invoice, scale: 0.5, h: 0.25 + Math.sin(clock * 8) * 0.04 }); });
 
     var inv = 1 / (plX * dirY - dirX * plY);
@@ -554,11 +644,12 @@
     ctx.font = '600 11px ' + FONT;
     var text = z.mode === 'stun' ? z.bubble.text + ' (' + Math.ceil(z.stunT) + ' s)' : z.bubble.text;
     var w = ctx.measureText(text).width + 12, bx = Math.max(4, Math.min(W - w - 4, x - w / 2)), by = Math.max(4, y - 18);
-    ctx.fillStyle = z.mode === 'stun' ? '#ebf5fb' : '#fdedec'; rr(bx, by, w, 18, 6); ctx.fill();
+    ctx.fillStyle = z.mode === 'stun' ? '#ebf5fb' : z.mode === 'nap' ? '#fdedec' : '#fdedec'; rr(bx, by, w, 18, 6); ctx.fill();
     ctx.fillStyle = '#1c2833'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(text, bx + 6, by + 9.5);
   }
 
   function drawGun() {
+    if (weapon === 'shotgun') { drawShotgun(); drawCross(); return; }
     var bx = W / 2 + 40, by = VIEW_H + recoil * 0.8 - Math.abs(Math.sin(player.bob)) * 4;
     ctx.fillStyle = '#f5cba7'; rr(bx - 70, by - 46, 34, 30, 10); ctx.fill(); // left hand
     ctx.fillStyle = '#2e86c1'; ctx.fillRect(bx - 76, by - 20, 44, 24); // sleeve
@@ -569,6 +660,26 @@
     ctx.fillStyle = '#f5cba7'; rr(bx + 8, by - 30, 30, 32, 10); ctx.fill(); // right hand
     ctx.fillStyle = '#2e86c1'; ctx.fillRect(bx + 10, by - 4, 46, 10);
     if (flash) { ctx.fillStyle = flash.c; ctx.globalAlpha = 0.85; ctx.beginPath(); ctx.arc(bx - 8, by - 124, 9, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1; }
+    drawCross();
+  }
+  function drawShotgun() {
+    var bx = W / 2 + 30, by = VIEW_H + recoil * 0.9 - Math.abs(Math.sin(player.bob)) * 4;
+    ctx.fillStyle = '#f5cba7'; rr(bx - 92, by - 52, 34, 30, 10); ctx.fill(); // left hand on the pump
+    ctx.fillStyle = '#2e86c1'; ctx.fillRect(bx - 100, by - 26, 46, 30);
+    ctx.fillStyle = '#6e2c00'; ctx.beginPath(); ctx.moveTo(bx - 60, by); ctx.lineTo(bx - 34, by - 70); ctx.lineTo(bx + 14, by - 70); ctx.lineTo(bx + 40, by); ctx.closePath(); ctx.fill(); // stock
+    ctx.fillStyle = '#5d6d7e'; ctx.fillRect(bx - 34, by - 140, 20, 80); ctx.fillRect(bx - 12, by - 140, 20, 80); // twin barrels
+    ctx.fillStyle = '#2c3e50'; ctx.fillRect(bx - 34, by - 140, 42, 6);
+    ctx.fillStyle = '#f1948a'; rr(bx - 40, by - 96, 54, 16, 6); ctx.fill(); // pink pump
+    if (shells > 0) { // pillows peeking out of the muzzles
+      ctx.fillStyle = '#fdfefe'; ctx.beginPath(); ctx.ellipse(bx - 24, by - 142, 11, 7, 0, 0, Math.PI * 2); ctx.ellipse(bx - 2, by - 142, 11, 7, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#e74c3c'; ctx.font = '800 9px ' + FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('♥', bx - 24, by - 141); ctx.fillText('♥', bx - 2, by - 141);
+    }
+    ctx.fillStyle = '#1c2833'; ctx.font = '800 10px ' + FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('I ♥', bx - 13, by - 88);
+    ctx.fillStyle = '#f5cba7'; rr(bx + 14, by - 34, 30, 32, 10); ctx.fill(); // right hand
+    ctx.fillStyle = '#2e86c1'; ctx.fillRect(bx + 16, by - 6, 46, 10);
+    if (flash) { ctx.fillStyle = 'rgba(253,254,254,0.8)'; ctx.beginPath(); ctx.arc(bx - 13, by - 152, 16, 0, Math.PI * 2); ctx.fill(); }
+  }
+  function drawCross() {
     // crosshair
     ctx.strokeStyle = 'rgba(255,255,255,0.7)'; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.moveTo(W / 2 - 8, VIEW_H / 2); ctx.lineTo(W / 2 - 3, VIEW_H / 2); ctx.moveTo(W / 2 + 3, VIEW_H / 2); ctx.lineTo(W / 2 + 8, VIEW_H / 2);
@@ -581,9 +692,11 @@
     var y = VIEW_H + (H - VIEW_H) / 2;
     ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.font = '700 16px ' + FONT;
     ctx.fillStyle = '#82e0aa'; ctx.fillText('€ ' + fmt(money == null ? START_MONEY : money), 14, y);
-    ctx.fillStyle = '#ff7fbf'; ctx.fillText('● ' + (ammo == null ? START_BALLS : ammo), 130, y);
+    if (weapon === 'shotgun') { ctx.fillStyle = '#fdfefe'; ctx.fillText('♥≡ ' + shells, 130, y); }
+    else { ctx.fillStyle = '#ff7fbf'; ctx.fillText('● ' + (ammo == null ? START_BALLS : ammo), 130, y); }
     ctx.fillStyle = '#85c1e9'; ctx.fillText('🔑 ' + (passes || 0), 205, y);
-    ctx.fillStyle = treasure ? '#f4d03f' : '#566573'; ctx.fillText('✦ Aarre', 270, y);
+    ctx.fillStyle = pillows ? '#f1948a' : '#566573'; ctx.fillText('♥ ' + (pillows || 0), 262, y);
+    ctx.fillStyle = treasure ? '#f4d03f' : '#566573'; ctx.fillText('✦ Aarre', 318, y);
     ctx.fillStyle = '#d6eaf8'; ctx.textAlign = 'center'; ctx.font = '700 14px ' + FONT;
     ctx.fillText(player ? ROOMS[roomOf(player.x, player.y)].name : 'Eteinen', 450, y);
     // room map with the player's heading
@@ -662,6 +775,7 @@
     if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA')) return;
     if (e.key === 'p' || e.key === 'P') { e.preventDefault(); togglePause(); return; }
     if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); keys.fire = true; return; }
+    if (e.key === 'x' || e.key === 'X' || e.key === '1' || e.key === '2') { e.preventDefault(); switchWeapon(e.key === '1' ? 'paint' : e.key === '2' ? 'shotgun' : null); return; }
     var k = KEYMAP[e.key]; if (!k) return;
     e.preventDefault(); keys[k] = true;
   });
@@ -673,6 +787,13 @@
     b.addEventListener('pointerup', off); b.addEventListener('pointerleave', off); b.addEventListener('pointercancel', off);
     b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
   });
+  function switchWeapon(w) {
+    if (state !== 'run') return;
+    if (!shotgun) { showToast('Ei haulikkoa', 'Tyynyhaulikko odottaa jossain linnassa.', '#d6eaf8'); return; }
+    weapon = w || (weapon === 'paint' ? 'shotgun' : 'paint');
+    showToast(weapon === 'shotgun' ? 'Tyynyhaulikko' : 'Väriläiskäase', weapon === 'shotgun' ? shells + ' panosta jäljellä' : ammo + ' maalikuulaa', '#d6eaf8');
+  }
+  if (swapBtn) swapBtn.addEventListener('click', function (e) { e.preventDefault(); switchWeapon(null); swapBtn.blur(); });
   // mouse look: click the view to lock the pointer, click again to shoot, Esc to release
   canvas.addEventListener('mousedown', function () {
     if (state !== 'run') return;
@@ -691,7 +812,7 @@
     window.linna3dDebug = {
       info: function () {
         var near = zombies ? zombies.filter(function (z) { return Math.hypot(z.x - player.x, z.y - player.y) < 12; }) : [];
-        return { state: state, room: player && roomOf(player.x, player.y), money: money, ammo: ammo, passes: passes, treasure: treasure, toast: toast && toast.title, result: result && result.title,
+        return { state: state, room: player && roomOf(player.x, player.y), money: money, ammo: ammo, pillows: pillows, passes: passes, treasure: treasure, toast: toast && toast.title, result: result && result.title,
           player: player && { x: +player.x.toFixed(2), y: +player.y.toFixed(2), a: +player.a.toFixed(2) }, balls: balls.length, invoices: invoices.length, splatFaces: Object.keys(faceTex).length,
           zombies: near.map(function (z) { return { type: z.type, x: +z.x.toFixed(2), y: +z.y.toFixed(2), mode: z.mode, bubble: z.bubble && z.bubble.text }; }) };
       },
@@ -699,7 +820,7 @@
       step: function (sec) { var n = Math.round(sec / STEP); for (var i = 0; i < n && state === 'run'; i++) update(STEP); draw(); return this.info(); },
       pose: function (x, y, a) { player.x = x; player.y = y; if (a != null) player.a = a; },
       zombie: function (i, o) { var near = zombies.filter(function (z) { return Math.hypot(z.x - player.x, z.y - player.y) < 12; }); for (var k in o) near[i][k] = o[k]; },
-      set: function (o) { if ('money' in o) money = o.money; if ('ammo' in o) ammo = o.ammo; if ('passes' in o) passes = o.passes; if ('treasure' in o) treasure = o.treasure; if ('state' in o) state = o.state; if ('toast' in o) toast = o.toast; },
+      set: function (o) { if ('money' in o) money = o.money; if ('ammo' in o) ammo = o.ammo; if ('shells' in o) shells = o.shells; if ('shotgun' in o) shotgun = o.shotgun; if ('weapon' in o) weapon = o.weapon; if ('passes' in o) passes = o.passes; if ('treasure' in o) treasure = o.treasure; if ('state' in o) state = o.state; if ('toast' in o) toast = o.toast; },
       all: function () { return zombies; },
       cell: function (x, y) { return world[y][x]; },
       fps: function () { var t0 = performance.now(); for (var i = 0; i < 30; i++) draw(); return Math.round(30000 / (performance.now() - t0)); },

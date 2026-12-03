@@ -26,6 +26,7 @@ Peli on piirretty säteenheittotekniikalla. Se on sama vanha temppu, jolla 1990-
       <tbody>
         <tr><th scope="row">Säästöt</th><td class="linna3d-money">1 000 €</td></tr>
         <tr><th scope="row">Maalikuulat</th><td class="linna3d-balls">40</td></tr>
+        <tr><th scope="row">Tyynyt</th><td class="linna3d-pillows">0</td></tr>
         <tr><th scope="row">Kulkuluvat</th><td class="linna3d-pass">0</td></tr>
         <tr><th scope="row">Eläkeaarre</th><td class="linna3d-treasure">Ei vielä</td></tr>
         <tr><th scope="row">Huone</th><td class="linna3d-room">Eteinen</td></tr>
@@ -60,6 +61,14 @@ Tehtävä on sama kuin kaksiulotteisessa versiossa. Eläkeaarre on aarrekammioss
 | Sijoittajazombi | Pysyy etäällä ja lähettää 70 euron laskuja. Laskut lentävät kohti, joten väistä. |
 
 Kun maalikuula osuu, zombi istahtaa lattialle odottamaan, että maali kuivuu. Istuvan zombin taskuista voi löytää kuulia tai rahaa. Jokainen uusi osuma pidentää kuivumisaikaa sekunnilla.
+
+## I ❤️ eläke -tyynyt
+
+Linnan lattioilla lojuu Telan "I ❤️ eläke" -tyynyjä. Ne ovat pelin tehokkain ase, vaikka eivät näytä siltä. Kun tyynyn ottaa mukaan ja kävelee zombia kohti, zombi ei peri rahaa vaan saa tyynyn. Se halaa tyynyä, istahtaa ja nukahtaa 25 sekunniksi. Unissaan se mutisee jotain indeksistä ja mökistä.
+
+Tyynyjä on linnassa kuusi, eli yksi lähes joka huoneessa. Niitä kannattaa säästää sijoittajille ja golfaajille, koska maali kuivuu niistä nopeimmin. Tyyny ei kuivu koskaan.
+
+Opetus on se, että sukupolvien välinen sopu ei synny maalikuulilla vaan pehmeillä arvoilla.
 
 <div class="vm-note" markdown="1">
 
