@@ -2,6 +2,8 @@
 title: 'Sairauspoissaolot maksavat Suomelle noin viisi miljardia euroa vuodessa'
 date: 2026-12-03
 permalink: /posts/2026/12/sairauspoissaolot/
+largeimage: /images/DU.png
+image: /images/DU.png
 summary: 'Blogi | Sairauspoissaoloihin menetetään Suomessa vuosittain noin 25 miljoonaa työpäivää ja viisi miljardia euroa työpanosta. Nämä vaikutukset jäävät usein huomiotta, kun arvioidaan esimerkiksi rokotusohjelmia tai leikkausjonojen lyhentämistä.'
 tags:
   - sairauspoissaolot
