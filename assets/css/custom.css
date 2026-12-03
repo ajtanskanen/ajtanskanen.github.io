@@ -94,3 +94,14 @@
 .loikka-game .vmi-pad { grid-template-columns: 1fr 1.4fr 1fr; }
 .loikka-game .vmi-side { width: 230px; }
 @media (max-width: 1000px) { .loikka-game .vmi-side { width: min(360px, 100%); } }
+
+/* TUPO-tykit: artillery duel with a 640px board */
+.tupo-board-wrap { width: min(640px, calc(100vw - 32px)); }
+.tupo-game .vmi-side { width: 230px; }
+.tupo-game .vmi-pad { grid-template-columns: 1fr 1fr; }
+.tupo-game select { width: 100%; margin: 0 0 10px; padding: 6px 8px; border: 1px solid #c9d3df; border-radius: 6px; background: #fff; font: 500 1.4rem/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #15212a; }
+.tupo-game label { display: block; margin: 0 0 3px; font: 600 1.2rem/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #738a94; text-transform: uppercase; letter-spacing: 0.04em; }
+.tupo-fire { width: 100%; margin: 4px 0 10px; padding: 12px 0; font-size: 1.6rem; background: #c0392b; }
+.tupo-fire:hover { background: #8e2a20; }
+.tupo-fire:disabled { background: #c9d3df; cursor: default; }
+@media (max-width: 1000px) { .tupo-game .vmi-side { width: min(360px, 100%); } }
