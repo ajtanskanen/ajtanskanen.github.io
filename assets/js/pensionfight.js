@@ -948,7 +948,7 @@
     } else if (phase === 'ko' && banner) {
       var ka = 2.8 - phaseT;
       bigText(banner.text, H / 2 - 30, 54, banner.color, pop(ka), -0.06 + Math.sin(ka * 20) * 0.01);
-      if (banner.sub && ka > 0.4) bigText(banner.sub, H / 2 + 18, 22, '#fdfefe', pop(ka - 0.4), 0.03);
+      if (banner.sub && ka > 0.4) bigText(banner.sub, H / 2 + 30, 22, '#fdfefe', pop(ka - 0.4), 0.03);
     } else if (phase === 'match' && quote) {
       var ma = 3.6 - phaseT;
       bigText(quote.who === p1 ? 'OTTELU VOITETTU!' : 'OTTELU HÄVITTY!', H / 2 - 64, 38, quote.who === p1 ? '#f4d03f' : '#ff6b6b', pop(ma), -0.04);
