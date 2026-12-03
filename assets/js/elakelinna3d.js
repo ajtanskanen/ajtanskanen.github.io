@@ -700,6 +700,7 @@
       pose: function (x, y, a) { player.x = x; player.y = y; if (a != null) player.a = a; },
       zombie: function (i, o) { var near = zombies.filter(function (z) { return Math.hypot(z.x - player.x, z.y - player.y) < 12; }); for (var k in o) near[i][k] = o[k]; },
       set: function (o) { if ('money' in o) money = o.money; if ('ammo' in o) ammo = o.ammo; if ('passes' in o) passes = o.passes; if ('treasure' in o) treasure = o.treasure; if ('state' in o) state = o.state; if ('toast' in o) toast = o.toast; },
+      all: function () { return zombies; },
       cell: function (x, y) { return world[y][x]; },
       fps: function () { var t0 = performance.now(); for (var i = 0; i < 30; i++) draw(); return Math.round(30000 / (performance.now() - t0)); },
       draw: draw, canvas: canvas

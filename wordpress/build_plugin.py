@@ -29,6 +29,7 @@ GAMES = {
     'tupo-tykit': '2026-12-03-tupo-tykit.md',
     'elakejahti': '2026-12-03-elakejahti.md',
     'elakelinna': '2026-12-03-elakelinna.md',
+    'elakelinna-3d': '2026-12-03-elakelinna-3d.md',
 }
 
 PAGE = '''<!doctype html>
