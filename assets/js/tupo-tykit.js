@@ -456,7 +456,7 @@
 
   // ---------- layout ----------
   function resize() {
-    var avail = Math.min(root.querySelector('.tupo-board-wrap').clientWidth, W);
+    var avail = Math.max(240, Math.min(root.querySelector('.tupo-board-wrap').clientWidth, W * 1.2, (window.innerHeight - 110) * W / H));
     var scale = avail / W, dpr = window.devicePixelRatio || 1;
     canvas.style.width = W * scale + 'px'; canvas.style.height = H * scale + 'px';
     canvas.width = Math.round(W * scale * dpr); canvas.height = Math.round(H * scale * dpr);

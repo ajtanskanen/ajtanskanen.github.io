@@ -57,8 +57,8 @@
 
   var cell = 26;
   function resize() {
-    var avail = Math.min(root.querySelector('.fipo-board-wrap').clientWidth, 360);
-    cell = Math.max(16, Math.floor(avail / COLS));
+    var avail = Math.min(root.querySelector('.fipo-board-wrap').clientWidth, 432);
+    cell = Math.max(16, Math.min(Math.floor(avail / COLS), Math.floor((window.innerHeight - 110) / ROWS)));
     var dpr = window.devicePixelRatio || 1;
     canvas.style.width = cell * COLS + 'px';
     canvas.style.height = cell * ROWS + 'px';
