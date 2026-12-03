@@ -4,15 +4,10 @@
     <p class="vmi-msg tupo-msg" role="status"></p>
   </div>
   <div class="vmi-side">
-    <label for="tupo-mode">Pelaat</label>
-    <select id="tupo-mode" class="tupo-mode">
-      <option value="p">Palkansaajia (vastassa tietokone)</option>
-      <option value="t">Työnantajia (vastassa tietokone)</option>
-      <option value="2">Kaksinpeli samalla koneella</option>
-    </select>
     <button type="button" class="fipo-btn fipo-start tupo-start">Aloita</button>
     <table class="vmi-table vmi-stats">
       <tbody>
+        <tr><th scope="row">Puoli</th><td class="tupo-side">–</td></tr>
         <tr><th scope="row">Vuorossa</th><td class="tupo-turn">–</td></tr>
         <tr><th scope="row">Kulma</th><td class="tupo-angle">–</td></tr>
         <tr><th scope="row">Voima</th><td class="tupo-power">–</td></tr>
@@ -28,7 +23,7 @@
       <button type="button" class="fipo-btn" data-hold="up" aria-label="Voima suuremmaksi">Voima +</button>
     </div>
     <button type="button" class="fipo-btn tupo-fire" disabled>Laukaise</button>
-    <p class="vmi-keys">Sivunuolet kääntävät tykkiä, ylös ja alas säätävät voimaa, välilyönti laukaisee. Numerot 1–3 vaihtavat asetta.</p>
+    <p class="vmi-keys">Valitse puoli peliruudulta napauttamalla korttia tai nuolilla ja Enterillä. Ottelussa sivunuolet kääntävät tykkiä, ylös ja alas säätävät voimaa, välilyönti laukaisee. Numerot 1–3 vaihtavat asetta.</p>
   </div>
 </div>
 

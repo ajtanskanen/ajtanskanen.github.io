@@ -13,7 +13,7 @@ tags:
 
 Suomalaisessa työmarkkinapolitiikassa on aina ollut kaksi puolta, ja ne ovat yleensä eri mieltä. Joskus erimielisyys ratkaistaan neuvottelemalla, joskus lakolla tai työsululla. Tässä pelissä se ratkaistaan tykeillä.
 
-Palkansaajat ovat vasemmalla ja työnantajat oikealla. Välissä on kukkula, jonka yli ei ammuta suoraan. Pelaaja säätää tykin kulman ja voiman, valitsee aseen ja laukaisee. Suhdanne puhaltaa joka vuorolla eri suuntaan, joten sama tähtäys ei toimi kahta kertaa.
+Puoli valitaan pelin alussa suoraan peliruudulta: palkansaajat, työnantajat tai kaksinpeli samalla koneella. Palkansaajat ovat vasemmalla ja työnantajat oikealla. Välissä on kukkula, jonka yli ei ammuta suoraan. Pelaaja säätää tykin kulman ja voiman, valitsee aseen ja laukaisee. Suhdanne puhaltaa joka vuorolla eri suuntaan, joten sama tähtäys ei toimi kahta kertaa.
 
 **[Pelaa koko ruudulla →](/pelit/tupo-tykit/)**
 

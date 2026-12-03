@@ -10,7 +10,7 @@
   var canvas = root.querySelector('canvas.tupo-board');
   var ctx = canvas.getContext('2d');
   var startBtn = root.querySelector('.tupo-start'), fireBtn = root.querySelector('.tupo-fire');
-  var modeSel = root.querySelector('.tupo-mode'), weaponSel = root.querySelector('.tupo-weapon');
+  var sideEl = root.querySelector('.tupo-side'), weaponSel = root.querySelector('.tupo-weapon');
   var msgEl = root.querySelector('.tupo-msg');
   var turnEl = root.querySelector('.tupo-turn'), angleEl = root.querySelector('.tupo-angle');
   var powerEl = root.querySelector('.tupo-power'), windEl = root.querySelector('.tupo-wind');
@@ -36,6 +36,14 @@
   // ---------- state ----------
   var ground, tanks, cur, shots, wind, state, proj, booms, debris, toast, t = 0, last, acc, result, mode, aiTimer, aiPlan, aiTurns;
   var keys = {};
+  // side choices shown as cards on the start screen
+  var MODES = [
+    { key: 'p', title: 'Palkansaajat', sub: 'vastassa tietokone', tanks: [0] },
+    { key: 't', title: 'Työnantajat', sub: 'vastassa tietokone', tanks: [1] },
+    { key: '2', title: 'Kaksinpeli', sub: 'kaksi pelaajaa, yksi kone', tanks: [0, 1] }
+  ];
+  var selIdx = 0, selArmed = false, CARD = { x0: 35, y: 122, w: 180, h: 168, gap: 15 };
+  function modeName(m) { return m === 'p' ? 'Palkansaajat' : m === 't' ? 'Työnantajat' : 'Kaksinpeli'; }
 
   function rand(a, b) { return a + Math.random() * (b - a); }
 
@@ -57,9 +65,15 @@
 
   function tankY(x) { var y = H; for (var i = -10; i <= 10; i++) y = Math.min(y, ground[Math.max(0, Math.min(W - 1, Math.round(x + i)))]); return y; }
 
+  function openSelect() {
+    state = 'select'; selArmed = true; proj = []; booms = []; debris = []; toast = null; result = null;
+    startBtn.textContent = 'Aloita';
+    say('Valitse puoli: nuolet vaihtavat, Enter tai välilyönti aloittaa. Voit myös napauttaa korttia.');
+    hud(); draw();
+  }
   function newGame() {
     makeGround();
-    mode = modeSel.value;
+    mode = MODES[selIdx].key;
     tanks = SIDES.map(function (s, i) {
       var x = i ? 570 : 70;
       return { side: s, x: x, y: tankY(x), hp: 100, angle: i ? 132 : 48, power: 62, weapon: 0,
@@ -406,6 +420,47 @@
     if (sub2) { ctx.fillStyle = '#f2b134'; ctx.font = '600 13px ' + FONT; ctx.fillText(sub2, W / 2, H / 2 + 38); }
   }
 
+  function miniTank(x, y, side, flip) {
+    var s = SIDES[side], a = (flip ? 132 : 48) * Math.PI / 180;
+    ctx.strokeStyle = '#2b2b2b'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x, y - 12); ctx.lineTo(x + Math.cos(a) * 22, y - 12 - Math.sin(a) * 22); ctx.stroke(); ctx.lineCap = 'butt';
+    ctx.fillStyle = s.color; ctx.beginPath(); ctx.arc(x, y - 10, 9, Math.PI, 0); ctx.fill();
+    ctx.fillStyle = s.dark; rr(x - 17, y - 10, 34, 10, 4); ctx.fill();
+    ctx.fillStyle = '#333'; for (var k = -12; k <= 12; k += 8) { ctx.beginPath(); ctx.arc(x + k, y - 2, 2.5, 0, Math.PI * 2); ctx.fill(); }
+  }
+  function drawSelect() {
+    ctx.fillStyle = 'rgba(13,27,42,0.78)'; ctx.fillRect(0, 0, W, H);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#fff'; ctx.font = '800 30px ' + FONT; ctx.fillText('TUPO-tykit', W / 2, 52);
+    ctx.fillStyle = '#f2b134'; ctx.font = '700 15px ' + FONT; ctx.fillText('VALITSE PUOLI', W / 2, 90);
+    MODES.forEach(function (m, i) {
+      var x = CARD.x0 + i * (CARD.w + CARD.gap), y = CARD.y, on = i === selIdx, pulse = on ? 1 + Math.sin(t * 5) * 0.02 : 1;
+      ctx.save(); ctx.translate(x + CARD.w / 2, y + CARD.h / 2); ctx.scale(pulse, pulse); ctx.translate(-CARD.w / 2, -CARD.h / 2);
+      var col = m.tanks.length === 2 ? '#5d6d7e' : SIDES[m.tanks[0]].color;
+      ctx.fillStyle = on ? col : 'rgba(255,255,255,0.08)'; rr(0, 0, CARD.w, CARD.h, 12); ctx.fill();
+      if (m.tanks.length === 2) { ctx.save(); rr(0, 0, CARD.w, CARD.h, 12); ctx.clip(); ctx.fillStyle = on ? SIDES[1].color : 'rgba(29,78,140,0.25)'; ctx.beginPath(); ctx.moveTo(CARD.w * 0.62, 0); ctx.lineTo(CARD.w, 0); ctx.lineTo(CARD.w, CARD.h); ctx.lineTo(CARD.w * 0.38, CARD.h); ctx.fill(); ctx.fillStyle = on ? SIDES[0].color : 'rgba(192,57,43,0.25)'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(CARD.w * 0.62, 0); ctx.lineTo(CARD.w * 0.38, CARD.h); ctx.lineTo(0, CARD.h); ctx.fill(); ctx.restore(); }
+      else if (!on) { ctx.fillStyle = col; ctx.globalAlpha = 0.3; rr(0, 0, CARD.w, CARD.h, 12); ctx.fill(); ctx.globalAlpha = 1; }
+      ctx.lineWidth = on ? 4 : 1.5; ctx.strokeStyle = on ? '#f4d03f' : 'rgba(255,255,255,0.3)'; rr(0, 0, CARD.w, CARD.h, 12); ctx.stroke();
+      // tank pictures on a little hill
+      ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.ellipse(CARD.w / 2, 92, 70, 10, 0, 0, Math.PI * 2); ctx.fill();
+      if (m.tanks.length === 1) miniTank(CARD.w / 2, 90, m.tanks[0], m.tanks[0] === 1);
+      else { miniTank(CARD.w / 2 - 38, 90, 0, false); miniTank(CARD.w / 2 + 38, 90, 1, true); }
+      ctx.fillStyle = '#fff'; ctx.font = '800 18px ' + FONT; ctx.fillText(m.title, CARD.w / 2, 122);
+      ctx.fillStyle = on ? '#fdfefe' : '#c9d3df'; ctx.font = '400 12px ' + FONT; ctx.fillText(m.sub, CARD.w / 2, 144);
+      ctx.fillStyle = '#f4d03f'; ctx.font = '800 11px ' + FONT; ctx.fillText(String(i + 1), 14, 16);
+      ctx.restore();
+    });
+    ctx.fillStyle = '#c9d3df'; ctx.font = '500 12px ' + FONT;
+    ctx.fillText('← → valitse · Enter tai välilyönti aloittaa · tai napauta korttia', W / 2, 326);
+    ctx.fillStyle = '#9fb2c6'; ctx.font = '400 11px ' + FONT;
+    ctx.fillText('Kummallakin puolella on samat tykit. Suhdanne puhaltaa molempiin suuntiin.', W / 2, 348);
+  }
+  function selectLoop(now) {
+    if (state !== 'select') return;
+    t += Math.min(0.05, (now - (last || now)) / 1000); last = now; draw();
+    requestAnimationFrame(selectLoop);
+  }
+
   function draw() {
     drawBackground();
     drawGround();
@@ -428,13 +483,15 @@
     ctx.fillStyle = '#6b5033';
     debris.forEach(function (d) { ctx.fillRect(d.x, d.y, 3, 3); });
     drawHud();
-    if (state === 'idle') overlay('TUPO-tykit', 'Palkansaajat ja työnantajat ampuvat vuorotellen.', 'Valitse puoli ja paina Aloita');
+    if (state === 'select') drawSelect();
     else if (state === 'over' && result) overlay(result.title, result.sub, result.sub2);
   }
 
   function hud() {
     if (!tanks) return;
     var tk = tanks[cur];
+    if (sideEl) sideEl.textContent = state === 'select' ? '–' : modeName(mode);
+    if (state === 'select') { turnEl.textContent = angleEl.textContent = powerEl.textContent = windEl.textContent = '–'; fireBtn.disabled = true; return; }
     turnEl.textContent = state === 'over' ? 'Peli päättyi' : tk.side.name + (isAi(cur) ? ' (tietokone)' : '');
     angleEl.textContent = Math.round(tk.angle) + '°';
     powerEl.textContent = Math.round(tk.power);
@@ -468,6 +525,18 @@
   var KEYMAP = { ArrowLeft: 'left', a: 'left', A: 'left', ArrowRight: 'right', d: 'right', D: 'right',
     ArrowUp: 'up', w: 'up', W: 'up', ArrowDown: 'down', s: 'down', S: 'down' };
   document.addEventListener('keydown', function (e) {
+    if (state === 'select') {
+      if (!selArmed && document.activeElement !== canvas) return;
+      if (e.target && (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT' || e.target.tagName === 'BUTTON')) return;
+      var n = selIdx;
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') n = Math.max(0, selIdx - 1);
+      else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') n = Math.min(MODES.length - 1, selIdx + 1);
+      else if (e.key >= '1' && e.key <= '3') n = +e.key - 1;
+      else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); newGame(); return; }
+      else return;
+      e.preventDefault(); selIdx = n; say('Valittuna: ' + MODES[n].title + ', ' + MODES[n].sub + '.'); draw();
+      return;
+    }
     if (state !== 'aim' || isAi(cur)) return;
     if (e.target && (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT')) return;
     if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); fire(); return; }
@@ -492,8 +561,20 @@
     tanks[cur].weapon = +weaponSel.value; weaponSel.blur(); canvas.focus({ preventScroll: true });
   });
   fireBtn.addEventListener('click', function () { fire(); fireBtn.blur(); canvas.focus({ preventScroll: true }); });
-  startBtn.addEventListener('click', function () { newGame(); startBtn.blur(); canvas.focus({ preventScroll: true }); });
-  modeSel.addEventListener('change', function () { if (state !== 'idle') newGame(); });
+  startBtn.addEventListener('click', function () {
+    if (state === 'select') newGame(); else { openSelect(); last = performance.now(); requestAnimationFrame(selectLoop); }
+    startBtn.blur(); canvas.focus({ preventScroll: true });
+  });
+  // tap a card on the start screen
+  canvas.addEventListener('pointerdown', function (e) {
+    if (state !== 'select') return;
+    var r = canvas.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W, y = (e.clientY - r.top) / r.height * H;
+    for (var i = 0; i < MODES.length; i++) {
+      var cx = CARD.x0 + i * (CARD.w + CARD.gap);
+      if (x >= cx && x <= cx + CARD.w && y >= CARD.y && y <= CARD.y + CARD.h) { selIdx = i; selArmed = true; e.preventDefault(); newGame(); return; }
+    }
+    selArmed = true;
+  });
 
   // Test hook, only active with #tupo-debug in the URL
   if (location.hash === '#tupo-debug') {
@@ -508,14 +589,15 @@
       set: function (o) { if ('wind' in o) wind = o.wind; if ('hp0' in o) tanks[0].hp = o.hp0; if ('hp1' in o) tanks[1].hp = o.hp1; if ('shots' in o) shots = o.shots; if ('toast' in o) toast = o.toast; },
       best: function () { var b = null, me = tanks[cur], foe = tanks[1 - cur]; for (var a = 5; a <= 175; a += 1) for (var p = 20; p <= 100; p += 1) { var l = simulateLanding(me, a, p); if (!l) continue; var e = Math.hypot(l.x - foe.x, l.y - foe.y); if (!b || e < b.err) b = { angle: a, power: p, err: e }; } return b; },
       proj: function () { return proj.filter(function (p) { return !p.done; }).map(function (p) { return { x: Math.round(p.x), y: Math.round(p.y) }; }); },
-      draw: function () { draw(); }, canvas: canvas
+      draw: function () { draw(); }, canvas: canvas,
+      select: function (i) { selIdx = i; newGame(); }, mode: function () { return mode; }
     };
   }
 
   makeGround();
-  mode = modeSel.value;
+  mode = 'p';
   tanks = SIDES.map(function (s, i) { var x = i ? 570 : 70; return { side: s, x: x, y: tankY(x), hp: 100, angle: i ? 132 : 48, power: 62, weapon: 0, ammo: [] }; });
-  cur = 0; shots = 0; wind = 0; proj = []; booms = []; debris = []; state = 'idle';
+  cur = 0; shots = 0; wind = 0; proj = []; booms = []; debris = []; state = 'select';
   window.addEventListener('resize', resize);
-  resize(); hud();
+  resize(); hud(); last = performance.now(); requestAnimationFrame(selectLoop);
 })();
