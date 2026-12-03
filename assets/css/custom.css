@@ -88,3 +88,9 @@
 .rata-game .vmi-side { width: 230px; }
 @media (max-width: 1000px) { .rata-game .vmi-side { width: min(360px, 100%); } }
 .rata-icon { display: inline-block; width: 1.6em; margin-right: 6px; border-radius: 3px; color: #fff; font-weight: 700; text-align: center; }
+
+/* Tuottavuusloikka: platformer with a 640px board */
+.loikka-board-wrap { width: min(640px, calc(100vw - 32px)); }
+.loikka-game .vmi-pad { grid-template-columns: 1fr 1.4fr 1fr; }
+.loikka-game .vmi-side { width: 230px; }
+@media (max-width: 1000px) { .loikka-game .vmi-side { width: min(360px, 100%); } }
