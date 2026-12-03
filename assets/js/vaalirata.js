@@ -51,8 +51,10 @@
     ['Leikkauslista', 'Joku kysyi, mistä sinä leikkaisit. Hiljaisuus.', '✂', '#d35400', 2],
     ['Poliittinen lakko', 'Tie on suljettu mielenilmauksen ajaksi.', '!', '#b03a2e', 2],
     ['Velkajarru', 'Jarru on kytketty. Kaasupoljin on vaalilupauksissa.', '×', '#34495e', 2],
+    ['Eläkeleikkaus', 'Kukaan ei ehdottanut sitä. Kaikki kysyivät, ehdotatko.', '↓', '#a93226', 2],
     ['Hyvinvointialueen alijäämä', 'Kuoppa, joka syvenee joka kerta kun sitä katsoo.', '€', '#16a085', 3],
     ['Työttömyysluvut', 'Tilastokeskus julkaisi uudet luvut. Ne eivät ole hyviä.', '%', '#6c7a89', 3],
+    ['Kansaneläkkeen pohjaosa', 'Poistettiin 1996. Joku muisti sen juuri ennen vaaleja.', '¤', '#5d6d7e', 3],
     ['Vaalirahailmoitus', 'Unohtunut lahjoitus löytyi juuri ennen vaaleja.', '€', '#1e8449', 4]
   ].map(function (o) { return { name: o[0], line: o[1], icon: o[2], color: o[3], first: o[4] }; });
 

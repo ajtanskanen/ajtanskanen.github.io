@@ -47,8 +47,8 @@ Tässä pelissä ajat ehdokkaan vaalibussia kotikunnan torilta Eduskuntatalolle.
 
 1. **Kotikunnan tori.** Kampanja alkaa kahvinkeittimen ja esitteiden kanssa. Tie on suora, ja vastaan tulee lähinnä paikallislehden toimittaja.
 2. **Puoluevaltuusto.** Nyt pitää näkyä. Gallupit alkavat liikkua ja somessa joku on aina eri mieltä.
-3. **Vaalitentti.** Aurinko laskee ja kysymykset vaikeutuvat. Tiellä on leikkauslistoja ja velkajarru.
-4. **Ennakkoäänestys.** Mutkat tiukkenevat. Hyvinvointialueiden alijäämät ja työttömyysluvut eivät väisty itsestään.
+3. **Vaalitentti.** Aurinko laskee ja kysymykset vaikeutuvat. Tiellä on leikkauslistoja, velkajarru ja kysymys eläkkeistä.
+4. **Ennakkoäänestys.** Mutkat tiukkenevat. Hyvinvointialueiden alijäämät, työttömyysluvut ja kansaneläkkeen pohjaosa eivät väisty itsestään.
 5. **Vaalivalvojaiset.** Pimeää, kiire ja lopuksi Eduskuntatalon pylväät.
 
 ## Esteet
@@ -70,6 +70,10 @@ Tässä pelissä ajat ehdokkaan vaalibussia kotikunnan torilta Eduskuntatalolle.
 **Poliittinen lakko** sulkee tien. Kannattaa hidastaa ja miettiä, kenen puolella on, koska joku kysyy sitäkin.
 
 **Velkajarru** on jarru, jonka kaikki hyväksyvät periaatteessa. Kaasupoljin on vaalilupausten puolella.
+
+**Eläkeleikkaus** on este, jota kukaan ei ole asettanut tielle, mutta jokainen ehdokas joutuu väistämään. Kysymys kuuluu aina: ”Leikkaatteko eläkkeitä?” Oikea vastaus on pitkä, ja siksi se on väärä.
+
+**Kansaneläkkeen pohjaosa** poistettiin vuonna 1996. Sen jälkeen se on palannut keskusteluun suunnilleen joka vaalien alla: joku haluaa sen takaisin, joku toinen laskee, paljonko se maksaisi, ja kolmas huomaa, ettei kukaan muista, mikä se oli.
 
 **Hyvinvointialueen alijäämä** on kuoppa, joka syvenee joka kerta, kun sitä katsoo. Paikkaaminen kuuluu seuraavalle vaalikaudelle.
 
