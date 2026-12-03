@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Talouspelit
  * Description: Talouspoliittiset selainpelit upotettavina. Lyhytkoodi: [talouspeli peli="elakejahti"]. Kaikki pelit: [talouspeli peli="lista"].
- * Version: 1.2.0
+ * Version: 1.1.0
  * Author: Antti Tanskanen
  * Author URI: https://ajtanskanen.github.io
  * Requires at least: 5.0
@@ -28,7 +28,6 @@ function talouspelit_games() {
 		'tupo-tykit'       => array( 'TUPO-tykit: työmarkkinoiden kaksintaistelu', 800 ),
 		'elakejahti'       => array( 'Eläkejahti: nuori sukupolvi sokkelossa', 900 ),
 		'elakelinna'       => array( 'Eläkelinna: nuori etsii eläkeaarrettaan', 800 ),
-		'elakelinna-3d'    => array( 'Eläkelinna 3D: zombit tulevat silmille', 800 ),
 	);
 }
 
@@ -73,7 +72,7 @@ function talouspelit_shortcode( $atts ) {
 	$src = plugins_url( 'games/' . $slug . '.html', __FILE__ );
 
 	return sprintf(
-		'<div class="talouspeli-wrap%1$s"><iframe class="talouspeli" src="%2$s" title="%3$s" loading="lazy" allow="fullscreen; pointer-lock" style="display:block;width:100%%;height:%4$dpx;border:0;overflow:hidden;" data-fixed-height="%5$s"></iframe></div>',
+		'<div class="talouspeli-wrap%1$s"><iframe class="talouspeli" src="%2$s" title="%3$s" loading="lazy" allow="fullscreen" style="display:block;width:100%%;height:%4$dpx;border:0;overflow:hidden;" data-fixed-height="%5$s"></iframe></div>',
 		esc_attr( $align ),
 		esc_url( $src ),
 		esc_attr( $games[ $slug ][0] ),
