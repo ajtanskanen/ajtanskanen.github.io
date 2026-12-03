@@ -1,0 +1,79 @@
+---
+layout: null
+permalink: /pelit/pension-fighter/
+sitemap: false
+---
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Pension Fighter: the clash of generations – peli</title>
+<link rel="canonical" href="{{ site.url }}/posts/2026/12/pension-fight/">
+<meta name="description" content="Nuoret vastaan suuret ikäluokat. Valitse puolesi ja taistelijasi, ja ottele kolmea toisen sukupolven edustajaa vastaan.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pension Fighter: the clash of generations">
+<meta property="og:description" content="Nuoret vastaan suuret ikäluokat. Peli toimii suoraan selaimessa.">
+<meta property="og:image" content="{{ site.url }}/images/pension-fight/kansi.jpg">
+<meta property="og:url" content="{{ site.url }}/pelit/pension-fighter/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ site.url }}/images/pension-fight/kansi.jpg">
+<style>
+  html, body { margin: 0; height: 100%; background: #0f1d2b; overflow: hidden; overscroll-behavior: none; }
+  body { font: 500 13px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #d6eaf8; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  #pensionfight { display: flex; flex-direction: column; align-items: center; height: 100%; height: 100dvh; }
+  .pfight-bar { display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; padding: 5px 10px; background: #0b1622; white-space: nowrap; }
+  .pfight-bar b { color: #fff; }
+  .pfight-bar button { padding: 5px 14px; border: 0; border-radius: 6px; background: #e8704f; color: #fff; font: 700 13px/1.2 inherit; font-family: inherit; cursor: pointer; }
+  .pfight-bar button:hover { background: #c95a3c; }
+  .pfight-bar .pfight-full { background: #2e86c1; }
+  .pfight-bar .spacer { flex: 1; }
+  .pfight-bar a { color: #85c1e9; text-decoration: none; }
+  .pfight-stage { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 0; }
+  .pfight-board { display: block; outline: none; touch-action: none; }
+  .pfight-msg { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .pfight-touch { display: none; }
+  @media (hover: none) and (pointer: coarse) {
+    .pfight-touch { display: block; }
+    .pfight-touch button { position: absolute; width: 54px; height: 54px; border: 2px solid rgba(255,255,255,0.55); border-radius: 50%; background: rgba(11,22,34,0.4); color: #fff; font: 700 18px/1 inherit; font-family: inherit; touch-action: none; }
+    .pfight-touch [data-hold="left"] { left: 8px; bottom: 40px; }
+    .pfight-touch [data-hold="right"] { left: 120px; bottom: 40px; }
+    .pfight-touch [data-hold="up"] { left: 64px; bottom: 96px; }
+    .pfight-touch [data-hold="down"] { left: 64px; bottom: 8px; }
+    .pfight-touch [data-hold="punch"] { right: 72px; bottom: 72px; font-size: 12px; }
+    .pfight-touch [data-hold="kick"] { right: 8px; bottom: 72px; font-size: 12px; }
+    .pfight-touch [data-hold="special"] { right: 72px; bottom: 8px; font-size: 11px; background: rgba(46,134,193,0.5); }
+    .pfight-touch [data-hold="super"] { right: 8px; bottom: 8px; font-size: 12px; background: rgba(230,126,34,0.55); }
+  }
+  @media (max-width: 520px) { .pfight-bar .hide-narrow { display: none; } }
+</style>
+</head>
+<body>
+<div id="pensionfight" data-embed>
+  <div class="pfight-bar">
+    <button type="button" class="pfight-start">Aloita</button>
+    <span class="hide-narrow">Puoli <b class="pfight-side">–</b></span>
+    <span class="hide-narrow">Vastustaja <b class="pfight-opp">–</b></span>
+    <span>Pisteet <b class="pfight-score">0</b></span>
+    <span class="spacer"></span>
+    <button type="button" class="pfight-full" aria-label="Koko näyttö">⛶</button>
+    <a href="{{ site.url }}/posts/2026/12/pension-fight/" target="_blank" rel="noopener">Blogi ↗</a>
+  </div>
+  <div class="pfight-stage">
+    <canvas class="pfight-board" tabindex="0" aria-label="Pelinäkymä: kaksi ottelijaa kehässä, terveyspalkit ja aika"></canvas>
+    <div class="pfight-touch">
+      <button type="button" data-hold="left" aria-label="Vasemmalle">←</button>
+      <button type="button" data-hold="right" aria-label="Oikealle">→</button>
+      <button type="button" data-hold="up" aria-label="Hyppää">↑</button>
+      <button type="button" data-hold="down" aria-label="Kyykky">↓</button>
+      <button type="button" data-hold="punch" aria-label="Lyö">Lyö</button>
+      <button type="button" data-hold="kick" aria-label="Potkaise">Potku</button>
+      <button type="button" data-hold="special" aria-label="Erikoisliike">Erik.</button>
+      <button type="button" data-hold="super" aria-label="Superliike">Super</button>
+    </div>
+  </div>
+  <p class="pfight-msg" role="status"></p>
+</div>
+<script src="/assets/js/pensionfight.js"></script>
+</body>
+</html>

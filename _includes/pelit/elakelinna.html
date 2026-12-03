@@ -1,0 +1,38 @@
+<div id="elakelinna" class="vmi-game linna-game" markdown="0">
+  <div class="vmi-board-wrap linna-board-wrap">
+    <canvas class="vmi-board linna-board" tabindex="0" aria-label="Pelinäkymä: linnan huone ylhäältä, nuori pelaaja ja laahustavat zombit"></canvas>
+    <p class="vmi-msg linna-msg" role="status"></p>
+  </div>
+  <div class="vmi-side">
+    <button type="button" class="fipo-btn fipo-start linna-start">Aloita</button>
+    <table class="vmi-table vmi-stats">
+      <tbody>
+        <tr><th scope="row">Säästöt</th><td class="linna-money">1 000 €</td></tr>
+        <tr><th scope="row">Maalikuulat</th><td class="linna-forms">30</td></tr>
+        <tr><th scope="row">Kulkuluvat</th><td class="linna-keys-count">0</td></tr>
+        <tr><th scope="row">Eläkeaarre</th><td class="linna-treasure">Ei vielä</td></tr>
+        <tr><th scope="row">Huone</th><td class="linna-room">Eteinen</td></tr>
+        <tr><th scope="row">Ennätys</th><td class="linna-best">–</td></tr>
+      </tbody>
+    </table>
+    <div class="vmi-pad">
+      <button type="button" class="fipo-btn" data-hold="up" aria-label="Ylös">↑</button>
+      <button type="button" class="fipo-btn" data-hold="left" aria-label="Vasemmalle">←</button>
+      <button type="button" class="fipo-btn" data-hold="fire" aria-label="Ammu väriläiskä">●</button>
+      <button type="button" class="fipo-btn" data-hold="right" aria-label="Oikealle">→</button>
+      <button type="button" class="fipo-btn" data-hold="down" aria-label="Alas">↓</button>
+    </div>
+    <table class="vmi-table vmi-legend">
+      <caption>Zombit</caption>
+      <thead><tr><th scope="col">Zombi</th><th scope="col">Tapa</th></tr></thead>
+      <tbody>
+        <tr><td><span class="vmi-swatch" style="background:#8e6f4e"></span>Eläkeläinen</td><td>Laahustaa, perii 40 €</td></tr>
+        <tr><td><span class="vmi-swatch" style="background:#2e86c1"></span>Golfaaja</td><td>Nopea, perii 60 €</td></tr>
+        <tr><td><span class="vmi-swatch" style="background:#5b2c6f"></span>Sijoittaja</td><td>Lähettää laskuja</td></tr>
+      </tbody>
+    </table>
+    <p class="vmi-keys">Nuolet tai WASD liikuttavat, välilyönti ampuu katsesuuntaan. Pohjassa pitäminen ampuu sarjaa. P pitää tauon.</p>
+  </div>
+</div>
+
+<script src="/assets/js/elakelinna.js" defer></script>

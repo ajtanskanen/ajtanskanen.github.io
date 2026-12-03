@@ -15,33 +15,9 @@ Eduskuntavaalit pidetään huhtikuussa 2027. Ehdokkaalle matka eduskuntaan on ki
 
 Tässä pelissä ajat ehdokkaan vaalibussia kotikunnan torilta Eduskuntatalolle. Matkalla on viisi etappia. Jokaisesta etapista saa lisää kampanja-aikaa, ja tieltä kerätään ääniä. Esteisiin törmääminen hidastaa ja maksaa ääniä. Jos ehdit maaliin ja ääniä on yli läpimenorajan, pääset eduskuntaan.
 
-<div id="vaalirata" class="vmi-game rata-game" markdown="0">
-  <div class="vmi-board-wrap rata-board-wrap">
-    <canvas class="vmi-board rata-board" tabindex="0" aria-label="Pelinäkymä: vaalibussi tiellä kohti eduskuntaa"></canvas>
-    <p class="vmi-msg rata-msg" role="status"></p>
-  </div>
-  <div class="vmi-side">
-    <button type="button" class="fipo-btn fipo-start rata-start">Aloita</button>
-    <table class="vmi-table vmi-stats">
-      <tbody>
-        <tr><th scope="row">Aikaa</th><td class="rata-time">26 s</td></tr>
-        <tr><th scope="row">Äänet</th><td class="rata-votes">0</td></tr>
-        <tr><th scope="row">Läpimenoraja</th><td class="rata-thr">–</td></tr>
-        <tr><th scope="row">Etappi</th><td class="rata-stage">1/5</td></tr>
-        <tr><th scope="row">Ennätys</th><td class="rata-best">0</td></tr>
-      </tbody>
-    </table>
-    <div class="vmi-pad">
-      <button type="button" class="fipo-btn" data-hold="left" aria-label="Vasemmalle">←</button>
-      <button type="button" class="fipo-btn" data-hold="brake" aria-label="Jarru">▼</button>
-      <button type="button" class="fipo-btn" data-hold="gas" aria-label="Kaasu">▲</button>
-      <button type="button" class="fipo-btn" data-hold="right" aria-label="Oikealle">→</button>
-    </div>
-    <p class="vmi-keys">Nuoli ylös tai W kaasuttaa, alas tai S jarruttaa, sivunuolet tai A/D kääntävät. P pitää tauon. Puhelimella käytä nappeja.</p>
-  </div>
-</div>
+**[Pelaa koko ruudulla →](/pelit/vaalirata/)**
 
-<script src="/assets/js/vaalirata.js" defer></script>
+{% include pelit/vaalirata.html %}
 
 ## Etapit
 

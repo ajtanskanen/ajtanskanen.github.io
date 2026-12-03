@@ -15,38 +15,9 @@ Suomen julkista taloutta pitäisi sopeuttaa miljardeilla. Sopeuttaminen on palap
 
 Pelin kulku on tuttua Tetris-pelist: Täytä palikoilla vaakarivejä. Jokainen täysi rivi antaa 100 miljoonaa euroa sopeutusta julkiselle taloudelle, ja usean rivin kerralla tyhjentämisestä saa Brysselistä lisäbonusta. Jokainen sopeutettu miljardi vaikeuttaa urakkaa, ja tavoite on FIPO-ryhmän haarukan maksimi 11 miljardia. Alussa palikat ovat pieniä ja tuttuja, kuten menokehys ja kehysriihi. Myöhemmin mukaan tulevat kontrollitili, velkakestävyysanalyysi ja lopulta yleinen poikkeuslauseke, jonka keskellä on reikä. Onnea sopeutukseen!
 
-<div id="fipo-peli" class="fipo-game" markdown="0">
-  <div class="fipo-board-wrap">
-    <div class="fipo-term" aria-live="polite">
-      <span class="fipo-term-name">FIPO-palikat</span>
-      <span class="fipo-term-short">Putoavan termin nimi näkyy tässä.</span>
-    </div>
-    <div class="fipo-toast" role="status"></div>
-    <canvas class="fipo-board" tabindex="0" aria-label="Pelilauta"></canvas>
-  </div>
-  <div class="fipo-side">
-    <button type="button" class="fipo-btn fipo-start">Aloita</button>
-    <dl>
-      <dt>Taso</dt><dd class="fipo-level">1 / 11</dd>
-      <dt>Sopeutettu</dt><dd class="fipo-total">0,0 mrd €</dd>
-      <dt>Rivit</dt><dd class="fipo-rows">0</dd>
-      <dt>Ennätys</dt><dd class="fipo-best">0,0 mrd €</dd>
-      <dt>Seuraava</dt>
-    </dl>
-    <canvas class="fipo-next" aria-hidden="true"></canvas>
-    <span class="fipo-next-name">–</span>
-    <div class="fipo-pad">
-      <span></span><button type="button" class="fipo-btn" data-act="rotate" aria-label="Käännä">⟳</button><span></span>
-      <button type="button" class="fipo-btn" data-act="left" aria-label="Vasemmalle">←</button>
-      <button type="button" class="fipo-btn" data-act="down" aria-label="Alas">↓</button>
-      <button type="button" class="fipo-btn" data-act="right" aria-label="Oikealle">→</button>
-      <span></span><button type="button" class="fipo-btn" data-act="drop" aria-label="Pudota">⤓</button><span></span>
-    </div>
-    <p class="fipo-keys">Nuolet liikuttavat, ↑ kääntää, välilyönti pudottaa, P pitää tauon. Puhelimella: napauta kääntääksesi, pyyhkäise sivulle tai alas.</p>
-  </div>
-</div>
+**[Pelaa koko ruudulla →](/pelit/fipo-palikat/)**
 
-<script src="/assets/js/fipo-peli.js" defer></script>
+{% include pelit/fipo-palikat.html %}
 
 Napauta Aloita-nappulaa, niin sopeutus pääsee käyntiin.
 

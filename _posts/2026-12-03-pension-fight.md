@@ -11,7 +11,9 @@ tags:
   - sukupolvet
 ---
 
-Eläkekeskustelu käydään yleensä lehtien mielipidesivuilla ja työryhmissä. Tällä kertaa se käydään kehässä. Pension Fighter: the clash of generations on kahden ottelijan kamppailupeli, jossa nuori työssäkäyvä ottaa mittaa kolmesta suurten ikäluokkien edustajasta, yksi kerrallaan. Jokainen ottelu ratkeaa kahdella voitetulla erällä.
+Eläkekeskustelu käydään yleensä lehtien mielipidesivuilla ja työryhmissä. Tällä kertaa se käydään kehässä. Pension Fighter: the clash of generations on kahden ottelijan kamppailupeli. Valitse ensin puolesi, nuoret tai suuret ikäluokat, ja sitten taistelijasi. Sen jälkeen otat mittaa toisen sukupolven kolmesta edustajasta yksi kerrallaan. Jokainen ottelu ratkeaa kahdella voitetulla erällä.
+
+**[Pelaa koko ruudulla →](/pelit/pension-fighter/)** Koko ruudun versio toimii myös puhelimessa, ja siinä on kosketusnapit.
 
 <div id="pensionfight" class="vmi-game pfight-game" markdown="0">
   <div class="vmi-board-wrap pfight-board-wrap">
@@ -19,15 +21,12 @@ Eläkekeskustelu käydään yleensä lehtien mielipidesivuilla ja työryhmissä.
     <p class="vmi-msg pfight-msg" role="status"></p>
   </div>
   <div class="vmi-side">
-    <label for="pfight-hero">Taistelija</label>
-    <select id="pfight-hero" class="pfight-hero">
-      <option value="pekka">Pätkä-Pekka, keikkatyöläinen</option>
-      <option value="sanna">Startup-Sanna, startup-yrittäjä</option>
-    </select>
     <button type="button" class="fipo-btn fipo-start pfight-start">Aloita</button>
     <table class="vmi-table vmi-stats">
       <tbody>
-        <tr><th scope="row">Vastustaja</th><td class="pfight-opp">1/3 Mökki-Matti</td></tr>
+        <tr><th scope="row">Puoli</th><td class="pfight-side">–</td></tr>
+        <tr><th scope="row">Taistelija</th><td class="pfight-hero">–</td></tr>
+        <tr><th scope="row">Vastustaja</th><td class="pfight-opp">–</td></tr>
         <tr><th scope="row">Erät</th><td class="pfight-rounds">0–0</td></tr>
         <tr><th scope="row">Pisteet</th><td class="pfight-score">0</td></tr>
         <tr><th scope="row">Ennätys</th><td class="pfight-best">–</td></tr>
@@ -43,7 +42,7 @@ Eläkekeskustelu käydään yleensä lehtien mielipidesivuilla ja työryhmissä.
       <button type="button" class="fipo-btn pfight-special" data-hold="special" aria-label="Erikoisliike">Erikois</button>
       <button type="button" class="fipo-btn pfight-super" data-hold="super" aria-label="Superliike">Super</button>
     </div>
-    <p class="vmi-keys">Nuolet liikkuvat, ↑ hyppää ja ↓ kyykistää. A lyö, S potkaisee, D tekee erikoisliikkeen ja F superliikkeen, kun indeksimittari on täynnä. Torju pitämällä poispäin vastustajasta. P pitää tauon.</p>
+    <p class="vmi-keys">Valintaruudussa nuolet vaihtavat, ja Enter tai A vahvistaa. Ottelussa nuolet liikkuvat, ↑ hyppää ja ↓ kyykistää. A lyö, S potkaisee, D tekee erikoisliikkeen ja F superliikkeen, kun indeksimittari on täynnä. Torju pitämällä poispäin vastustajasta. P pitää tauon.</p>
   </div>
 </div>
 
@@ -51,17 +50,29 @@ Eläkekeskustelu käydään yleensä lehtien mielipidesivuilla ja työryhmissä.
 
 ## Ottelijat
 
-Valitse kahdesta nuoresta. Pätkä-Pekka on keikkatyöläinen, jolla on kolme työnantajaa ja nolla lomapäivää. Hänen erikoisliikkeensä on keikkalähetys, eli laatikko lentää vastustajaa kohti. Superliike on pätkätyöputki, jossa iskuja tulee nopeasti ja paljon, mutta yksikään ei kestä kauan.
+Puoli ja taistelija valitaan pelin alussa itse peliruudussa. Kumpikin puoli saa kolme ottelijaa, ja vastustajat tulevat toiselta puolelta.
 
-Startup-Sanna on nopeampi mutta kestää vähän vähemmän. Hän heittää hype-palloja, ja superliike on exit-strategia, joka pyyhkäisee koko kentän poikki.
+| Nuoret | Erikoisliike | Superliike |
+|---|---|---|
+| Pätkä-Pekka, keikkatyöläinen, lähettien risteyksessä | Keikkalähetys: laatikko lentää kohti | Pätkätyöputki: iskuja tulee paljon, mutta yksikään ei kestä kauan |
+| Startup-Sanna, startup-yrittäjä, startup-toimistossa | Hype-pallo | Exit-strategia: pyyhkäisee koko kentän poikki |
+| Opiskelija-Onni, yliopisto-opiskelija, luentosalissa | Opintolaina | Gradupino: paperit nousevat lattiasta |
 
-| Vastustaja | Erikoisliike | Superliike |
+Pätkä-Pekalla on kolme työnantajaa ja nolla lomapäivää. Startup-Sanna on nopea mutta kestää vähän vähemmän. Opiskelija-Onni hyppää korkeimmalle, koska hän on tottunut kurottamaan kohti asuntomarkkinoita.
+
+| Suuret ikäluokat | Erikoisliike | Superliike |
 |---|---|---|
 | Mökki-Matti, eläkeläinen, mökkilaiturilla | Mökkiavain | Löylykiulu: höyrypilvi vyöryy kohti |
 | Asunto-Aila, sijoittaja, kattoterassilla | Vuokralasku | Neliöhintaraketti: hintakäyrä purkautuu lattiasta |
 | Pääsihteeri Martti, eläkeläisjärjestön kokoussalissa | Lausuntokierros: kolme lausuntoa viuhkana | Rollaattorirynnäkkö |
 
 Pääsihteeri Martti on tuttu [Eläkelinna 3D:stä](/posts/2026/12/elakelinna-3d/). Hän on yhä mutantti, iso ja hidas, ja hänellä on eniten kestoa. Kokoussalin seinällä lukee hänen tunnuslauseensa. Esityslistalla on neljä kohtaa, joista kolme käsittelee indeksiä.
+
+Suurten ikäluokkien puolella pelaat ansaitun eläkkeen puolesta, ja vastaan tulevat Onni, Sanna ja viimeisenä Pekka. Martti on hidas mutta kestävä, joten hänellä pelatessa kannattaa odottaa ja iskeä kovaa.
+
+## Ylinäyttelemistä
+
+Peli ei säästele. Ennen jokaista ottelua tulee jaettu VS-ruutu salamoineen. Osumat pysäyttävät ajan hetkeksi, ja ilmaan lentävät sanat kuten "INDEKSI!" tai "VUOKRA!". Peräkkäiset osumat kasvattavat kombolaskuria, joka huipentuu tekstiin "HUOLTOSUHDE ROMAHTAA!". Superliike pysäyttää pelin hetkeksi, ja ottelijan kuva liukuu ruudun poikki. Tyrmäyksessä kamera zoomaa, aika hidastuu, ja ilmaan lentää seteleitä. Ottelijat myös huutelevat toisilleen kesken ottelun.
 
 ## Vinkit
 

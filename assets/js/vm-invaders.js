@@ -26,7 +26,7 @@
 
   var scale = 1;
   function resize() {
-    var avail = Math.max(240, Math.min(root.querySelector('.vmi-board-wrap').clientWidth, W * 1.2, ((window.gameViewportHeight || window.innerHeight) - 110) * W / H));
+    var avail = Math.max(240, Math.min(root.querySelector('.vmi-board-wrap').clientWidth, W * (window.gameMaxScale || 1.2), ((window.gameViewportHeight || window.innerHeight) - 110) * W / H));
     scale = avail / W;
     var dpr = window.devicePixelRatio || 1;
     canvas.style.width = W * scale + 'px';

@@ -15,42 +15,9 @@ Joka hallituskaudella se tapahtuu jossain vaiheessa. Valtiovarainministeriön ke
 
 Hyvinvointivaltion puolustajalla on käytössään vain yksi tykki ja muutama rahasäkki. Säkit kuluvat jokaisesta osumasta, eivätkä ne täyty itsestään.
 
-<div id="vm-invaders" class="vmi-game" markdown="0">
-  <div class="vmi-board-wrap">
-    <canvas class="vmi-board" tabindex="0" aria-label="Pelilauta"></canvas>
-    <p class="vmi-msg" role="status"></p>
-  </div>
-  <div class="vmi-side">
-    <button type="button" class="fipo-btn fipo-start vmi-start">Aloita</button>
-    <table class="vmi-table vmi-stats">
-      <tbody>
-        <tr><th scope="row">Torjuttu</th><td class="vmi-score">0 M€</td></tr>
-        <tr><th scope="row">Aalto</th><td class="vmi-wave">1</td></tr>
-        <tr><th scope="row">Henkiä</th><td class="vmi-lives">♥ ♥ ♥</td></tr>
-        <tr><th scope="row">Ennätys</th><td class="vmi-best">0 M€</td></tr>
-      </tbody>
-    </table>
-    <table class="vmi-table vmi-legend">
-      <caption>Örkkirivit ylhäältä alas</caption>
-      <thead><tr><th scope="col">Örkki</th><th scope="col">Torjunta</th></tr></thead>
-      <tbody>
-        <tr><td><span class="vmi-swatch" style="background:#6f9e3a"></span>Rakennekartoitus</td><td>30 M€</td></tr>
-        <tr><td><span class="vmi-swatch" style="background:#7cae45"></span>Menokartoitus</td><td>20 M€</td></tr>
-        <tr><td><span class="vmi-swatch" style="background:#89bd50"></span>Juustohöylä</td><td>20 M€</td></tr>
-        <tr><td><span class="vmi-swatch" style="background:#97c95c"></span>Säästölista</td><td>10 M€</td></tr>
-        <tr><td><span class="vmi-swatch" style="background:#a5d46a"></span>Tuottavuusloikka</td><td>10 M€</td></tr>
-      </tbody>
-    </table>
-    <div class="vmi-pad">
-      <button type="button" class="fipo-btn" data-hold="left" aria-label="Vasemmalle">←</button>
-      <button type="button" class="fipo-btn" data-hold="fire" aria-label="Ammu">●</button>
-      <button type="button" class="fipo-btn" data-hold="right" aria-label="Oikealle">→</button>
-    </div>
-    <p class="vmi-keys">Nuolet tai A/D liikuttavat, välilyönti ampuu, P pitää tauon. Puhelimella käytä nappeja.</p>
-  </div>
-</div>
+**[Pelaa koko ruudulla →](/pelit/vm-invaders/)**
 
-<script src="/assets/js/vm-invaders.js" defer></script>
+{% include pelit/vm-invaders.html %}
 
 ## Mitä tässä oikein kartoitetaan?
 

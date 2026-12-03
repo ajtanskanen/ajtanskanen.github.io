@@ -15,43 +15,9 @@ Nuoren ihmisen talous on kuin sokkelo. Pitäisi säästää asuntoon, maksaa opi
 
 Sokkelossa liikkuu neljä suurten ikäluokkien haamua. Ne eivät ole pahoja, ne vain sattuvat olemaan joka paikassa. Punaiset §-leimat ovat eläkeuudistuksia. Kun nuori nappaa sellaisen, haamut jäätyvät hetkeksi, ja jäätyneen haamun voi lähettää talveksi Fuengirolaan.
 
-<div id="elakejahti" class="vmi-game jahti-game" markdown="0">
-  <div class="vmi-board-wrap jahti-board-wrap">
-    <canvas class="vmi-board jahti-board" tabindex="0" aria-label="Pelinäkymä: sokkelo, jossa nuori kerää kolikoita ja neljä haamua jahtaa"></canvas>
-    <p class="vmi-msg jahti-msg" role="status"></p>
-  </div>
-  <div class="vmi-side">
-    <button type="button" class="fipo-btn fipo-start jahti-start">Aloita</button>
-    <table class="vmi-table vmi-stats">
-      <tbody>
-        <tr><th scope="row">Omaisuus</th><td class="jahti-score">0 €</td></tr>
-        <tr><th scope="row">Eläketurva</th><td class="jahti-pension">0 €/kk</td></tr>
-        <tr><th scope="row">Eläkeikä</th><td class="jahti-age">68 v 0 kk</td></tr>
-        <tr><th scope="row">Elämät</th><td class="jahti-lives">–</td></tr>
-        <tr><th scope="row">Ennätys</th><td class="jahti-best">–</td></tr>
-      </tbody>
-    </table>
-    <div class="vmi-pad">
-      <button type="button" class="fipo-btn" data-dir="up" aria-label="Ylös">↑</button>
-      <button type="button" class="fipo-btn" data-dir="left" aria-label="Vasemmalle">←</button>
-      <button type="button" class="fipo-btn" data-dir="down" aria-label="Alas">↓</button>
-      <button type="button" class="fipo-btn" data-dir="right" aria-label="Oikealle">→</button>
-    </div>
-    <table class="vmi-table vmi-legend">
-      <caption>Haamut</caption>
-      <thead><tr><th scope="col">Haamu</th><th scope="col">Tapa</th></tr></thead>
-      <tbody>
-        <tr><td><span class="vmi-swatch" style="background:#27ae60"></span>Mökki-Matti</td><td>Jahtaa suoraan</td></tr>
-        <tr><td><span class="vmi-swatch" style="background:#a569bd"></span>Asunto-Aila</td><td>Ehtii eteen</td></tr>
-        <tr><td><span class="vmi-swatch" style="background:#d4ac0d"></span>Indeksi-Ilmari</td><td>Lähestyy ja perääntyy</td></tr>
-        <tr><td><span class="vmi-swatch" style="background:#48c9b0"></span>Perintö-Pirjo</td><td>Arvaamaton</td></tr>
-      </tbody>
-    </table>
-    <p class="vmi-keys">Nuolinäppäimet tai WASD ohjaavat. Kosketusnäytöllä voi pyyhkäistä pelikentällä.</p>
-  </div>
-</div>
+**[Pelaa koko ruudulla →](/pelit/elakejahti/)**
 
-<script src="/assets/js/elakejahti.js" defer></script>
+{% include pelit/elakejahti.html %}
 
 ## Mitä sokkelossa on
 
