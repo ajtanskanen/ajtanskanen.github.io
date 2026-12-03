@@ -11,7 +11,7 @@ tags:
   - peli
 ---
 
-Suomen julkista taloutta pitäisi sopeuttaa miljardeilla. Sopeuttaminen on palapeliä, jossa palikat eivät istu toisiinsa ja niiden nimet ovat pitkiä. Tässä pelissä nimetkin osuvat kohdalleen: jokainen palikka on nimetty jonkin finanssipolitiikan (fipon) tai EU:n nettomenopolun termin mukaan.
+Suomen julkista taloutta pitäisi sopeuttaa miljardeilla. Sopeuttaminen on palapeliä, jossa palikat eivät istu toisiinsa ja niiden nimet ovat pitkiä. Tässä pelissä nimetkin osuvat kohdalleen: jokainen palikka on nimetty jonkin finanssipolitiikan (fipon) tai EU:n nettomenopolun termin mukaan. Mukana on myös muutama konkreettinen säästötoimi, joista on vaikea saada otetta.
 
 Pelin kulku on tuttua Tetris-pelist: Täytä palikoilla vaakarivejä. Jokainen täysi rivi antaa 100 miljoonaa euroa sopeutusta julkiselle taloudelle, ja usean rivin kerralla tyhjentämisestä saa Brysselistä lisäbonusta. Jokainen sopeutettu miljardi vaikeuttaa urakkaa, ja tavoite on FIPO-ryhmän haarukan maksimi 11 miljardia. Alussa palikat ovat pieniä ja tuttuja, kuten menokehys ja kehysriihi. Myöhemmin mukaan tulevat kontrollitili, velkakestävyysanalyysi ja lopulta yleinen poikkeuslauseke, jonka keskellä on reikä. Onnea sopeutukseen!
 
@@ -94,6 +94,9 @@ Selitykset ovat kärjistettyjä mutta eivät keksittyjä. Värit kertovat, milt�
   <dt><span class="fipo-tier" style="background:#f2b134"></span>Sopeutusjakso (taso 5)</dt>
   <dd>Aika, jonka kuluessa julkinen talous pitää saada kestävälle uralle. Perusjakso on neljä vuotta, mutta uudistuksin ja investoinnein sitä voi pidentää seitsemään. Moni valitsee seitsemän.</dd>
 
+  <dt><span class="fipo-tier" style="background:#f2b134"></span>Indeksijäädytys (taso 5)</dt>
+  <dd>Etuuksien indeksikorotukset jätetään tekemättä, jolloin hinnat nousevat mutta etuudet eivät. Orpon hallitus jäädytti useiden sosiaaliturvaetuuksien indeksikorotukset useaksi vuodeksi. Säästö on varma ja helposti laskettava, minkä vuoksi indeksit jäätyvät lähes joka hallituskaudella. Palikka on jääkuutio, jonka kylkeen on jäätynyt vielä yksi pala.</dd>
+
   <dt><span class="fipo-tier" style="background:#ef6f6c"></span>Finanssirakennesuunnitelma (taso 8)</dt>
   <dd>Keskipitkän aikavälin kansallinen finanssirakennesuunnitelma, jossa jäsenmaa sitoutuu nettomenopolkuun, uudistuksiin ja investointeihin. Sana on niin pitkä, että palikkakin on leveä.</dd>
 
@@ -106,6 +109,9 @@ Selitykset ovat kärjistettyjä mutta eivät keksittyjä. Värit kertovat, milt�
   <dt><span class="fipo-tier" style="background:#ef6f6c"></span>Korjausmekanismi (taso 8)</dt>
   <dd>Kansallisiin finanssipoliittisiin sääntöihin kirjattu automaattinen toimi. Kun tavoitteesta poiketaan, se pakottaa korjaamaan suuntaa. Ainakin paperilla automaattinen.</dd>
 
+  <dt><span class="fipo-tier" style="background:#ef6f6c"></span>Tutkintokarttuman poisto (taso 8)</dt>
+  <dd>Tutkinnon suorittanut saa valtion maksamaa eläkekarttumaa opiskeluvuosiltaan, kunhan hän myöhemmin käy töissä. Karttuman poistoa on esitetty säästökeinoksi. Säästö syntyy kuitenkin vasta vuosikymmenten päästä, kun nykyiset opiskelijat jäävät eläkkeelle, joten se sopii hyvin pitkän aikavälin kestävyyslaskelmiin ja huonosti ensi vuoden budjettiin. Palikka on ylioppilaslakin tai maisterinhatun muotoinen, valitse itse.</dd>
+
   <dt><span class="fipo-tier" style="background:#c084fc"></span>Suhdannetyöttömyysmenot (taso 10)</dt>
   <dd>Se osa työttömyysmenoista, jonka katsotaan johtuvan suhdanteista eikä politiikasta. Ne vähennetään nettomenoista, joten taantuma ei kaada nettomenopolkua. Jos työttömyys jää pysyväksi, menoja ei enää lasketa suhdanteen piikkiin. Palikka on leveä kuin lama.</dd>
 
@@ -114,6 +120,9 @@ Selitykset ovat kärjistettyjä mutta eivät keksittyjä. Värit kertovat, milt�
 
   <dt><span class="fipo-tier" style="background:#c084fc"></span>Yleinen poikkeuslauseke (taso 10)</dt>
   <dd>Lauseke, joka keskeyttää sääntöjen tiukimman soveltamisen, kun koko EU tai euroalue on vakavassa taantumassa. Se aktivoitiin koronapandemian aikana. Palikka on neliö, jonka keskellä on reikä, aivan kuten julkisessa taloudessa poikkeuksen jälkeen.</dd>
+
+  <dt><span class="fipo-tier" style="background:#c084fc"></span>Eläkeläisten verotus (taso 10)</dt>
+  <dd>Eläketuloa verotetaan Suomessa kireämmin kuin samansuuruista palkkaa, koska työtulovähennys koskee vain työtuloa. Eläkeläisten verotuksen kiristäminen ja keventäminen vuorottelevat sopeutus- ja vaalilupauslistoilla. Eläkeläisiä on paljon ja he äänestävät ahkerasti, joten palikka on pelin vaikeimpia. Se on kävelykepin muotoinen, ja koukku on ylhäällä.</dd>
 </dl>
 
 *Peli on tehty huumorimielessä. Termien selitykset on tiivistetty ja kärjistetty, eikä niitä kannata käyttää lähteenä budjettiriihessä.*

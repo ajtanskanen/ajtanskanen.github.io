@@ -70,7 +70,7 @@
 .fipo-game, .vmi-game {
   --game-w: min(1100px, calc(100vw - 32px));
   display: grid; grid-template-columns: 1fr auto 1fr; gap: 24px; align-items: start;
-  width: var(--game-w); margin-left: calc((100% - var(--game-w)) / 2);
+  width: var(--game-w); align-self: center; /* the theme's content column centres this wide element */
 }
 .fipo-board-wrap, .vmi-board-wrap { grid-column: 2; justify-self: center; }
 .fipo-board-wrap { width: min(360px, calc(100vw - 32px)); }

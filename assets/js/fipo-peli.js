@@ -29,13 +29,16 @@
     ['Kansallinen poikkeuslauseke', 'Lupa poiketa – vain hyvästä syystä, kuten tankeista.', 5, [[1,0],[0,1],[1,1],[2,1],[1,2]]],
     ['Alijäämämenettely', 'Jälki-istunto Brysselissä.', 5, [[1,0],[2,0],[0,1],[1,1],[1,2]]],
     ['Sopeutusjakso', 'Neljä vuotta kärsimystä, uudistuksilla venytettynä seitsemän.', 5, [[0,0],[1,0],[1,1],[1,2],[2,2]]],
+    ['Indeksijäädytys', 'Etuudet pakkaseen. Hinnat eivät saaneet viestiä.', 5, [[0,0],[1,0],[0,1],[1,1],[0,2]]],
     ['Finanssirakennesuunnitelma', 'Monivuotinen lupaus, kirjoitettu pitkillä sanoilla.', 8, [[0,0],[1,0],[2,0],[3,0],[0,1],[3,1]]],
     ['Velkakestävyysanalyysi', 'Portaat, joita pitkin velka kävelee alas. Teoriassa.', 8, [[0,0],[1,0],[1,1],[2,1],[2,2],[3,2]]],
     ['Eurooppalainen ohjausjakso', 'Vuosikello, joka ei koskaan pysähdy.', 8, [[0,0],[1,0],[2,0],[0,1],[0,2],[1,2],[2,2]]],
     ['Korjausmekanismi', 'Automaattinen piiska, joka laukeaa itsestään.', 8, [[1,0],[0,1],[1,1],[2,1],[1,2],[1,3]]],
+    ['Tutkintokarttuman poisto', 'Maisterin hattu lähtee, eläke pienenee vähän joskus myöhemmin.', 8, [[0,0],[1,0],[2,0],[3,0],[1,1],[2,1]]],
     ['Suhdannetyöttömyysmenot', 'Työttömyysmenot, jotka eivät kuulemma ole kenenkään vika.', 10, [[0,0],[1,0],[2,0],[3,0],[4,0],[0,1],[4,1]]],
     ['Harkinnanvaraiset tulotoimet', 'Veronkorotus, joka sallii menojen kasvun. Sanotaan hiljaa.', 10, [[0,0],[1,0],[1,1],[2,1],[3,1],[3,2],[4,2]]],
-    ['Yleinen poikkeuslauseke', 'Koko EU kriisissä. Keskellä on reikä.', 10, [[0,0],[1,0],[2,0],[0,1],[2,1],[0,2],[1,2],[2,2]]]
+    ['Yleinen poikkeuslauseke', 'Koko EU kriisissä. Keskellä on reikä.', 10, [[0,0],[1,0],[2,0],[0,1],[2,1],[0,2],[1,2],[2,2]]],
+    ['Eläkeläisten verotus', 'Kävelykeppi, joka koukkaa eläkkeestä vähän enemmän kuin palkasta.', 10, [[0,0],[1,0],[2,0],[2,1],[2,2],[2,3],[2,4]]]
   ].map(function (t) {
     var tier = t[2];
     return { name: t[0], short: t[1], level: tier, cells: t[3], color: TIER_COLORS[tier] };
