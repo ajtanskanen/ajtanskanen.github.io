@@ -291,11 +291,11 @@
     for (var i = sprites.length - 1; i >= 0; i--) {
       var s = sprites[i], d = Math.hypot(s.x - player.x, s.y - player.y);
       if (s.kind === 'cash' && d < 0.5) { money += s.value; showToast(s.label, '+' + s.value + ' € säästöihin', '#82e0aa'); sprites.splice(i, 1); }
-      else if (s.kind === 'chest' && d < 0.85) {
+      else if (s.kind === 'chest' && d < 1.0) {
         s.kind = 'open';
         if (s.room === KEY_ROOM) { passes++; ammo += 10; showToast('Kulkulupa!', 'Arkussa oli kulkulupa aarrekammioon ja 10 maalikuulaa.', '#85c1e9'); }
         else { var l = rnd(LOOT); if (l.balls) ammo += l.balls; if (l.money) money += l.money; showToast('Arkku auki', l.text, '#f5b041'); }
-      } else if (s.kind === 'treasure' && d < 0.85) {
+      } else if (s.kind === 'treasure' && d < 1.0) {
         s.kind = 'open'; treasure = true;
         showToast('Eläkeaarre löytyi!', 'Eläkeote: maksetaan vuodesta 2072 alkaen. Nyt ulos!', '#f4d03f');
         say('Eläkeaarre on mukana. Vie se ulos eteisen ovesta, vasemmasta alakulmasta.');
