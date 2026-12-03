@@ -284,10 +284,10 @@
     if (stepT > 0) return true;
     var list = alive(), n = list.length;
     if (!n) return true;
-    stepT = (0.014 + 0.36 * Math.pow(n / (COLS * ROWS), 1.15)) * Math.pow(0.9, Math.min(wave - 1, 6));
+    stepT = Math.max(0.03, (0.02 + 0.15 * Math.pow(n / (COLS * ROWS), 1.1)) * Math.pow(0.9, Math.min(wave - 1, 6)));
     if (dropNext) { fy += 14; dir = -dir; dropNext = false; }
     else {
-      var dx = dir * (n === 1 ? 9 : n <= 4 ? 7 : 5), minX = Infinity, maxX = -Infinity;
+      var dx = dir * (n === 1 ? 9 : n <= 4 ? 7 : 6), minX = Infinity, maxX = -Infinity;
       fx += dx;
       list.forEach(function (o) { var x = invX(o); minX = Math.min(minX, x); maxX = Math.max(maxX, x + IW); });
       if ((dir > 0 && maxX >= W - 8) || (dir < 0 && minX <= 8)) dropNext = true;

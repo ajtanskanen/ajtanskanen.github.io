@@ -6,16 +6,16 @@ redirect_from:
   - /posts/2026/12/vm-invaders/
 image: /images/pension-invaders/kansi.jpg
 largeimage: /images/pension-invaders/kansi.jpg
-summary: 'Blogi | Indeksijäädytykset, eläkeikäkorotukset ja taitetut indeksit marssivat riveissä kohti eläkerahastoa, ja ylhäällä lentää eläkeuudistus. Puolustajalla on yksi tykki ja neljä rahasäkkiä.'
+summary: 'Blogi | Indeksijäädytykset, eläkeikäkorotukset ja taitetut indeksit marssivat riveissä kohti eläkerahastoa, ja ylhäällä lentää eläkeuudistus. Puolustajalla on yksi tykki ja suojamuuri, jonka kirjaimet ovat T, E, L ja A.'
 tags:
   - peli
   - eläkkeet
   - sukupolvet
 ---
 
-Eläkkeisiin kohdistuu uhkia riveittäin. Ensin tulee taitettu indeksi, sitten eläkeikäkorotus ja ylimpänä indeksijäädytys. Rivit marssivat sivulta toiselle, laskeutuvat askeleen alemmas aina reunan kohdalla ja nopeutuvat sitä mukaa, kun niitä harvenee. Silloin tällöin ruudun yläreunan poikki lentää eläkeuudistus.
+Eläkkeisiin kohdistuu uhkia riveittäin. Ensin tulee taitettu indeksi, sitten eläkeikäkorotus ja ylimpänä indeksijäädytys. Rivit marssivat ripeästi sivulta toiselle, laskeutuvat askeleen alemmas aina reunan kohdalla ja nopeutuvat sitä mukaa, kun niitä harvenee. Silloin tällöin ruudun yläreunan poikki lentää eläkeuudistus.
 
-Puolustajalla on yksi työeläketykki ja neljä eläkerahaston rahasäkkiä. Tykki ampuu vain yhden laukauksen kerrallaan, joten jokaisen laukauksen pitää osua. Säkit kuluvat jokaisesta osumasta, eivätkä ne täyty itsestään.
+Puolustajalla on yksi työeläketykki ja suojamuuri, joka on rakennettu kirjaimista T, E, L ja A. Tykki ampuu vain yhden laukauksen kerrallaan, joten jokaisen laukauksen pitää osua. Kirjaimet murenevat jokaisesta osumasta, myös omista laukauksista, eivätkä ne korjaannu itsestään. Ennen pitkää muurissa lukee jotain aivan muuta.
 
 **[Pelaa koko ruudulla →](/pelit/pension-invaders/)**
 
