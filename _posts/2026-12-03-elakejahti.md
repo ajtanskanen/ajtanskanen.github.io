@@ -6,9 +6,9 @@ image: /images/elakejahti/kansi.jpg
 largeimage: /images/elakejahti/kansi.jpg
 summary: 'Blogi | Nuoren ikäluokan edustaja kerää sokkelosta omaisuutta ja eläketurvaa, ja suurten ikäluokkien haamut jahtaavat häntä. Eläkeuudistukset jäädyttävät haamut hetkeksi, ja jäätyneet haamut lähtevät talveksi Fuengirolaan. Joka tasolla eläkeikä nousee kahdella kuukaudella.'
 tags:
+  - peli
   - eläkkeet
   - sukupolvet
-  - peli
 ---
 
 Nuoren ihmisen talous on kuin sokkelo. Pitäisi säästää asuntoon, maksaa opintolaina ja kerryttää eläkettä, ja samalla käytävillä liikkuu sukupolvi, joka ehti ensin. Tässä pelissä nuoren ikäluokan edustaja kerää sokkelosta kolikoita. Jokainen kolikko kasvattaa omaisuutta ja vähän myös eläketurvaa.

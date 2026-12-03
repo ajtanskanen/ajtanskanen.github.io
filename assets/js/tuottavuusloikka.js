@@ -597,7 +597,7 @@
       var bar = root.querySelector('.loikka-bar');
       avail = Math.max(200, Math.min(window.innerWidth, (window.innerHeight - (bar ? bar.offsetHeight : 0)) * W / H));
     } else {
-      avail = Math.max(240, Math.min(root.querySelector('.loikka-board-wrap').clientWidth, W * 1.2, (window.innerHeight - 110) * W / H));
+      avail = Math.max(240, Math.min(root.querySelector('.loikka-board-wrap').clientWidth, W * 1.2, ((window.gameViewportHeight || window.innerHeight) - 110) * W / H));
     }
     var scale = avail / W, dpr = window.devicePixelRatio || 1;
     canvas.style.width = W * scale + 'px'; canvas.style.height = H * scale + 'px';

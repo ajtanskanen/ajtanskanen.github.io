@@ -6,9 +6,9 @@ image: /images/tuottavuusloikka/kansi.jpg
 largeimage: /images/tuottavuusloikka/kansi.jpg
 summary: 'Blogi | Suomessa on odotettu tuottavuusloikkaa vuosikymmeniä. Nyt sen voi tehdä itse: veronmaksaja hyppii puoluekilpikonnien, SY-sienten ja rahoitusvajeiden yli, ja pilven päältä VM pudottaa säästöpaketteja.'
 tags:
+  - peli
   - julkinen talous
   - tuottavuus
-  - peli
 ---
 
 Suomessa on odotettu tuottavuusloikkaa ainakin kolme vaalikautta. Sitä on lupailtu rakenneuudistuksista, digitalisaatiosta, tekoälystä ja vientikysynnästä. Loikka on silti jäänyt tekemättä, joten päätin rakentaa sen itse.

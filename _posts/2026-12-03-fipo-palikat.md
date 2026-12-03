@@ -6,9 +6,9 @@ image: /images/fipo-palikat/kansi.jpg
 largeimage: /images/fipo-palikat/kansi.jpg
 summary: 'Blogi | Julkisen talouden sopeuttaminen on palapeli, jossa palikat ovat nimeltään nettomenopolku, kontrollitili ja velkakestävyysanalyysi. Nyt sitä voi pelata. Mukana humoristinen sanasto finanssipolitiikan termeistä.'
 tags:
+  - peli
   - finanssipolitiikka
   - julkinen talous
-  - peli
 ---
 
 Suomen julkista taloutta pitäisi sopeuttaa miljardeilla. Sopeuttaminen on palapeliä, jossa palikat eivät istu toisiinsa ja niiden nimet ovat pitkiä. Tässä pelissä nimetkin osuvat kohdalleen: jokainen palikka on nimetty jonkin finanssipolitiikan (fipon) tai EU:n nettomenopolun termin mukaan. Mukana on myös muutama konkreettinen säästötoimi, joista on vaikea saada otetta.

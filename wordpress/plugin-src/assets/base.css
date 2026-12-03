@@ -1,0 +1,20 @@
+/* Page base for the standalone game pages: stands in for the blog theme */
+html { font-size: 62.5%; -webkit-text-size-adjust: 100%; }
+body { margin: 0; padding: 12px 0 8px; background: transparent; color: #15212a;
+  font: 400 1.6rem/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+.post-full-content { margin: 0; padding: 0; }
+.post-full-content .fipo-game, .post-full-content .vmi-game { margin: 0 auto; }
+.post-full-content p { margin: 0 0 1em; }
+.post-full-content table caption { text-align: left; }
+.post-full-content button { font-family: inherit; }
+.game-credit { margin: 10px 16px 0; text-align: center; font-size: 1.2rem; color: #738a94; }
+.game-credit a { color: #24577a; }
+
+/* In a frame the board need not be centred on the page: the side panel sits
+   beside the board when the frame is wide enough and drops below it otherwise */
+.post-full-content .fipo-game, .post-full-content .vmi-game {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start;
+  gap: 16px; width: auto; max-width: none; padding: 0 8px; box-sizing: border-box;
+}
+.post-full-content .fipo-board-wrap, .post-full-content .vmi-board-wrap { flex: 0 1 auto; }
+.post-full-content .fipo-side, .post-full-content .vmi-side { flex: 1 0 200px; width: auto; max-width: 360px; }

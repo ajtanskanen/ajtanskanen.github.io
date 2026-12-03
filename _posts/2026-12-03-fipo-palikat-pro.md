@@ -6,9 +6,9 @@ image: /images/fipo-palikat/kansi.jpg
 largeimage: /images/fipo-palikat/kansi.jpg
 summary: 'Blogi | FIPO-palikoiden pro-versio alkaa suoraan mahdottomalta tasolta. Kun peli kaatuu, voit säätää pois joko FIPO-kehikon tai nettomenopolun. Silloin peli helpottuu. Juuri niin kuin oikeassakin elämässä.'
 tags:
+  - peli
   - finanssipolitiikka
   - julkinen talous
-  - peli
 ---
 
 [FIPO-palikoissa](/posts/2026/12/fipo-palikat/) sopeutus alkaa helposta ja vaikeutuu miljardi kerrallaan. Pro-versiossa vaiheita ei ole. Peli alkaa suoraan mahdottomalta tasolta, jossa kaksi sääntöä on voimassa yhtä aikaa:

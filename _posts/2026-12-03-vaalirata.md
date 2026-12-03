@@ -6,9 +6,9 @@ image: /images/vaalirata/kansi.jpg
 largeimage: /images/vaalirata/kansi.jpg
 summary: 'Blogi | Eduskuntavaaleihin on alle puoli vuotta. Ehdokkaan vaalibussi kiitää kohti Arkadianmäkeä, ja tiellä on toimittajia, vaalikoneita, gallupeja, leikkauslistoja ja hyvinvointialueiden alijäämiä. Ehditkö perille ennen vaalipäivää?'
 tags:
+  - peli
   - vaalit
   - politiikka
-  - peli
 ---
 
 Eduskuntavaalit pidetään huhtikuussa 2027. Ehdokkaalle matka eduskuntaan on kilpa-ajo: aikaa on vähän, ääniä tarvitaan paljon, ja joka mutkan takana odottaa jokin, mistä pitäisi olla jotain mieltä.

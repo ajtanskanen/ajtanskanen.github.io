@@ -6,9 +6,9 @@ image: /images/tupo-tykit/kansi.jpg
 largeimage: /images/tupo-tykit/kansi.jpg
 summary: 'Blogi | Palkansaajat ja työnantajat ampuvat vuorotellen toisiaan kukkulan yli. Aseina ovat lakko, työsulku, yt-neuvottelut ja paikallinen sopiminen, ja suhdanteet puhaltavat milloin minnekin. Kahdenkymmenen laukauksen jälkeen paikalle saapuu valtakunnansovittelija.'
 tags:
+  - peli
   - työmarkkinat
   - palkat
-  - peli
 ---
 
 Suomalaisessa työmarkkinapolitiikassa on aina ollut kaksi puolta, ja ne ovat yleensä eri mieltä. Joskus erimielisyys ratkaistaan neuvottelemalla, joskus lakolla tai työsululla. Tässä pelissä se ratkaistaan tykeillä.

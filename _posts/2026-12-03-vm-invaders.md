@@ -6,9 +6,9 @@ image: /images/vm-invaders/kansi.jpg
 largeimage: /images/vm-invaders/kansi.jpg
 summary: 'Blogi | Valtiovarainministeriön meno- ja rakennekartoitus marssii kohti hyvinvointivaltiota, ja välissä on vain muutama rahasäkki. Peli on tietenkin vitsi: oikeasti VM suojelee hyvinvointivaltion rahoitusmahdollisuuksia.'
 tags:
+  - peli
   - finanssipolitiikka
   - julkinen talous
-  - peli
 ---
 
 Joka hallituskaudella se tapahtuu jossain vaiheessa. Valtiovarainministeriön kerroksista nousee rivi kerrallaan kartoituksia, jotka laskeutuvat hitaasti mutta varmasti kohti hyvinvointivaltiota. Ensin tulee menokartoitus, sitten rakennekartoitus ja niiden perässä juustohöylä, säästölista ja tuottavuusloikka. Jokaisen kyljessä lukee VM.
