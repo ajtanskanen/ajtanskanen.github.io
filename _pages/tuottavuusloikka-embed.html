@@ -1,0 +1,76 @@
+---
+layout: null
+permalink: /pelit/tuottavuusloikka/
+sitemap: false
+---
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Tuottavuusloikka – peli</title>
+<link rel="canonical" href="{{ site.url }}/posts/2026/12/tuottavuusloikka/">
+<meta name="description" content="Hyppää veronmaksajana puoluekilpikonnien, SY-sienten ja VM:n säästöpakettien yli eduskuntaan asti.">
+<!-- X player card: the game plays inside the feed where X shows player cards -->
+<meta name="twitter:card" content="player">
+<meta name="twitter:site" content="@{{ site.twitter }}">
+<meta name="twitter:title" content="Tuottavuusloikka">
+<meta name="twitter:description" content="Hyppää veronmaksajana puoluekilpikonnien, SY-sienten ja VM:n säästöpakettien yli eduskuntaan asti.">
+<meta name="twitter:image" content="{{ site.url }}/images/tuottavuusloikka/kansi.jpg">
+<meta name="twitter:image:alt" content="Tasohyppelypeli, jossa veronmaksaja hyppii kohti eduskuntaa">
+<meta name="twitter:player" content="{{ site.url }}/pelit/tuottavuusloikka/">
+<meta name="twitter:player:width" content="640">
+<meta name="twitter:player:height" content="480">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tuottavuusloikka">
+<meta property="og:description" content="Hyppää veronmaksajana eduskuntaan asti. Peli toimii suoraan selaimessa.">
+<meta property="og:image" content="{{ site.url }}/images/tuottavuusloikka/kansi.jpg">
+<meta property="og:url" content="{{ site.url }}/pelit/tuottavuusloikka/">
+<style>
+  html, body { margin: 0; height: 100%; background: #0f1d2b; overflow: hidden; overscroll-behavior: none; }
+  body { font: 500 13px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #d6eaf8; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  #tuottavuusloikka { display: flex; flex-direction: column; align-items: center; height: 100%; height: 100dvh; }
+  .loikka-bar { display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; padding: 5px 10px; background: #0b1622; white-space: nowrap; }
+  .loikka-bar b { color: #fff; }
+  .loikka-start { padding: 5px 14px; border: 0; border-radius: 6px; background: #e8704f; color: #fff; font: 700 13px/1.2 inherit; font-family: inherit; cursor: pointer; }
+  .loikka-start:hover { background: #c95a3c; }
+  .loikka-lives { color: #f1948a; letter-spacing: 1px; }
+  .loikka-bar .spacer { flex: 1; }
+  .loikka-bar a { color: #85c1e9; text-decoration: none; }
+  .loikka-stage { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 0; }
+  .loikka-board { display: block; outline: none; touch-action: none; }
+  .loikka-msg { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .loikka-touch { display: none; }
+  @media (hover: none) and (pointer: coarse) {
+    .loikka-touch { display: block; }
+    .loikka-touch button { position: absolute; bottom: 10px; width: 64px; height: 64px; border: 2px solid rgba(255,255,255,0.55); border-radius: 50%; background: rgba(11,22,34,0.38); color: #fff; font: 700 22px/1 inherit; font-family: inherit; touch-action: none; }
+    .loikka-touch [data-hold="left"] { left: 10px; }
+    .loikka-touch [data-hold="right"] { left: 84px; }
+    .loikka-touch [data-hold="jump"] { right: 10px; width: 78px; height: 78px; font-size: 15px; }
+  }
+  @media (max-width: 420px) { .loikka-bar .best, .loikka-bar a { display: none; } }
+</style>
+</head>
+<body>
+<div id="tuottavuusloikka" data-embed>
+  <div class="loikka-bar">
+    <button type="button" class="loikka-start">Aloita</button>
+    <span>Verotulot <b class="loikka-score">0 M€</b></span>
+    <span class="loikka-lives">♥ ♥ ♥</span>
+    <span class="best">Ennätys <b class="loikka-best">0 M€</b></span>
+    <span class="spacer"></span>
+    <a href="{{ site.url }}/posts/2026/12/tuottavuusloikka/" target="_blank" rel="noopener">Blogi ↗</a>
+  </div>
+  <div class="loikka-stage">
+    <canvas class="loikka-board" tabindex="0" aria-label="Pelinäkymä: veronmaksaja hyppii kohti eduskuntaa"></canvas>
+    <div class="loikka-touch">
+      <button type="button" data-hold="left" aria-label="Vasemmalle">←</button>
+      <button type="button" data-hold="right" aria-label="Oikealle">→</button>
+      <button type="button" data-hold="jump" aria-label="Hyppää">Hyppy</button>
+    </div>
+  </div>
+  <p class="loikka-msg" role="status"></p>
+</div>
+<script src="/assets/js/tuottavuusloikka.js"></script>
+</body>
+</html>

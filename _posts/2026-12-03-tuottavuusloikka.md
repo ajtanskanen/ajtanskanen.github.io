@@ -81,4 +81,8 @@ VM on pelissä pilven päällä, koska sieltä näkee koko julkisen talouden ker
 
 </div>
 
+## Pelaa X:ssä
+
+Pelistä on myös erillinen [kokoruudun versio](/pelit/tuottavuusloikka/), joka on tehty jaettavaksi X:ssä. Kun linkin jakaa, X voi näyttää pelin suoraan syötteessä, ja sitä voi pelata puhelimella kosketusnapeilla.
+
 *Peli on tehty huumorimielessä. Mahdolliset yhtäläisyydet todellisiin hallitusneuvotteluihin ovat tahattomia mutta väistämättömiä.*
