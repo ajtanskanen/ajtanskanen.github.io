@@ -1,6 +1,8 @@
 ---
 title: 'Väestörakenne muuttuu matalan syntyvyyden ja maahanmuuton seurauksena'
 date: 2024-4-3
+image: /images/migr/population_vrt.png
+largeimage: /images/migr/population_vrt.png
 permalink: /posts/2024/4/migration/
 summary: 'Blogi | Syntyvyys on romahtanut 33 prosenttia vuoden 2010 jälkeen. Samaan aikaan maahanmuutto on kasvanut reippaasti ja väestö kasvaa enemmän maahanmuuton ansiosta kuin syntyvyyden. Miltä näyttää Suomen väestön ja väestörakenteen tulevaisiin?'
 tags:
