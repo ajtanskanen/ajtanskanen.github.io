@@ -4,7 +4,7 @@ date: 2026-12-03
 permalink: /posts/2026/12/pension-fight/
 image: /images/pension-fight/kansi.jpg
 largeimage: /images/pension-fight/kansi.jpg
-summary: 'Blogi | Eläkekeskustelu siirtyy kehään. Nuori keikkatyöläinen tai startup-yrittäjä ottelee kolmea suurten ikäluokkien edustajaa vastaan mökkilaiturilta eläkeläisjärjestön kokoussaliin. Iskuina mökkiavaimia, vuokralaskuja ja hype-palloja.'
+summary: 'Blogi | Eläkekeskustelu siirtyy kehään. Valitse puolesi, nuoret tai suuret ikäluokat, ja ottele toisen sukupolven kolmea edustajaa vastaan. Iskuina mökkiavaimia, vuokralaskuja, hype-palloja ja opintolainoja.'
 tags:
   - peli
   - eläkkeet
@@ -64,11 +64,11 @@ Pätkä-Pekalla on kolme työnantajaa ja nolla lomapäivää. Startup-Sanna on n
 |---|---|---|
 | Mökki-Matti, eläkeläinen, mökkilaiturilla | Mökkiavain | Löylykiulu: höyrypilvi vyöryy kohti |
 | Asunto-Aila, sijoittaja, kattoterassilla | Vuokralasku | Neliöhintaraketti: hintakäyrä purkautuu lattiasta |
-| Pääsihteeri Martti, eläkeläisjärjestön kokoussalissa | Lausuntokierros: kolme lausuntoa viuhkana | Rollaattorirynnäkkö |
+| Pääsihteeri Martti, sukupolvien sovittelija, eläkeläisjärjestön kokoussalissa | Sovintoesitys: kolme esitystä viuhkana | Talkoorynnäkkö rollaattorilla |
 
-Pääsihteeri Martti on tuttu [Eläkelinna 3D:stä](/posts/2026/12/elakelinna-3d/). Hän on yhä mutantti, iso ja hidas, ja hänellä on eniten kestoa. Kokoussalin seinällä lukee hänen tunnuslauseensa. Esityslistalla on neljä kohtaa, joista kolme käsittelee indeksiä.
+Pääsihteeri Martti on tuttu [Eläkelinna 3D:stä](/posts/2026/12/elakelinna-3d/), jossa hän oli jättikokoinen mutanttizombi. Jättityyny teki tehtävänsä: Martti heräsi uutena miehenä. Nyt hän on sukupolvien sovittelija, jolla on iso sydän, lukulasit otsalla ja pullapitko jokaisessa kokouksessa. Hän ottelee yhä tosissaan, mutta kehutkin tulevat tosissaan. Kokoussalin seinällä lukee "Sukupolvet yhdessä – kahvit kaikille!", ja esityslistalla on indeksin lisäksi nuorten asumiskulut ja sukupolvisopimus.
 
-Suurten ikäluokkien puolella pelaat ansaitun eläkkeen puolesta, ja vastaan tulevat Onni, Sanna ja viimeisenä Pekka. Martti on hidas mutta kestävä, joten hänellä pelatessa kannattaa odottaa ja iskeä kovaa.
+Suurten ikäluokkien puolella pelaat ansaitun eläkkeen puolesta, ja vastaan tulevat Onni, Sanna ja viimeisenä Pekka. Martti on hidas mutta kestävä ja kiittää vastustajaa jokaisesta hyvästä iskusta, joten hänellä pelatessa kannattaa odottaa ja iskeä kovaa.
 
 ## Ylinäyttelemistä
 

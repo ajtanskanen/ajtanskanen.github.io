@@ -1,0 +1,36 @@
+<div id="pension-invaders" class="vmi-game" markdown="0">
+  <div class="vmi-board-wrap">
+    <canvas class="vmi-board" tabindex="0" aria-label="Pelilauta: eläkeuhkien rivit marssivat alas, ylhäällä lentää eläkeuudistus-UFO"></canvas>
+    <p class="vmi-msg" role="status"></p>
+  </div>
+  <div class="vmi-side">
+    <button type="button" class="fipo-btn fipo-start pinv-start">Aloita</button>
+    <button type="button" class="fipo-btn pinv-sound" aria-label="Ääni päälle tai pois">🔊 Ääni</button>
+    <table class="vmi-table vmi-stats">
+      <tbody>
+        <tr><th scope="row">Pisteet</th><td class="pinv-score">0</td></tr>
+        <tr><th scope="row">Aalto</th><td class="pinv-wave">1</td></tr>
+        <tr><th scope="row">Henkiä</th><td class="pinv-lives">♥ ♥ ♥</td></tr>
+        <tr><th scope="row">Ennätys</th><td class="pinv-best">0</td></tr>
+      </tbody>
+    </table>
+    <table class="vmi-table vmi-legend">
+      <caption>Pistetaulukko</caption>
+      <thead><tr><th scope="col">Uhka</th><th scope="col">Pisteet</th></tr></thead>
+      <tbody>
+        <tr><td><span class="vmi-swatch" style="background:#ff5e57"></span>Eläkeuudistus (UFO)</td><td>?</td></tr>
+        <tr><td><span class="vmi-swatch" style="background:#7fd3f7"></span>Indeksijäädytys</td><td>30</td></tr>
+        <tr><td><span class="vmi-swatch" style="background:#f5b041"></span>Eläkeikäkorotus</td><td>20</td></tr>
+        <tr><td><span class="vmi-swatch" style="background:#7bd389"></span>Taitettu indeksi</td><td>10</td></tr>
+      </tbody>
+    </table>
+    <div class="vmi-pad">
+      <button type="button" class="fipo-btn" data-hold="left" aria-label="Vasemmalle">←</button>
+      <button type="button" class="fipo-btn" data-hold="fire" aria-label="Ammu">●</button>
+      <button type="button" class="fipo-btn" data-hold="right" aria-label="Oikealle">→</button>
+    </div>
+    <p class="vmi-keys">Nuolet tai A/D liikuttavat, välilyönti ampuu. Ruudulla voi olla vain yksi laukaus kerrallaan. P pitää tauon ja M vaihtaa äänen. Puhelimella käytä nappeja.</p>
+  </div>
+</div>
+
+<script src="/assets/js/pension-invaders.js" defer></script>

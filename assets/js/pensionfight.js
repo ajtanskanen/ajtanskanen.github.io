@@ -110,21 +110,25 @@
       }
     },
     {
-      name: 'Pääsihteeri Martti', title: 'eläkeläisjärjestön mutanttipääsihteeri', stage: 'sali', k: 1.5, speed: 105, jump: 500, hp: 140, torso: 42, mutant: true,
-      skin: '#82c46c', top: '#b9770e', pants: '#5d6d7e', shoes: '#1c2833', hair: '#ecf0f1', stats: [1, 5, 5],
-      special: { name: 'Lausuntokierros', kind: 'paper', speed: 300, dmg: 7, fan: 3 },
-      super: { name: 'Rollaattorirynnäkkö', type: 'charge', dmg: 28 },
-      tag: 'Kolme silmää, rollaattori ja lausunto jokaiseen asiaan.',
-      words: ['INDEKSI!', 'LAUSUNTO!', 'PYKÄLÄ!', 'KANNANOTTO!'],
-      taunts: ['Aktiiviväestön ahneudelle on tehtävä loppu!', 'Täysi indeksi! Heti!', 'Tästä tulee lausunto!'],
-      hurt: ['Kannanotto! Kannanotto!', 'Järjestö ei unohda!', 'Pöytäkirjaan!'],
-      wins: ['Aktiiviväestön ahneudelle on tehtävä loppu!', 'Lausunto on jo lähetetty.', 'Järjestömme vaatii täyttä indeksiä. Ja sinun eväsi.'],
-      extra: function (P) { // white tufts, third eye, name badge
+      name: 'Pääsihteeri Martti', title: 'eläkeläisjärjestön pääsihteeri, sukupolvien sovittelija', stage: 'sali', k: 1.35, speed: 110, jump: 520, hp: 135, torso: 40, bald: true, smile: true,
+      skin: '#f1c9a5', top: '#b9770e', pants: '#5d6d7e', shoes: '#1c2833', hair: '#ecf0f1', stats: [1, 5, 5],
+      special: { name: 'Sovintoesitys', kind: 'paper', speed: 300, dmg: 7, fan: 3 },
+      super: { name: 'Talkoorynnäkkö', type: 'charge', dmg: 28 },
+      tag: 'Iso mies, iso sydän ja pullapitko jokaiseen kokoukseen.',
+      words: ['SOPU!', 'TALKOOT!', 'PULLA!', 'YHDESSÄ!'],
+      taunts: ['Sukupolvet yhdessä, mutta ensin ottelu!', 'Kahvit on keitetty kaikille!', 'Lausunto: nuorillekin pitää jäädä!'],
+      hurt: ['Hyvä isku, nuori!', 'Kirjataan pöytäkirjaan kiitoksin!', 'Tuo oli reilu!'],
+      wins: ['Hyvä ottelu. Jäätkö kahville?', 'Eläkkeet ja nuorten tulevaisuus mahtuvat samaan pöytäkirjaan.', 'Halataan, niin huoltosuhdekin tuntuu kevyemmältä.'],
+      extra: function (P) { // white side tufts, reading glasses on the forehead, bow tie, name badge
         var h = P.head;
-        ctx.fillStyle = '#ecf0f1'; ctx.fillRect(h[0] - 15, h[1] - 6, 5, 10); ctx.fillRect(h[0] - 4, h[1] - 16, 10, 4);
-        ctx.fillStyle = '#fdfefe'; ctx.beginPath(); ctx.arc(h[0] + 4, h[1] - 8, 3, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#c0392b'; ctx.beginPath(); ctx.arc(h[0] + 5, h[1] - 8, 1.4, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#fdfefe'; ctx.fillRect(P.sh[0] + 2, P.sh[1] + 8, 16, 7); ctx.fillStyle = '#1f618d'; ctx.fillRect(P.sh[0] + 2, P.sh[1] + 8, 16, 2);
+        ctx.fillStyle = '#ecf0f1'; ctx.beginPath(); ctx.ellipse(h[0] - 10, h[1] + 1, 5, 7, -0.2, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(h[0] - 1, h[1] - 12, 6, 2.5, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#1c2833'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(h[0] + 1, h[1] - 8, 3, 0, Math.PI * 2); ctx.moveTo(h[0] + 11, h[1] - 8); ctx.arc(h[0] + 8, h[1] - 8, 3, 0, Math.PI * 2); ctx.stroke();
+        var bx = h[0] + 3, by = h[1] + 15;
+        ctx.fillStyle = '#c0392b'; ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx - 7, by - 4); ctx.lineTo(bx - 7, by + 4); ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx + 7, by - 4); ctx.lineTo(bx + 7, by + 4); ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.arc(bx, by, 2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fdfefe'; ctx.fillRect(P.sh[0] + 2, P.sh[1] + 10, 16, 7); ctx.fillStyle = '#1f618d'; ctx.fillRect(P.sh[0] + 2, P.sh[1] + 10, 16, 2);
       }
     }
   ];
@@ -556,10 +560,10 @@
       x.fillStyle = '#566573'; x.fillRect(0, 286, W, 14); x.fillStyle = '#abb2b9'; for (i = 0; i < W; i += 20) x.fillRect(i, 260, 3, 26); x.fillRect(0, 258, W, 3); // railing
     } else if (key === 'sali') {
       x.fillStyle = '#7e5109'; x.fillRect(0, 0, W, 300); x.fillStyle = '#6e4508'; for (i = 0; i < W; i += 24) x.fillRect(i, 0, 2, 300);
-      x.fillStyle = '#922b21'; x.fillRect(40, 70, 560, 44); x.fillStyle = '#fdfefe'; x.font = '900 23px ' + FONT;
-      x.fillText('AKTIIVIVÄESTÖN AHNEUDELLE ON TEHTÄVÄ LOPPU!', 320, 93, 540);
+      x.fillStyle = '#1e8449'; x.fillRect(40, 70, 560, 44); x.fillStyle = '#fdfefe'; x.font = '900 23px ' + FONT;
+      x.fillText('SUKUPOLVET YHDESSÄ – KAHVIT KAIKILLE!', 320, 93, 540);
       x.fillStyle = '#fdfefe'; x.fillRect(470, 128, 120, 70); x.fillStyle = '#1c2833'; x.font = '700 10px ' + FONT; x.fillText('ESITYSLISTA', 530, 140);
-      x.font = '500 9px ' + FONT; x.textAlign = 'left'; ['1. Indeksi', '2. Indeksi', '3. Kahvi ja pulla', '4. Muut asiat (indeksi)'].forEach(function (t, j) { x.fillText(t, 478, 156 + j * 11); });
+      x.font = '500 9px ' + FONT; x.textAlign = 'left'; ['1. Indeksi', '2. Nuorten asumiskulut', '3. Kahvi ja pulla', '4. Sukupolvisopimus'].forEach(function (t, j) { x.fillText(t, 478, 156 + j * 11); });
       x.textAlign = 'center';
       for (i = 0; i < 9; i++) { // audience in the back rows
         var ax = 30 + i * 70, ay = 236;
@@ -676,7 +680,7 @@
     // head
     var h = P.head;
     ctx.fillStyle = d.skin; ctx.beginPath(); ctx.arc(h[0], h[1], 13, 0, Math.PI * 2); ctx.fill();
-    if (!d.mutant) { ctx.fillStyle = d.hair; ctx.beginPath(); ctx.arc(h[0] - 2, h[1] - 3, 13, Math.PI * 1.05, Math.PI * 1.95); ctx.fill(); }
+    if (!d.mutant && !d.bald) { ctx.fillStyle = d.hair; ctx.beginPath(); ctx.arc(h[0] - 2, h[1] - 3, 13, Math.PI * 1.05, Math.PI * 1.95); ctx.fill(); }
     var ko = f.state === 'ko', hurt = f.state === 'hit';
     ctx.fillStyle = '#1c2833';
     if (ko) { ctx.font = '900 8px ' + FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('×', h[0] + 7, h[1] - 1); }
@@ -684,7 +688,8 @@
     else { ctx.beginPath(); ctx.arc(h[0] + 7, h[1] - 1, 1.8, 0, Math.PI * 2); ctx.fill(); }
     if (d.mutant) { ctx.beginPath(); ctx.arc(h[0], h[1] - 1, 1.8, 0, Math.PI * 2); ctx.fill(); }
     var shout = f.state === 'attack' || f.state === 'super' || f.state === 'win' || hurt;
-    ctx.fillStyle = '#922b21'; ctx.fillRect(h[0] + 4, h[1] + 5, shout ? 7 : 5, shout ? 4 : 1.5);
+    if (d.smile && !shout && !ko) { ctx.strokeStyle = '#922b21'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(h[0] + 6, h[1] + 3, 4, Math.PI * 0.15, Math.PI * 0.85); ctx.stroke(); }
+    else { ctx.fillStyle = '#922b21'; ctx.fillRect(h[0] + 4, h[1] + 5, shout ? 7 : 5, shout ? 4 : 1.5); }
     if (d.extra) d.extra(P);
     limb(P.sh, P.eF, P.hF, 10, d.top); dot(P.hF, 6, d.skin);
     if (f.state === 'super' && f.sup && f.sup.type === 'charge') drawRollator();
