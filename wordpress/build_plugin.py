@@ -28,6 +28,7 @@ GAMES = {
     'tuottavuusloikka': '2026-12-03-tuottavuusloikka.md',
     'tupo-tykit': '2026-12-03-tupo-tykit.md',
     'elakejahti': '2026-12-03-elakejahti.md',
+    'elakelinna': '2026-12-03-elakelinna.md',
 }
 
 PAGE = '''<!doctype html>

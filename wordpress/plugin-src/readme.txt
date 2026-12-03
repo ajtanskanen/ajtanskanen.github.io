@@ -3,13 +3,13 @@ Contributors: ajtanskanen
 Tags: games, economics, embed, shortcode
 Requires at least: 5.0
 Requires PHP: 7.0
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 
 Talouspoliittiset selainpelit WordPress-sivuille upotettavina.
 
 == Description ==
 
-Lisäosa sisältää seitsemän humoristista talouspoliittista selainpeliä blogista https://ajtanskanen.github.io. Pelit toimivat kokonaan lisäosan omista tiedostoista, eivätkä ne lataa mitään ulkopuolisilta palvelimilta.
+Lisäosa sisältää kahdeksan humoristista talouspoliittista selainpeliä blogista https://ajtanskanen.github.io. Pelit toimivat kokonaan lisäosan omista tiedostoista, eivätkä ne lataa mitään ulkopuolisilta palvelimilta.
 
 Jokainen peli näytetään omassa kehyksessään (iframe). Siksi WordPress-teeman tyylit eivät sotke peliä, eikä peli sotke teemaa. Kehys asettaa korkeutensa automaattisesti pelin mukaan, ja pelikenttä mitoitetaan lukijan näytön korkeuden mukaan.
 
@@ -29,6 +29,7 @@ Jokainen peli näytetään omassa kehyksessään (iframe). Siksi WordPress-teema
 [talouspeli peli="tuottavuusloikka"]  Tuottavuusloikka
 [talouspeli peli="tupo-tykit"]        TUPO-tykit: työmarkkinoiden kaksintaistelu
 [talouspeli peli="elakejahti"]        Eläkejahti: nuori sukupolvi sokkelossa
+[talouspeli peli="elakelinna"]        Eläkelinna: nuori etsii eläkeaarrettaan
 
 [talouspeli peli="lista"] näyttää listan kaikista peleistä ja niiden lyhytkoodeista.
 
@@ -48,6 +49,9 @@ Kansion games/ voi myös kopioida mille tahansa palvelimelle sellaisenaan. Sillo
 Automaattinen korkeus vaatii lisäksi host.js-skriptin ja class="talouspeli" iframeen.
 
 == Changelog ==
+
+= 1.1.0 =
+* Uusi peli: Eläkelinna.
 
 = 1.0.0 =
 * Ensimmäinen versio: seitsemän peliä.

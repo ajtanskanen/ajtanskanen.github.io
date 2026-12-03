@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Talouspelit
  * Description: Talouspoliittiset selainpelit upotettavina. Lyhytkoodi: [talouspeli peli="elakejahti"]. Kaikki pelit: [talouspeli peli="lista"].
- * Version: 1.0.0
+ * Version: 1.1.0
  * Author: Antti Tanskanen
  * Author URI: https://ajtanskanen.github.io
  * Requires at least: 5.0
@@ -27,6 +27,7 @@ function talouspelit_games() {
 		'tuottavuusloikka' => array( 'Tuottavuusloikka', 800 ),
 		'tupo-tykit'       => array( 'TUPO-tykit: työmarkkinoiden kaksintaistelu', 800 ),
 		'elakejahti'       => array( 'Eläkejahti: nuori sukupolvi sokkelossa', 900 ),
+		'elakelinna'       => array( 'Eläkelinna: nuori etsii eläkeaarrettaan', 800 ),
 	);
 }
 
