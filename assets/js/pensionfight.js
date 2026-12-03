@@ -1,4 +1,4 @@
-/* Pension Fight: a one-on-one arcade fighting game. A young worker fights through three boomer
+/* Pension Fighter: the clash of generations. A one-on-one arcade fighting game. A young worker fights through three boomer
    opponents, from a lakeside sauna dock to a pensioners' association meeting hall. Original
    characters and art, drawn with canvas primitives. */
 (function () {
@@ -35,8 +35,8 @@
         ctx.fillStyle = '#fff'; ctx.font = '800 5px ' + FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('KEIKKA', P.sh[0] - 23, P.sh[1] + 11);
       }
     },
-    sanni: {
-      name: 'Startup-Sanni', title: 'startup-yrittäjä, 27 v.', k: 1.12, speed: 170, jump: 620, hp: 95, torso: 28,
+    sanna: {
+      name: 'Startup-Sanna', title: 'startup-yrittäjä, 27 v.', k: 1.12, speed: 170, jump: 620, hp: 95, torso: 28,
       skin: '#f0c8a0', top: '#1f3a5f', pants: '#5d6d7e', shoes: '#fdfefe', hair: '#1c2833',
       special: { name: 'Hype-pallo', kind: 'hype', speed: 380, dmg: 9 },
       super: { name: 'Exit-strategia', type: 'beam', dmg: 26 },
@@ -640,9 +640,10 @@
     ctx.restore();
     if (phase === 'idle') {
       ctx.fillStyle = 'rgba(23,32,42,0.6)'; ctx.fillRect(0, 0, W, H);
-      bigText('PENSION FIGHT', H / 2 - 40, 48, '#f4d03f');
-      ctx.fillStyle = '#eaf2f8'; ctx.font = '600 15px ' + FONT; ctx.textAlign = 'center'; ctx.fillText('Nuori työssäkäyvä vastaan kolme suurten ikäluokkien ottelijaa', W / 2, H / 2 + 4);
-      ctx.fillStyle = '#aeb6bf'; ctx.font = '500 13px ' + FONT; ctx.fillText('Valitse taistelija ja paina Aloita', W / 2, H / 2 + 30);
+      bigText('PENSION FIGHTER', H / 2 - 56, 48, '#f4d03f');
+      ctx.fillStyle = '#f5b041'; ctx.font = '800 16px ' + FONT; ctx.textAlign = 'center'; ctx.fillText('THE CLASH OF GENERATIONS', W / 2, H / 2 - 18);
+      ctx.fillStyle = '#eaf2f8'; ctx.font = '600 15px ' + FONT; ctx.textAlign = 'center'; ctx.fillText('Nuori työssäkäyvä vastaan kolme suurten ikäluokkien ottelijaa', W / 2, H / 2 + 14);
+      ctx.fillStyle = '#aeb6bf'; ctx.font = '500 13px ' + FONT; ctx.fillText('Valitse taistelija ja paina Aloita', W / 2, H / 2 + 40);
       return;
     }
     if (!hideHud) drawHud();

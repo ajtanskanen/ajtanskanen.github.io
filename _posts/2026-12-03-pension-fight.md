@@ -1,5 +1,5 @@
 ---
-title: 'Pension Fight: sukupolvet kehässä'
+title: 'Pension Fighter: the clash of generations'
 date: 2026-12-03
 permalink: /posts/2026/12/pension-fight/
 image: /images/pension-fight/kansi.jpg
@@ -11,7 +11,7 @@ tags:
   - sukupolvet
 ---
 
-Eläkekeskustelu käydään yleensä lehtien mielipidesivuilla ja työryhmissä. Tällä kertaa se käydään kehässä. Pension Fight on kahden ottelijan kamppailupeli, jossa nuori työssäkäyvä ottaa mittaa kolmesta suurten ikäluokkien edustajasta, yksi kerrallaan. Jokainen ottelu ratkeaa kahdella voitetulla erällä.
+Eläkekeskustelu käydään yleensä lehtien mielipidesivuilla ja työryhmissä. Tällä kertaa se käydään kehässä. Pension Fighter: the clash of generations on kahden ottelijan kamppailupeli, jossa nuori työssäkäyvä ottaa mittaa kolmesta suurten ikäluokkien edustajasta, yksi kerrallaan. Jokainen ottelu ratkeaa kahdella voitetulla erällä.
 
 <div id="pensionfight" class="vmi-game pfight-game" markdown="0">
   <div class="vmi-board-wrap pfight-board-wrap">
@@ -22,7 +22,7 @@ Eläkekeskustelu käydään yleensä lehtien mielipidesivuilla ja työryhmissä.
     <label for="pfight-hero">Taistelija</label>
     <select id="pfight-hero" class="pfight-hero">
       <option value="pekka">Pätkä-Pekka, keikkatyöläinen</option>
-      <option value="sanni">Startup-Sanni, startup-yrittäjä</option>
+      <option value="sanna">Startup-Sanna, startup-yrittäjä</option>
     </select>
     <button type="button" class="fipo-btn fipo-start pfight-start">Aloita</button>
     <table class="vmi-table vmi-stats">
@@ -53,7 +53,7 @@ Eläkekeskustelu käydään yleensä lehtien mielipidesivuilla ja työryhmissä.
 
 Valitse kahdesta nuoresta. Pätkä-Pekka on keikkatyöläinen, jolla on kolme työnantajaa ja nolla lomapäivää. Hänen erikoisliikkeensä on keikkalähetys, eli laatikko lentää vastustajaa kohti. Superliike on pätkätyöputki, jossa iskuja tulee nopeasti ja paljon, mutta yksikään ei kestä kauan.
 
-Startup-Sanni on nopeampi mutta kestää vähän vähemmän. Hän heittää hype-palloja, ja superliike on exit-strategia, joka pyyhkäisee koko kentän poikki.
+Startup-Sanna on nopeampi mutta kestää vähän vähemmän. Hän heittää hype-palloja, ja superliike on exit-strategia, joka pyyhkäisee koko kentän poikki.
 
 | Vastustaja | Erikoisliike | Superliike |
 |---|---|---|
