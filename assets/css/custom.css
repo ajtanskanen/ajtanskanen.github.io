@@ -108,10 +108,10 @@
 
 /* Wider boards need more room before the side panel can sit beside them */
 @media (max-width: 1140px) {
-  .vmi-game:not(.rata-game):not(.loikka-game):not(.tupo-game):not(.jahti-game):not(.linna-game) { grid-template-columns: 1fr; }
-  .vmi-game:not(.rata-game):not(.loikka-game):not(.tupo-game):not(.jahti-game):not(.linna-game) .vmi-board-wrap,
-  .vmi-game:not(.rata-game):not(.loikka-game):not(.tupo-game):not(.jahti-game):not(.linna-game) .vmi-side { grid-column: 1; justify-self: center; }
-  .vmi-game:not(.rata-game):not(.loikka-game):not(.tupo-game):not(.jahti-game):not(.linna-game) .vmi-side { width: min(360px, 100%); }
+  .vmi-game:not(.rata-game):not(.loikka-game):not(.tupo-game):not(.jahti-game):not(.linna-game):not(.linna3d-game) { grid-template-columns: 1fr; }
+  .vmi-game:not(.rata-game):not(.loikka-game):not(.tupo-game):not(.jahti-game):not(.linna-game):not(.linna3d-game) .vmi-board-wrap,
+  .vmi-game:not(.rata-game):not(.loikka-game):not(.tupo-game):not(.jahti-game):not(.linna-game):not(.linna3d-game) .vmi-side { grid-column: 1; justify-self: center; }
+  .vmi-game:not(.rata-game):not(.loikka-game):not(.tupo-game):not(.jahti-game):not(.linna-game):not(.linna3d-game) .vmi-side { width: min(360px, 100%); }
 }
 @media (max-width: 1240px) {
   .rata-game { grid-template-columns: 1fr; }
@@ -119,10 +119,10 @@
   .rata-game .vmi-side { width: min(360px, 100%); }
 }
 @media (max-width: 1340px) {
-  .loikka-game, .tupo-game, .linna-game { grid-template-columns: 1fr; }
+  .loikka-game, .tupo-game, .linna-game, .linna3d-game { grid-template-columns: 1fr; }
   .loikka-game .vmi-board-wrap, .loikka-game .vmi-side, .tupo-game .vmi-board-wrap, .tupo-game .vmi-side,
-  .linna-game .vmi-board-wrap, .linna-game .vmi-side { grid-column: 1; justify-self: center; }
-  .loikka-game .vmi-side, .tupo-game .vmi-side, .linna-game .vmi-side { width: min(360px, 100%); }
+  .linna-game .vmi-board-wrap, .linna-game .vmi-side, .linna3d-game .vmi-board-wrap, .linna3d-game .vmi-side { grid-column: 1; justify-self: center; }
+  .loikka-game .vmi-side, .tupo-game .vmi-side, .linna-game .vmi-side, .linna3d-game .vmi-side { width: min(360px, 100%); }
 }
 
 /* FIPO-palikat Pro: rule choice shown over the board after a failure */
@@ -154,3 +154,10 @@
 .linna-game .vmi-pad [data-hold="left"] { grid-column: 1; }
 .linna-game .vmi-pad [data-hold="fire"] { background: #e67e22; }
 .linna-game .vmi-pad [data-hold="down"] { grid-column: 2; }
+
+/* Eläkelinna 3D: first-person raycaster with a 640x400 board */
+.linna3d-board-wrap { width: min(768px, calc(100vw - 32px)); }
+.linna3d-game .vmi-side { width: 230px; }
+.linna3d-game .vmi-pad { grid-template-columns: repeat(3, 1fr); }
+.linna3d-game .vmi-pad .linna3d-fire { grid-column: 1 / -1; background: #e67e22; font-size: 1.5rem; }
+.linna3d-game .vmi-board { cursor: crosshair; }
