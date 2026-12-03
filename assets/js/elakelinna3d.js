@@ -20,7 +20,7 @@
   var msgEl = root.querySelector('.linna3d-msg');
   var moneyEl = root.querySelector('.linna3d-money'), ballsEl = root.querySelector('.linna3d-balls');
   var passEl = root.querySelector('.linna3d-pass'), treasureEl = root.querySelector('.linna3d-treasure');
-  var pillowEl = root.querySelector('.linna3d-pillows'), gunEl = root.querySelector('.linna3d-gun'), swapBtn = root.querySelector('.linna3d-swap');
+  var pillowEl = root.querySelector('.linna3d-pillows'), gunEl = root.querySelector('.linna3d-gun'), dealEl = root.querySelector('.linna3d-deal'), swapBtn = root.querySelector('.linna3d-swap');
   var roomEl = root.querySelector('.linna3d-room'), bestEl = root.querySelector('.linna3d-best');
 
   // ---------- castle: the same nine rooms as the 2D game ----------
@@ -53,6 +53,13 @@
   var NAP_TIME = 25;
   // Pillow shotgun: lies in the great hall; each shell sprays five pillows
   var SHOTGUN = ['1,1', 16, 5], SHOTGUN_SHELLS = 8, SHOTGUN_GAP = 0.75, SHOTGUN_SPREAD = 5;
+  // Boss: the giant mutant zombie secretary general of a (made-up) pensioners' association guards the treasure chamber
+  var BOSS_ROOM = '2,0', BOSS_AT = [9, 7], BOSS_HP = 40, BOSS_NAME = 'Pääsihteeri Martti';
+  var BOSS_TITLE = 'eläkeläisjärjestön jättikokoinen mutanttizombipääsihteeri';
+  var BOSS_CRY = 'Aktiiviväestön ahneudelle on tehtävä loppu!';
+  var BOSS_SHOUTS = [BOSS_CRY, 'Järjestömme vaatii täyttä indeksiä!', 'Taitettu indeksi on rikos!', 'Rollaattori, eteenpäin!', 'Lausunto on jo lähetetty!', 'Huoltosuhde? Minä huollan sinut!', BOSS_CRY];
+  // Secret pension agreement, hidden in the archive's far corner
+  var DEAL = ['2,2', 17, 11], DEAL_BONUS = 300;
   // Tela's media wall: the outer south wall of the entrance hall, tiles x 4..15 on row 41
   var MEDIA_Y = 41, MEDIA_X0 = 4, MEDIA_X1 = 15, TEX_MEDIA = 11;
   var CASH = [['Kesätyöpalkka', 120], ['Osinko', 80], ['Veronpalautus', 150], ['Opintotuki', 90], ['Pullonpalautus', 40]];
@@ -64,7 +71,7 @@
 
   // ---------- state ----------
   var state = 'idle', world, roomTex, sprites, zombies, balls = [], invoices = [], faceTex = {}, keys = {};
-  var player, money, ammo, pillows = 0, weapon = 'paint', shotgun = false, shells = 0, passes, treasure, toast, elapsed, last, acc, clock = 0, best = 0, result, visited, fireT = 0, recoil = 0, hurtT = 0, flash = null;
+  var player, money, ammo, pillows = 0, boss = null, bossIntro = 0, deal = false, weapon = 'paint', shotgun = false, shells = 0, passes, treasure, toast, elapsed, last, acc, clock = 0, best = 0, result, visited, fireT = 0, recoil = 0, hurtT = 0, flash = null;
   var zbuf = new Float32Array(COLS);
   try { best = +localStorage.getItem(BEST_KEY) || 0; } catch (e) { best = 0; }
 
@@ -172,6 +179,61 @@
     x.fillStyle = '#fdfefe'; x.beginPath(); x.ellipse(58, 50, 6, 8, 0, 0, Math.PI * 2); x.fill(); // pillow in the muzzle
     x.fillStyle = '#e74c3c'; x.font = '800 8px ' + FONT; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('♥', 58, 50.5);
     x.fillStyle = '#f4d03f'; x.font = '800 9px ' + FONT; x.fillText('✦', 32, 38); SPR.shotgun = c;
+    c = mk(); x = c.getContext('2d'); // secret pension agreement
+    x.fillStyle = 'rgba(244,208,63,0.25)'; x.beginPath(); x.arc(32, 46, 16, 0, Math.PI * 2); x.fill();
+    x.fillStyle = '#fdfefe'; x.fillRect(22, 32, 20, 28); x.fillStyle = '#aab7b8'; for (var ln = 0; ln < 5; ln++) x.fillRect(25, 36 + ln * 4, 14, 1);
+    x.save(); x.translate(32, 50); x.rotate(-0.35); x.strokeStyle = '#c0392b'; x.lineWidth = 1.2; x.strokeRect(-13, -4, 26, 8);
+    x.fillStyle = '#c0392b'; x.font = '800 6px ' + FONT; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('SALAINEN', 0, 0.5); x.restore(); SPR.deal = c;
+    SPR.boss = [bossSprite(0), bossSprite(1)]; SPR.bossSleep = bossSprite(2);
+  }
+
+  // The boss, 128 px: a giant green secretary general with a rollator, a name badge and a protest sign
+  function bossSprite(pose) {
+    var c = document.createElement('canvas'); c.width = c.height = 128; var x = c.getContext('2d');
+    var sleep = pose === 2, sw = pose === 1 ? 3 : -3, top = sleep ? 46 : 26;
+    // protest sign
+    x.save(); if (sleep) { x.translate(10, 96); x.rotate(-0.25); x.translate(-10, -96); }
+    var sy = sleep ? 72 : 2;
+    x.fillStyle = '#7e5109'; x.fillRect(46, sy + 38, 4, sleep ? 20 : 40);
+    x.fillStyle = '#fdfefe'; x.fillRect(2, sy, 94, 40); x.strokeStyle = '#922b21'; x.lineWidth = 2; x.strokeRect(3, sy + 1, 92, 38);
+    x.fillStyle = '#c0392b'; x.font = '900 11px ' + FONT; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillText('AKTIIVIVÄESTÖN', 49, sy + 9, 88); x.fillText('AHNEUDELLE ON', 49, sy + 20, 88); x.fillText('TEHTÄVÄ LOPPU!', 49, sy + 31, 88);
+    x.restore();
+    if (!sleep) { // rollator in front
+      x.strokeStyle = '#a6acaf'; x.lineWidth = 3; x.beginPath(); x.moveTo(62, 92); x.lineTo(58, 124); x.moveTo(120, 92); x.lineTo(124, 124); x.moveTo(60, 100); x.lineTo(122, 100); x.stroke();
+      x.fillStyle = '#1c2833'; [[58, 124], [124, 124]].forEach(function (w) { x.beginPath(); x.arc(w[0], w[1], 4, 0, Math.PI * 2); x.fill(); });
+      x.fillStyle = '#e74c3c'; x.fillRect(70, 101, 42, 12); // basket full of statements
+      x.fillStyle = '#fdfefe'; x.fillRect(74, 97, 10, 6); x.fillRect(88, 96, 10, 7);
+    }
+    // legs
+    x.fillStyle = '#5d6d7e';
+    if (!sleep) { x.fillRect(70 + sw, 100, 14, 26); x.fillRect(96 - sw, 100, 14, 26); }
+    else { x.fillRect(48, 112, 72, 12); }
+    // body: a huge mustard cardigan
+    x.fillStyle = '#b9770e'; x.beginPath(); x.ellipse(90, top + 46, 34, sleep ? 30 : 36, 0, 0, Math.PI * 2); x.fill();
+    x.fillStyle = '#9a6409'; x.fillRect(88, top + 16, 4, 60);
+    x.fillStyle = '#f9e79f'; for (var b = 0; b < 5; b++) { x.beginPath(); x.arc(94, top + 24 + b * 10, 2, 0, Math.PI * 2); x.fill(); }
+    // arms: the left one holds the sign, the right one grabs the rollator
+    x.fillStyle = '#b9770e';
+    if (!sleep) { x.fillRect(52, top + 30 + sw, 14, 22); x.fillRect(112, top + 36 - sw, 12, 30); x.fillStyle = '#7dcea0'; x.beginPath(); x.arc(52, top + 34 + sw, 8, 0, Math.PI * 2); x.arc(118, top + 66 - sw, 7, 0, Math.PI * 2); x.fill(); }
+    else { x.fillStyle = '#fdfefe'; x.beginPath(); x.ellipse(90, top + 44, 26, 18, 0, 0, Math.PI * 2); x.fill(); // giant pillow hug
+      x.fillStyle = '#1c2833'; x.font = '900 11px ' + FONT; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('I     eläke', 90, top + 45); x.fillStyle = '#e74c3c'; x.fillText('♥', 78, top + 45); }
+    // name badge
+    var ny = sleep ? top + 14 : top + 22;
+    x.fillStyle = '#fdfefe'; x.fillRect(98, ny, 22, 9); x.fillStyle = '#1f618d'; x.fillRect(98, ny, 22, 3);
+    x.fillStyle = '#1c2833'; x.font = '800 5px ' + FONT; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('PÄÄSIHT.', 109, ny + 6, 21);
+    // head: mutant, three eyes, white hair tufts
+    var hy = top - 26;
+    x.fillStyle = '#82c46c'; x.beginPath(); x.ellipse(90, hy + 18, 22, 20, 0, 0, Math.PI * 2); x.fill();
+    x.fillStyle = '#6aa84f'; x.beginPath(); x.arc(76, hy + 4, 5, 0, Math.PI * 2); x.arc(104, hy + 8, 4, 0, Math.PI * 2); x.fill(); // bumps
+    x.fillStyle = '#ecf0f1'; x.fillRect(66, hy + 10, 6, 12); x.fillRect(108, hy + 10, 6, 12); x.fillRect(84, hy - 3, 12, 4);
+    if (!sleep) {
+      [[80, hy + 14], [100, hy + 14], [90, hy + 5]].forEach(function (e, i) { x.fillStyle = '#fdfefe'; x.beginPath(); x.arc(e[0], e[1], i === 2 ? 4 : 5, 0, Math.PI * 2); x.fill(); x.fillStyle = '#c0392b'; x.beginPath(); x.arc(e[0], e[1] + 1, 2, 0, Math.PI * 2); x.fill(); });
+      x.fillStyle = '#4a235a'; x.fillRect(80, hy + 26, 20, 6); x.fillStyle = '#fdfefe'; x.fillRect(83, hy + 26, 3, 3); x.fillRect(94, hy + 26, 3, 3);
+    } else {
+      x.fillStyle = '#1c2833'; x.fillRect(75, hy + 14, 10, 2); x.fillRect(95, hy + 14, 10, 2); x.fillRect(86, hy + 5, 8, 2); x.fillRect(84, hy + 27, 12, 2);
+    }
+    return c;
   }
 
   // Front view of a zombie; pose 0/1 = shambling frames, 2 = sitting
@@ -236,6 +298,10 @@
     });
     var sq = SHOTGUN[0].split(','), sgx = +sq[0] * RW + SHOTGUN[1] + 1, sgy = +sq[1] * RH + SHOTGUN[2] + 1;
     sprites.push({ kind: 'shotgun', x: sgx + 0.5, y: sgy + 0.5 });
+    var dq = DEAL[0].split(','), dlx = +dq[0] * RW + DEAL[1] + 1, dly = +dq[1] * RH + DEAL[2] + 1;
+    sprites.push({ kind: 'deal', x: dlx + 0.5, y: dly + 0.5 });
+    var bq = BOSS_ROOM.split(','), bx0 = +bq[0] * RW + BOSS_AT[0] + 1.5, by0 = +bq[1] * RH + BOSS_AT[1] + 1.5;
+    boss = { x: bx0, y: by0, hx: bx0, hy: by0, hp: BOSS_HP, active: false, asleep: false, mode: 'boss', step: 0, fireT: 2, hitT: 0, stunT: 0, shoutT: 4, bubble: null, splats: [], img: null, imgKey: '' };
   }
 
   function makeZombie(type, x, y) {
@@ -276,7 +342,7 @@
     buildWorld();
     faceTex = {}; balls = []; invoices = [];
     player = { x: 2.5, y: RH * 2 + 7, a: 0, bob: 0 };
-    money = START_MONEY; ammo = START_BALLS; pillows = 0; weapon = 'paint'; shotgun = false; shells = 0; passes = 0; treasure = false; elapsed = 0; result = null; visited = {};
+    money = START_MONEY; ammo = START_BALLS; pillows = 0; weapon = 'paint'; shotgun = false; shells = 0; deal = false; bossIntro = 0; passes = 0; treasure = false; elapsed = 0; result = null; visited = {};
     toast = null; fireT = 0; recoil = 0; hurtT = 0; flash = null;
     state = 'run'; startBtn.textContent = 'Tauko';
     say('Etsi eläkeaarre linnan perältä ja tuo se ulos eteisen ovesta. Zombit haluavat rahasi nykyeläkkeisiin.');
@@ -293,6 +359,7 @@
     if (ballsEl) ballsEl.textContent = String(ammo == null ? START_BALLS : ammo);
     if (passEl) passEl.textContent = String(passes || 0);
     if (pillowEl) pillowEl.textContent = String(pillows || 0);
+    if (dealEl) dealEl.textContent = deal ? 'Löytyi!' : 'Ei vielä';
     if (gunEl) gunEl.textContent = shotgun ? shells + ' panosta' + (weapon === 'shotgun' ? ' (käytössä)' : '') : 'Ei vielä';
     if (treasureEl) treasureEl.textContent = treasure ? 'Mukana!' : 'Ei vielä';
     if (roomEl) roomEl.textContent = player ? ROOMS[roomOf(player.x, player.y)].name : 'Eteinen';
@@ -328,6 +395,7 @@
     interact();
     if (state !== 'run') return;
     zombies.forEach(function (z) { updateZombie(z, dt); });
+    updateBoss(dt);
     updateBalls(dt);
     if (money <= 0) { money = 0; finish(false); }
     hud();
@@ -338,6 +406,11 @@
     for (var i = sprites.length - 1; i >= 0; i--) {
       var s = sprites[i], d = Math.hypot(s.x - player.x, s.y - player.y);
       if (s.kind === 'pillow' && d < 0.55) { pillows++; sprites.splice(i, 1); showToast('I ♥ eläke -tyyny', 'Telan tyyny rauhoittaa zombin. Kävele zombia kohti, niin se saa tyynyn.', '#f1948a'); continue; }
+      if (s.kind === 'deal' && d < 0.6) {
+        deal = true; sprites.splice(i, 1);
+        showToast('Salainen eläkesopimus!', '§ 1: Eläkkeet maksetaan. § 2: Kukaan ei kysy, kuka maksaa. Tuo se ulos: +' + DEAL_BONUS + ' €.', '#f4d03f');
+        continue;
+      }
       if (s.kind === 'shotgun' && d < 0.6) {
         shotgun = true; shells += SHOTGUN_SHELLS; weapon = 'shotgun'; sprites.splice(i, 1);
         showToast('Tyynyhaulikko!', SHOTGUN_SHELLS + ' panosta, joka laukauksessa viisi I ♥ eläke -tyynyä. Vaihda asetta X:llä.', '#f1948a');
@@ -348,6 +421,8 @@
         s.kind = 'open';
         if (s.room === KEY_ROOM) { passes++; ammo += 10; showToast('Kulkulupa!', 'Arkussa oli kulkulupa aarrekammioon ja 10 maalikuulaa.', '#85c1e9'); }
         else { var l = rnd(LOOT); if (l.balls) ammo += l.balls; if (l.money) money += l.money; showToast('Arkku auki', l.text, '#f5b041'); }
+      } else if (s.kind === 'treasure' && d < 1.0 && boss && !boss.asleep) {
+        if (!toast || toast.title !== BOSS_NAME + ' vartioi') showToast(BOSS_NAME + ' vartioi', 'Aarretta ei saa, ennen kuin pääsihteeri nukkuu. Maalia, tyynyjä, haulikkoa!', '#f1948a');
       } else if (s.kind === 'treasure' && d < 1.0) {
         s.kind = 'open'; treasure = true;
         showToast('Eläkeaarre löytyi!', 'Eläkeote: maksetaan vuodesta 2072 alkaen. Nyt ulos!', '#f4d03f');
@@ -428,6 +503,74 @@
     }
   }
 
+  function updateBoss(dt) {
+    var b = boss; if (!b) return;
+    if (bossIntro > 0) bossIntro -= dt;
+    if (b.bubble) { b.bubble.t -= dt; if (b.bubble.t <= 0) b.bubble = null; }
+    if (b.asleep) { if (!b.bubble) b.bubble = { text: rnd(['Zzz… aktiiviväestö… zzz…', 'Zzz… lausunto… huomenna…', 'Zzz… rollaattori… zzz…']), t: 3 }; return; }
+    var inRoom = roomOf(player.x, player.y) === BOSS_ROOM;
+    if (!b.active) {
+      if (!inRoom) return;
+      b.active = true; bossIntro = 3.2; b.bubble = { text: BOSS_CRY, t: 3.5 };
+      say('BOSS: ' + BOSS_NAME + ', ' + BOSS_TITLE + ', vartioi aarretta. Nukuta hänet maalilla ja tyynyillä.');
+      if (deal) { b.hp = Math.round(BOSS_HP * 0.6); b.dealT = 3.6; }
+    }
+    if (b.dealT > 0) { b.dealT -= dt; if (b.dealT <= 0) b.bubble = { text: 'Mistä sait tuon sopimuksen?! Se oli salainen!', t: 3 }; }
+    b.step += dt * 3;
+    var dx = player.x - b.x, dy = player.y - b.y, dist = Math.hypot(dx, dy), toP = Math.atan2(dy, dx);
+    if (b.stunT > 0) { b.stunT -= dt; return; }
+    // chase inside the chamber, walk home if the player leaves
+    var tx = inRoom ? player.x : b.hx, ty = inRoom ? player.y : b.hy, ta = Math.atan2(ty - b.y, tx - b.x), sp = 1.35 * dt;
+    if (Math.hypot(tx - b.x, ty - b.y) > 0.9) {
+      var ox = b.x, oy = b.y;
+      if (!moveBy(b, Math.cos(ta) * sp, Math.sin(ta) * sp, 0.45)) moveBy(b, Math.sign(tx - b.x) * sp, 0, 0.45) || moveBy(b, 0, Math.sign(ty - b.y) * sp, 0.45);
+      if (roomOf(b.x, b.y) !== BOSS_ROOM) { b.x = ox; b.y = oy; }
+    }
+    if (!inRoom) return;
+    b.shoutT -= dt;
+    if (b.shoutT <= 0) { b.shoutT = 5 + Math.random() * 3; b.bubble = { text: rnd(BOSS_SHOUTS), t: 2.6 }; }
+    b.fireT -= dt;
+    if (b.fireT <= 0 && dist < 10 && lineOfSight(b.x, b.y, player.x, player.y)) {
+      b.fireT = 2.8;
+      for (var k = -1; k <= 1; k++) { var a = toP + k * 0.28; invoices.push({ x: b.x + Math.cos(a) * 0.6, y: b.y + Math.sin(a) * 0.6, vx: Math.cos(a) * 4.5, vy: Math.sin(a) * 4.5, life: 3 }); }
+    }
+    b.hitT -= dt;
+    if (dist < 1.0 && b.hitT <= 0) {
+      b.hitT = 1.0;
+      if (pillows > 0) { pillows--; b.stunT = 2; hurtBoss(8, 'Tyyny! Niin pehmeä… EI! Aktiiviväestö!'); }
+      else {
+        money -= 120; hurtT = 0.6;
+        var k2 = dist || 1; moveBy(player, dx / k2 * 0.9, dy / k2 * 0.9, 0.22);
+        showToast('-120 € eläkemaksuihin', BOSS_NAME + ': "' + BOSS_CRY + '"', '#f1948a');
+      }
+    }
+  }
+
+  function hurtBoss(n, line) {
+    var b = boss; if (!b || b.asleep || !b.active) return;
+    b.hp -= n;
+    if (line && (!b.bubble || b.bubble.t < 1)) b.bubble = { text: line, t: 1.8 };
+    if (b.hp <= 0) {
+      b.hp = 0; b.asleep = true; b.bubble = { text: 'Zzz… kokous… siirtyy… zzz…', t: 3 };
+      money += 200;
+      showToast(BOSS_NAME + ' nukahti!', 'Aarre on vapaa. Rollaattorin korista löytyi 200 €.', '#82e0aa');
+      say(BOSS_NAME + ' nukkuu. Ota eläkeaarre ja vie se ulos eteisen ovesta.');
+    }
+  }
+
+  function bossImage() {
+    var b = boss, f = b.asleep ? 's' : Math.floor(b.step) % 2, base = b.asleep ? SPR.bossSleep : SPR.boss[f], key = f + ':' + b.splats.length;
+    if (!b.splats.length) return base;
+    if (b.imgKey !== key) {
+      b.img = b.img || document.createElement('canvas'); b.img.width = b.img.height = 128;
+      var x = b.img.getContext('2d'); x.clearRect(0, 0, 128, 128); x.drawImage(base, 0, 0);
+      x.globalCompositeOperation = 'source-atop';
+      b.splats.forEach(function (p) { x.fillStyle = p[2]; x.globalAlpha = 0.9; x.beginPath(); x.arc(p[0], p[1], 6, 0, Math.PI * 2); x.fill(); });
+      x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; b.imgKey = key;
+    }
+    return b.img;
+  }
+
   function giveNap(z) {
     z.mode = 'nap'; z.stunT = NAP_TIME; z.bubble = { text: 'Oi! I ♥ eläke… zzz…', t: 2.5 };
     z.sprite = mk(); var x = z.sprite.getContext('2d');
@@ -449,7 +592,7 @@
     shells--; recoil = 22;
     for (var k = 0; k < SHOTGUN_SPREAD; k++) {
       var a = player.a + (k - (SHOTGUN_SPREAD - 1) / 2) * 0.09 + (Math.random() - 0.5) * 0.03, sp = 8 + Math.random() * 1.5;
-      balls.push({ x: player.x + Math.cos(a) * 0.3, y: player.y + Math.sin(a) * 0.3, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1.1, pillow: true, h: 0.3 + Math.random() * 0.12, spin: Math.random() * 6 });
+      balls.push({ x: player.x + Math.cos(a) * 0.55, y: player.y + Math.sin(a) * 0.55, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1.1, pillow: true, h: 0.3 + Math.random() * 0.12, spin: Math.random() * 6 });
     }
     flash = { c: '#fdfefe', t: 0.1 };
     if (!shells) showToast('Viimeinen panos', 'Haulikko on nyt tyhjä.', '#f5b7b1');
@@ -466,6 +609,11 @@
           if (Math.floor(px) !== tx) { face = b.vx > 0 ? 'W' : 'E'; u = py - Math.floor(py); }
           else { face = b.vy > 0 ? 'N' : 'S'; u = px - Math.floor(px); }
           if (!b.pillow) wallSplat(tx, ty, face, u, b.color);
+          return false;
+        }
+        if (boss && boss.active && !boss.asleep && Math.hypot(boss.x - b.x, boss.y - b.y) < 0.75) {
+          if (b.pillow) hurtBoss(4, rnd(['Pehmeää… mutta ei riitä!', 'Tyynyillä minua?!', 'I ♥ eläke… EI, keskity!']));
+          else { boss.splats.push([60 + Math.random() * 60, 30 + Math.random() * 80, b.color]); hurtBoss(1, Math.random() < 0.3 ? 'Tästä tulee kannanotto!' : null); }
           return false;
         }
         for (var i = 0; i < zombies.length; i++) {
@@ -536,9 +684,10 @@
     state = 'over';
     var time = Math.floor(elapsed / 60) + ' min ' + Math.floor(elapsed % 60) + ' s';
     if (won) {
+      if (deal) money += DEAL_BONUS;
       result = { title: 'Eläkeaarre pelastettu!', sub: 'Säästöt ' + fmt(money) + ' € · aika ' + time, color: '#82e0aa' };
       if (money > best) { best = money; try { localStorage.setItem(BEST_KEY, String(best)); } catch (e) { /* ignore */ } }
-      say('Pääsit ulos eläkeaarteen kanssa. Arkussa oli eläkeote, jonka mukaan eläke alkaa vuonna 2072. Säästöjä jäi ' + fmt(money) + ' €.');
+      say('Pääsit ulos eläkeaarteen kanssa. Arkussa oli eläkeote, jonka mukaan eläke alkaa vuonna 2072. Säästöjä jäi ' + fmt(money) + ' €.' + (deal ? ' Salainen eläkesopimus toi ' + DEAL_BONUS + ' € lisää, kun se vuoti lehdistölle.' : ''));
     } else {
       result = { title: 'Säästöt loppuivat', sub: 'Kaikki meni nykyeläkkeiden maksuun.', color: '#f1948a' };
       say('Säästöt loppuivat. Ne käytettiin nykyisten eläkkeiden maksamiseen, mikä on tavallaan järjestelmän idea.');
@@ -597,11 +746,12 @@
 
   function drawSprites(dirX, dirY, plX, plY, half) {
     var list = [];
-    sprites.forEach(function (s) { list.push({ x: s.x, y: s.y, img: SPR[s.kind], scale: s.kind === 'cash' ? 0.6 : s.kind === 'pillow' ? 0.55 : s.kind === 'shotgun' ? 0.7 : 0.8, h: 0 }); });
+    sprites.forEach(function (s) { list.push({ x: s.x, y: s.y, img: SPR[s.kind], scale: s.kind === 'cash' ? 0.6 : s.kind === 'pillow' ? 0.55 : s.kind === 'shotgun' ? 0.7 : s.kind === 'deal' ? 0.6 : 0.8, h: 0 }); });
     zombies.forEach(function (z) {
       var img = z.mode === 'stun' || z.mode === 'nap' ? (z.sprite || SPR[z.type + 'sit']) : SPR[z.type][Math.floor(z.step) % 2];
       list.push({ x: z.x, y: z.y, img: img, scale: 1.05, h: 0, z: z });
     });
+    if (boss) list.push({ x: boss.x, y: boss.y, img: bossImage(), scale: 2.3, h: 0, z: boss });
     balls.forEach(function (b) { list.push(b.pillow ? { x: b.x, y: b.y, img: SPR.pillow, scale: 0.4, h: b.h - 0.2 } : { x: b.x, y: b.y, ball: b.color, scale: 0.08, h: b.h }); });
     invoices.forEach(function (p) { list.push({ x: p.x, y: p.y, img: SPR.invoice, scale: 0.5, h: 0.25 + Math.sin(clock * 8) * 0.04 }); });
 
@@ -625,13 +775,13 @@
       var c1 = Math.max(0, Math.floor(left / COL_W)), c2 = Math.min(COLS - 1, Math.floor((left + size) / COL_W));
       for (var c = c1; c <= c2; c++) {
         if (zbuf[c] < s.ty) continue;
-        var u = Math.floor(((c * COL_W) - left) / size * TEX);
-        if (u < 0 || u >= TEX) continue;
-        ctx.drawImage(s.img, u, 0, 1, TEX, c * COL_W, topY, COL_W, size);
+        var iw = s.img.width, u = Math.floor(((c * COL_W) - left) / size * iw);
+        if (u < 0 || u >= iw) continue;
+        ctx.drawImage(s.img, u, 0, 1, s.img.height, c * COL_W, topY, COL_W, size);
       }
       if (s.z && s.z.bubble && s.ty < 7) {
         var cc = Math.floor(screenX / COL_W);
-        if (cc >= 0 && cc < COLS && zbuf[cc] >= s.ty) drawBubble(s.z, screenX, topY - 6);
+        if (cc >= 0 && cc < COLS && zbuf[cc] >= s.ty) drawBubble(s.z, screenX, Math.max(s.z === boss ? 120 : 24, topY - 6));
       }
       if (s.z && s.z.mode === 'alert' && s.ty < 10) {
         var ca = Math.floor(screenX / COL_W);
@@ -729,6 +879,22 @@
     ctx.globalAlpha = 1;
   }
 
+  function drawBossBar() {
+    var w = 300, x0 = (W - w) / 2, y0 = 66; // below the toast
+    ctx.fillStyle = 'rgba(23,32,42,0.8)'; rr(x0 - 8, y0 - 4, w + 16, 30, 6); ctx.fill();
+    ctx.fillStyle = '#4a235a'; ctx.fillRect(x0, y0 + 12, w, 8);
+    ctx.fillStyle = '#e74c3c'; ctx.fillRect(x0, y0 + 12, w * boss.hp / BOSS_HP, 8);
+    ctx.fillStyle = '#fdfefe'; ctx.font = '800 11px ' + FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('BOSS: ' + BOSS_NAME.toUpperCase(), W / 2, y0 + 4);
+    if (bossIntro > 0) {
+      ctx.globalAlpha = Math.min(1, bossIntro); ctx.fillStyle = 'rgba(23,32,42,0.75)'; ctx.fillRect(0, VIEW_H / 2 - 56, W, 92);
+      ctx.fillStyle = '#e74c3c'; ctx.font = '900 30px ' + FONT; ctx.fillText('BOSS-TASO', W / 2, VIEW_H / 2 - 32);
+      ctx.fillStyle = '#fdfefe'; ctx.font = '700 14px ' + FONT; ctx.fillText(BOSS_NAME + ', ' + BOSS_TITLE, W / 2, VIEW_H / 2 - 4, W - 20);
+      ctx.fillStyle = '#f5b041'; ctx.font = 'italic 700 15px ' + FONT; ctx.fillText('”' + BOSS_CRY + '”', W / 2, VIEW_H / 2 + 20);
+      ctx.globalAlpha = 1;
+    }
+  }
+
   function banner(title, sub, color, sub2) {
     ctx.fillStyle = 'rgba(23,32,42,0.72)'; ctx.fillRect(0, 0, W, VIEW_H);
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -741,6 +907,7 @@
     if (!world) { buildWorld(); player = { x: 2.5, y: RH * 2 + 7, a: 0, bob: 0 }; }
     drawView();
     if (state !== 'idle') drawGun();
+    if (boss && boss.active && !boss.asleep && state !== 'idle') drawBossBar();
     if (hurtT > 0) { ctx.fillStyle = 'rgba(231,76,60,' + (hurtT * 0.5) + ')'; ctx.fillRect(0, 0, W, VIEW_H); }
     drawHud(); drawToast();
     if (state === 'idle') banner('Eläkelinna 3D', 'Etsi eläkeaarre ja tuo se ulos. Zombeja vastaan auttaa maali.', '#f5b041', 'Paina Aloita');
@@ -812,7 +979,7 @@
     window.linna3dDebug = {
       info: function () {
         var near = zombies ? zombies.filter(function (z) { return Math.hypot(z.x - player.x, z.y - player.y) < 12; }) : [];
-        return { state: state, room: player && roomOf(player.x, player.y), money: money, ammo: ammo, pillows: pillows, passes: passes, treasure: treasure, toast: toast && toast.title, result: result && result.title,
+        return { state: state, room: player && roomOf(player.x, player.y), money: money, ammo: ammo, pillows: pillows, shells: shells, weapon: weapon, shotgun: shotgun, deal: deal, passes: passes, treasure: treasure, toast: toast && toast.title, result: result && result.title,
           player: player && { x: +player.x.toFixed(2), y: +player.y.toFixed(2), a: +player.a.toFixed(2) }, balls: balls.length, invoices: invoices.length, splatFaces: Object.keys(faceTex).length,
           zombies: near.map(function (z) { return { type: z.type, x: +z.x.toFixed(2), y: +z.y.toFixed(2), mode: z.mode, bubble: z.bubble && z.bubble.text }; }) };
       },
@@ -820,8 +987,9 @@
       step: function (sec) { var n = Math.round(sec / STEP); for (var i = 0; i < n && state === 'run'; i++) update(STEP); draw(); return this.info(); },
       pose: function (x, y, a) { player.x = x; player.y = y; if (a != null) player.a = a; },
       zombie: function (i, o) { var near = zombies.filter(function (z) { return Math.hypot(z.x - player.x, z.y - player.y) < 12; }); for (var k in o) near[i][k] = o[k]; },
-      set: function (o) { if ('money' in o) money = o.money; if ('ammo' in o) ammo = o.ammo; if ('shells' in o) shells = o.shells; if ('shotgun' in o) shotgun = o.shotgun; if ('weapon' in o) weapon = o.weapon; if ('passes' in o) passes = o.passes; if ('treasure' in o) treasure = o.treasure; if ('state' in o) state = o.state; if ('toast' in o) toast = o.toast; },
+      set: function (o) { if ('money' in o) money = o.money; if ('ammo' in o) ammo = o.ammo; if ('shells' in o) shells = o.shells; if ('shotgun' in o) shotgun = o.shotgun; if ('weapon' in o) weapon = o.weapon; if ('pillows' in o) pillows = o.pillows; if ('deal' in o) deal = o.deal; if ('passes' in o) passes = o.passes; if ('treasure' in o) treasure = o.treasure; if ('state' in o) state = o.state; if ('toast' in o) toast = o.toast; },
       all: function () { return zombies; },
+      boss: function (o) { for (var k in (o || {})) boss[k] = o[k]; return { x: boss.x, y: boss.y, hp: boss.hp, active: boss.active, asleep: boss.asleep, bubble: boss.bubble && boss.bubble.text }; },
       cell: function (x, y) { return world[y][x]; },
       fps: function () { var t0 = performance.now(); for (var i = 0; i < 30; i++) draw(); return Math.round(30000 / (performance.now() - t0)); },
       draw: draw, canvas: canvas

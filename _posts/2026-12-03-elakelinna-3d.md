@@ -27,6 +27,8 @@ Peli on piirretty säteenheittotekniikalla. Se on sama vanha temppu, jolla 1990-
         <tr><th scope="row">Säästöt</th><td class="linna3d-money">1 000 €</td></tr>
         <tr><th scope="row">Maalikuulat</th><td class="linna3d-balls">40</td></tr>
         <tr><th scope="row">Tyynyt</th><td class="linna3d-pillows">0</td></tr>
+        <tr><th scope="row">Tyynyhaulikko</th><td class="linna3d-gun">Ei vielä</td></tr>
+        <tr><th scope="row">Salainen sopimus</th><td class="linna3d-deal">Ei vielä</td></tr>
         <tr><th scope="row">Kulkuluvat</th><td class="linna3d-pass">0</td></tr>
         <tr><th scope="row">Eläkeaarre</th><td class="linna3d-treasure">Ei vielä</td></tr>
         <tr><th scope="row">Huone</th><td class="linna3d-room">Eteinen</td></tr>
@@ -41,8 +43,9 @@ Peli on piirretty säteenheittotekniikalla. Se on sama vanha temppu, jolla 1990-
       <button type="button" class="fipo-btn" data-hold="down" aria-label="Taaksepäin">↓</button>
       <button type="button" class="fipo-btn" data-hold="strafeR" aria-label="Sivuaskel oikealle">→</button>
       <button type="button" class="fipo-btn linna3d-fire" data-hold="fire" aria-label="Ammu">● Ammu</button>
+      <button type="button" class="fipo-btn linna3d-swap" aria-label="Vaihda ase">⇄ Ase</button>
     </div>
-    <p class="vmi-keys">Nuolet liikkuvat ja kääntävät, A ja D ottavat sivuaskeleen. Välilyönti ampuu. Klikkaa näkymää, niin voit kääntyä hiirellä ja ampua klikkaamalla. Esc vapauttaa hiiren, P pitää tauon.</p>
+    <p class="vmi-keys">Nuolet liikkuvat ja kääntävät, A ja D ottavat sivuaskeleen. Välilyönti ampuu, ja X vaihtaa aseen (myös 1 ja 2). Klikkaa näkymää, niin voit kääntyä hiirellä ja ampua klikkaamalla. Esc vapauttaa hiiren, P pitää tauon.</p>
   </div>
 </div>
 
@@ -70,11 +73,27 @@ Tyynyjä on linnassa kuusi, eli yksi lähes joka huoneessa. Niitä kannattaa sä
 
 Opetus on se, että sukupolvien välinen sopu ei synny maalikuulilla vaan pehmeillä arvoilla.
 
+Eteisen eteläseinä on Telan mediaseinä. Siinä lukee isolla "I ❤️ eläke", jotta kukaan ei unohda, mistä tässä on kyse.
+
+## Tyynyhaulikko
+
+Suuren salin lattialta löytyy tyynyhaulikko. Se ampuu jokaisella laukauksella viuhkan I ❤️ eläke -tyynyjä, ja jokainen osuma nukuttaa zombin saman tien. Panoksia on kahdeksan, joten haulikkoa kannattaa säästää pahimpiin paikkoihin. X vaihtaa väriläiskäaseen ja haulikon välillä.
+
+## Boss-taso: pääsihteeri
+
+Aarrekammiossa odottaa Pääsihteeri Martti, eläkeläisjärjestön jättikokoinen mutanttizombipääsihteeri. Hänellä on kolme silmää, rollaattori täynnä lausuntoja ja mielenosoituskyltti, jossa lukee "Aktiiviväestön ahneudelle on tehtävä loppu!". Aarretta ei saa, ennen kuin pääsihteeri nukkuu.
+
+Maalikuula vie pääsihteeriltä vähän voimia, haulikon tyyny enemmän ja kädestä annettu tyyny eniten. Kosketus maksaa 120 euroa, ja hän lähettää laskuja kolmen viuhkoina. Kun voimapalkki on tyhjä, pääsihteeri halaa jättityynyä ja nukahtaa. Rollaattorin korista löytyy 200 euroa.
+
+## Salainen eläkesopimus
+
+Arkiston perimmäisessä nurkassa on salainen eläkesopimus. Sen 1. pykälä sanoo, että eläkkeet maksetaan. 2. pykälä sanoo, ettei kukaan kysy, kuka maksaa. Jos sopimus on mukana, pääsihteeri järkyttyy ja menettää heti osan voimistaan. Kun tuot sopimuksen ulos, se vuotaa lehdistölle ja tuo 300 euroa lisää.
+
 <div class="vm-note" markdown="1">
 
 **Vakavasti puhuen**
 
-Peli liioittelee tahallaan, ja 3D tekee siitä vain näyttävämpää. Suomen työeläkejärjestelmä on osittain rahastoiva, ja myös suuret ikäluokat maksoivat aikanaan omien vanhempiensa eläkkeet. Sukupolvien välinen kysymys on todellinen, mutta sen ytimessä on huoltosuhde eikä kenenkään ahneus. Eikä kukaan ole zombi.
+Peli liioittelee tahallaan, ja 3D tekee siitä vain näyttävämpää. Suomen työeläkejärjestelmä on osittain rahastoiva, ja myös suuret ikäluokat maksoivat aikanaan omien vanhempiensa eläkkeet. Sukupolvien välinen kysymys on todellinen, mutta sen ytimessä on huoltosuhde eikä kenenkään ahneus. Eikä kukaan ole zombi. Pääsihteeri Martti ja hänen järjestönsä ovat keksittyjä, eivätkä ne viittaa mihinkään oikeaan järjestöön tai ihmiseen.
 
 </div>
 
