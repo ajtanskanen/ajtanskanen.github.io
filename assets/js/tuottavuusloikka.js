@@ -13,6 +13,7 @@
   var msgEl = root.querySelector('.loikka-msg');
   var scoreEl = root.querySelector('.loikka-score'), livesEl = root.querySelector('.loikka-lives');
   var bestEl = root.querySelector('.loikka-best');
+  var EMBED = root.hasAttribute('data-embed');
   var FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
 
   var GRAV = 1900, RUN = 210, ACC = 1500, FRICTION = 1700, JUMP = 720, JUMP_CUT = 280;
@@ -565,9 +566,9 @@
     popups.forEach(function (q) { ctx.globalAlpha = Math.min(1, q.t / 0.3); ctx.fillText(q.text, q.x - camX, q.y); });
     ctx.globalAlpha = 1;
     drawHud();
-    if (state === 'idle') overlay('Tuottavuusloikka', 'Hyppää veronmaksajana eduskuntaan asti.', 'Paina Aloita');
+    if (state === 'idle') overlay('Tuottavuusloikka', 'Hyppää veronmaksajana eduskuntaan asti.', EMBED ? 'Napauta kenttää aloittaaksesi' : 'Paina Aloita');
     else if (state === 'pause') overlay('Tauko', 'Loikka odottaa. Jatka napista tai P:llä.');
-    else if (state === 'over' && result) overlay(result.title, result.sub, 'Ennätys ' + best + ' M€');
+    else if (state === 'over' && result) overlay(result.title, result.sub, 'Ennätys ' + best + ' M€' + (EMBED ? ' · napauta uudelleen' : ''));
   }
 
   function hud() {
@@ -590,7 +591,14 @@
 
   // ---------- layout ----------
   function resize() {
-    var avail = Math.max(240, Math.min(root.querySelector('.loikka-board-wrap').clientWidth, W * 1.2, (window.innerHeight - 110) * W / H));
+    var avail;
+    if (EMBED) {
+      // standalone embed (X player card): fill the window, leaving room for the top bar
+      var bar = root.querySelector('.loikka-bar');
+      avail = Math.max(200, Math.min(window.innerWidth, (window.innerHeight - (bar ? bar.offsetHeight : 0)) * W / H));
+    } else {
+      avail = Math.max(240, Math.min(root.querySelector('.loikka-board-wrap').clientWidth, W * 1.2, (window.innerHeight - 110) * W / H));
+    }
     var scale = avail / W, dpr = window.devicePixelRatio || 1;
     canvas.style.width = W * scale + 'px'; canvas.style.height = H * scale + 'px';
     canvas.width = Math.round(W * scale * dpr); canvas.height = Math.round(H * scale * dpr);
@@ -619,6 +627,11 @@
   startBtn.addEventListener('click', function () {
     if (state === 'run' || state === 'pause') togglePause(); else if (state !== 'dying') start();
     startBtn.blur(); canvas.focus({ preventScroll: true });
+  });
+
+  // In the embed, a tap on the board starts a new game
+  if (EMBED) canvas.addEventListener('pointerdown', function () {
+    if (state !== 'run' && state !== 'pause' && state !== 'dying') { start(); canvas.focus({ preventScroll: true }); }
   });
 
   // Test hook, only active with #loikka-debug in the URL
