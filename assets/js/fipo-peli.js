@@ -55,6 +55,14 @@
   var bestEl = el('.fipo-best'), nextName = el('.fipo-next-name'), toast = el('.fipo-toast');
   var startBtn = el('.fipo-start');
 
+  // Pro mode: starts at the impossible level. Both rules can be "adjusted away" after a failure.
+  var PRO = root.getAttribute('data-mode') === 'pro';
+  var rules = { fipo: true, path: true };
+  var ruleFipoEl = el('.fipo-rule-fipo'), rulePathEl = el('.fipo-rule-path'), triesEl = el('.fipo-tries');
+  var choiceEl = el('.fipo-choice'), tries = 0, garbageTimer = 0;
+  var BEST_KEY = PRO ? 'fipo-pro-best' : 'fipo-best';
+  var GARBAGE_MS = 9000;
+
   var cell = 26;
   function resize() {
     var avail = Math.min(root.querySelector('.fipo-board-wrap').clientWidth, 432);
@@ -73,7 +81,7 @@
 
   // ---------- state ----------
   var board, piece, next, total, rows, level, state, dropTimer, lastTime, best = 0;
-  try { best = parseInt(localStorage.getItem('fipo-best') || '0', 10) || 0; } catch (e) {}
+  try { best = parseInt(localStorage.getItem(BEST_KEY) || '0', 10) || 0; } catch (e) {}
 
   function emptyBoard() {
     var b = [];
@@ -91,6 +99,14 @@
 
   function pickTerm() {
     var pool = [];
+    if (PRO) {
+      TERMS.forEach(function (t) {
+        // the EU framework only hands out the monsters; without it small pieces dominate
+        var w = rules.fipo ? (t.level >= 8 ? 1 : 0) : (t.level === 1 ? 4 : t.level === 3 ? 3 : t.level === 5 ? 1 : 0);
+        for (var i = 0; i < w; i++) pool.push(t);
+      });
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
     TERMS.forEach(function (t) {
       if (t.level > level) return;
       var newest = t.level === tierFor(level);
@@ -154,7 +170,10 @@
       total += gain; rows += cleared;
       var newLevel = Math.min(MAX_LEVEL, 1 + Math.floor(total / LEVEL_STEP));
       if (total >= MAX_LEVEL * LEVEL_STEP) { finish(true); return; }
-      if (newLevel > level) {
+      if (PRO) {
+        level = newLevel;
+        showToast('+' + gain + ' M€ sopeutusta' + (cleared > 1 ? ' (' + cleared + ' riviä)' : ''));
+      } else if (newLevel > level) {
         level = newLevel;
         var fresh = TERMS.filter(function (t) { return t.level === level; }).map(function (t) { return t.name; });
         showToast('Taso ' + level + ': ' + level + ' mrd €' + (fresh.length ? ' – uusia termejä: ' + fresh.join(', ') : ''));
@@ -167,17 +186,68 @@
     updateHud();
   }
 
-  function interval() { return Math.max(90, 800 * Math.pow(0.84, level - 1)); }
+  function interval() {
+    if (PRO) return rules.path ? 110 : 650;
+    return Math.max(90, 800 * Math.pow(0.84, level - 1));
+  }
+
+  function difficulty() {
+    if (rules.fipo && rules.path) return 'Mahdoton';
+    if (rules.fipo || rules.path) return 'Vaikea';
+    return 'Helppo';
+  }
+
+  // the control account keeps pushing junk rows up from the bottom
+  function addGarbageRow() {
+    var hole = Math.floor(Math.random() * COLS), row = [];
+    for (var x = 0; x < COLS; x++) row.push(x === hole ? null : '#5b6b7d');
+    board.shift(); board.push(row);
+    if (piece && collides(piece.cells, piece.x, piece.y)) {
+      if (!collides(piece.cells, piece.x, piece.y - 1)) piece.y--;
+      else { finish(false); return; }
+    }
+    showToast('Kontrollitili: uusi rivi alhaalta');
+  }
+
+  function choose(rule) {
+    var msg;
+    if (rule === 'fipo') { rules.fipo = false; msg = 'FIPO-kehikko säädetty pois. Palikat pienenivät, eikä kontrollitili enää nouse.'; }
+    else if (rule === 'path') { rules.path = false; msg = 'Nettomenopolku säädetty pois. Palikat putoavat rauhallisesti.'; }
+    else msg = 'Säännöt pidetään. Peli on yhtä mahdoton kuin ennenkin.';
+    hideChoice();
+    start();
+    showToast(msg);
+  }
+
+  function showChoice() {
+    if (!choiceEl) return;
+    choiceEl.querySelector('[data-rule="fipo"]').hidden = !rules.fipo;
+    choiceEl.querySelector('[data-rule="path"]').hidden = !rules.path;
+    choiceEl.hidden = false;
+    var first = choiceEl.querySelector('button:not([hidden])'); if (first) first.focus({ preventScroll: true });
+  }
+  function hideChoice() { if (choiceEl) choiceEl.hidden = true; }
 
   function finish(won) {
     state = won ? 'won' : 'over';
-    if (total > best) { best = total; try { localStorage.setItem('fipo-best', String(best)); } catch (e) {} }
-    startBtn.textContent = 'Uusi peli';
+    if (PRO && !won && (rules.fipo || rules.path)) state = 'choice';
+    if (total > best) { best = total; try { localStorage.setItem(BEST_KEY, String(best)); } catch (e) {} }
+    startBtn.textContent = state === 'choice' ? 'Yritä uudelleen' : 'Uusi peli';
     updateHud(); draw();
+    if (state === 'choice') showChoice();
   }
 
   function start() {
+    hideChoice();
+    if (PRO && (state === 'won' || state === 'over')) { rules.fipo = true; rules.path = true; tries = 0; }
     board = emptyBoard(); total = 0; rows = 0; level = 1;
+    if (PRO) {
+      tries++; garbageTimer = 0;
+      if (rules.fipo) for (var g = 0; g < 6; g++) {
+        var hole = Math.floor(Math.random() * COLS);
+        for (var x = 0; x < COLS; x++) board[ROWS - 1 - g][x] = x === hole ? null : '#5b6b7d';
+      }
+    }
     piece = spawn(pickTerm()); next = pickTerm();
     state = 'run'; dropTimer = 0; lastTime = performance.now();
     startBtn.textContent = 'Tauko';
@@ -192,7 +262,12 @@
 
   function loop(t) {
     if (state !== 'run') return;
-    dropTimer += t - lastTime; lastTime = t;
+    var dtMs = t - lastTime;
+    dropTimer += dtMs; lastTime = t;
+    if (PRO && rules.fipo) {
+      garbageTimer += dtMs;
+      if (garbageTimer > GARBAGE_MS) { garbageTimer = 0; addGarbageRow(); if (state !== 'run') return; }
+    }
     if (dropTimer > interval()) { dropTimer = 0; softDrop(); }
     draw();
     if (state === 'run') requestAnimationFrame(loop);
@@ -202,9 +277,12 @@
   function fmt(m) { return (m / 1000).toFixed(1).replace('.', ',') + ' mrd €'; }
 
   function updateHud() {
-    levelEl.textContent = level + ' / ' + MAX_LEVEL;
+    levelEl.textContent = PRO ? difficulty() : level + ' / ' + MAX_LEVEL;
+    if (ruleFipoEl) ruleFipoEl.textContent = rules.fipo ? 'voimassa' : 'säädetty pois';
+    if (rulePathEl) rulePathEl.textContent = rules.path ? 'voimassa' : 'säädetty pois';
+    if (triesEl) triesEl.textContent = tries;
     totalEl.textContent = fmt(total) + ' / ' + MAX_LEVEL + ' mrd €';
-    rowsEl.textContent = rows;
+    if (rowsEl) rowsEl.textContent = rows;
     bestEl.textContent = fmt(best);
     if (piece) { termName.textContent = piece.term.name; termShort.textContent = piece.term.short; termName.style.color = piece.term.color; }
     if (next) { nextName.textContent = next.name; drawNext(); }
@@ -248,12 +326,19 @@
     }
 
     var msg = null, sub = null;
-    if (state === 'idle') { msg = 'FIPO-palikat'; sub = 'Sopeuta 11 mrd €. Paina Aloita.'; }
+    if (state === 'idle') { msg = PRO ? 'FIPO-palikat Pro' : 'FIPO-palikat'; sub = PRO ? 'Taso: mahdoton. Paina Aloita.' : 'Sopeuta 11 mrd €. Paina Aloita.'; }
+    else if (state === 'choice') { msg = 'Alijäämämenettely!'; sub = 'Sopeutit ' + fmt(total) + '. Mitä säädetään?'; }
+    else if (PRO && state === 'over') { msg = 'Ei enää säädettävää'; sub = 'Sopeutit ' + fmt(total) + '. Nyt soittaa luottoluokittaja.'; }
+    else if (PRO && state === 'won') {
+      msg = rules.fipo && rules.path ? 'Mahdoton tehtiin!' : 'Velkasuhde taittui';
+      sub = rules.fipo && rules.path ? '11 mrd € säännöt voimassa. Bryssel on vaikuttunut.' : '11 mrd € – sääntöjä joustamalla.';
+    }
     else if (state === 'pause') { msg = 'Tauko'; sub = 'Kehysriihi on kahvilla.'; }
     else if (state === 'over') { msg = 'Alijäämämenettely!'; sub = 'Sopeutit ' + fmt(total) + '. Bryssel soittaa.'; }
     else if (state === 'won') { msg = 'Velkasuhde taittui!'; sub = '11 mrd € sopeutettu. Kontrollitili on tyhjä.'; }
     if (msg) {
-      ctx.fillStyle = 'rgba(13,27,42,0.82)'; ctx.fillRect(0, h / 2 - 60, w, 120);
+      if (state === 'choice') { ctx.fillStyle = 'rgba(13,27,42,0.88)'; ctx.fillRect(0, 0, w, h); h = h * 0.62; }
+      else { ctx.fillStyle = 'rgba(13,27,42,0.82)'; ctx.fillRect(0, h / 2 - 60, w, 120); }
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff';
       ctx.font = '700 ' + Math.round(cell * 0.95) + 'px -apple-system, Segoe UI, Roboto, sans-serif';
       ctx.fillText(msg, w / 2, h / 2 - 16);
@@ -299,8 +384,14 @@
     b.addEventListener('click', function () { act(b.getAttribute('data-act')); b.blur(); });
   });
 
+  if (choiceEl) choiceEl.querySelectorAll('[data-rule]').forEach(function (b) {
+    b.addEventListener('click', function () { choose(b.getAttribute('data-rule')); b.blur(); canvas.focus({ preventScroll: true }); });
+  });
+
   startBtn.addEventListener('click', function () {
-    if (state === 'run' || state === 'pause') togglePause(); else start();
+    if (state === 'run' || state === 'pause') togglePause();
+    else if (state === 'choice') choose('keep');
+    else start();
     // keep keyboard focus on the board so Space drops instead of re-clicking the button
     startBtn.blur(); canvas.focus({ preventScroll: true });
   });
@@ -324,7 +415,10 @@
   // Test hook, only active with #fipo-debug in the URL
   if (location.hash === '#fipo-debug') {
     window.fipoDebug = {
-      info: function () { return { state: state, level: level, total: total, rows: rows, term: piece && piece.term.name, cells: piece && piece.cells.length }; },
+      info: function () { return { state: state, level: level, total: total, rows: rows, term: piece && piece.term.name, cells: piece && piece.cells.length, rules: { fipo: rules.fipo, path: rules.path }, tries: tries, interval: interval(), garbage: board ? board.filter(function (r) { return r.some(function (c) { return c === '#5b6b7d'; }); }).length : 0 }; },
+      fail: function () { finish(false); },
+      choose: choose,
+      garbage: addGarbageRow,
       setTotal: function (m) { total = m; level = Math.min(MAX_LEVEL, 1 + Math.floor(total / LEVEL_STEP)); updateHud(); },
       fillBottom: function (n) { for (var y = ROWS - n; y < ROWS; y++) for (var x = 0; x < COLS - 1; x++) board[y][x] = '#888'; draw(); },
       terms: TERMS
