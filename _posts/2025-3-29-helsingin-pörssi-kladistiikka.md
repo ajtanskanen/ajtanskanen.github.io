@@ -2,6 +2,8 @@
 title: 'Defensiiviset ja sykliset osakkeet Helsingin pörssissä'
 date: 2025-3-20
 permalink: /posts/2025/3/kladistiikka/
+largeimage: /images/financial/beta.png
+image: /images/financial/beta.png
 summary: 'Blogi | Jaotellaan Helsingin pörssin osakkeet ryhmiin markkinabetan suhteen. Jaottelussa näkyy tulkinta syklisiin ja defensiivisiin osakkeisiin.'
 tags:
   - osaketuotot
