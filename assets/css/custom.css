@@ -108,10 +108,10 @@
 
 /* Wider boards need more room before the side panel can sit beside them */
 @media (max-width: 1140px) {
-  .vmi-game:not(.rata-game):not(.loikka-game):not(.tupo-game):not(.jahti-game):not(.linna-game):not(.linna3d-game) { grid-template-columns: 1fr; }
-  .vmi-game:not(.rata-game):not(.loikka-game):not(.tupo-game):not(.jahti-game):not(.linna-game):not(.linna3d-game) .vmi-board-wrap,
-  .vmi-game:not(.rata-game):not(.loikka-game):not(.tupo-game):not(.jahti-game):not(.linna-game):not(.linna3d-game) .vmi-side { grid-column: 1; justify-self: center; }
-  .vmi-game:not(.rata-game):not(.loikka-game):not(.tupo-game):not(.jahti-game):not(.linna-game):not(.linna3d-game) .vmi-side { width: min(360px, 100%); }
+  .vmi-game:not(.rata-game):not(.loikka-game):not(.tupo-game):not(.jahti-game):not(.linna-game):not(.linna3d-game):not(.pfight-game) { grid-template-columns: 1fr; }
+  .vmi-game:not(.rata-game):not(.loikka-game):not(.tupo-game):not(.jahti-game):not(.linna-game):not(.linna3d-game):not(.pfight-game) .vmi-board-wrap,
+  .vmi-game:not(.rata-game):not(.loikka-game):not(.tupo-game):not(.jahti-game):not(.linna-game):not(.linna3d-game):not(.pfight-game) .vmi-side { grid-column: 1; justify-self: center; }
+  .vmi-game:not(.rata-game):not(.loikka-game):not(.tupo-game):not(.jahti-game):not(.linna-game):not(.linna3d-game):not(.pfight-game) .vmi-side { width: min(360px, 100%); }
 }
 @media (max-width: 1240px) {
   .rata-game { grid-template-columns: 1fr; }
@@ -119,10 +119,11 @@
   .rata-game .vmi-side { width: min(360px, 100%); }
 }
 @media (max-width: 1340px) {
-  .loikka-game, .tupo-game, .linna-game, .linna3d-game { grid-template-columns: 1fr; }
+  .loikka-game, .tupo-game, .linna-game, .linna3d-game, .pfight-game { grid-template-columns: 1fr; }
   .loikka-game .vmi-board-wrap, .loikka-game .vmi-side, .tupo-game .vmi-board-wrap, .tupo-game .vmi-side,
-  .linna-game .vmi-board-wrap, .linna-game .vmi-side, .linna3d-game .vmi-board-wrap, .linna3d-game .vmi-side { grid-column: 1; justify-self: center; }
-  .loikka-game .vmi-side, .tupo-game .vmi-side, .linna-game .vmi-side, .linna3d-game .vmi-side { width: min(360px, 100%); }
+  .linna-game .vmi-board-wrap, .linna-game .vmi-side, .linna3d-game .vmi-board-wrap, .linna3d-game .vmi-side,
+  .pfight-game .vmi-board-wrap, .pfight-game .vmi-side { grid-column: 1; justify-self: center; }
+  .loikka-game .vmi-side, .tupo-game .vmi-side, .linna-game .vmi-side, .linna3d-game .vmi-side, .pfight-game .vmi-side { width: min(360px, 100%); }
 }
 
 /* FIPO-palikat Pro: rule choice shown over the board after a failure */
@@ -162,3 +163,13 @@
 .linna3d-game .vmi-pad .linna3d-fire { grid-column: 1 / 3; background: #e67e22; font-size: 1.5rem; }
 .linna3d-game .vmi-pad .linna3d-swap { background: #f1948a; font-size: 1.4rem; }
 .linna3d-game .vmi-board { cursor: crosshair; }
+
+/* Pension Fight */
+.pfight-board-wrap { width: min(768px, calc(100vw - 32px)); }
+.pfight-game .vmi-side { width: 230px; }
+.pfight-game .vmi-pad { grid-template-columns: repeat(3, 1fr); }
+.pfight-game .vmi-pad .pfight-atk { font-size: 1.4rem; }
+.pfight-game .vmi-pad .pfight-special { grid-column: 1 / 3; font-size: 1.4rem; background: #2e86c1; }
+.pfight-game .vmi-pad .pfight-super { font-size: 1.4rem; background: #e67e22; }
+.pfight-game select { width: 100%; margin: 0 0 10px; padding: 6px 8px; border: 1px solid #c9d3df; border-radius: 6px; background: #fff; font: 500 1.4rem/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #15212a; }
+.pfight-game label { display: block; margin: 0 0 3px; font: 600 1.2rem/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #738a94; text-transform: uppercase; letter-spacing: 0.04em; }
