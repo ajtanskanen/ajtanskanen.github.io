@@ -4,13 +4,13 @@ date: 2026-12-03
 permalink: /posts/2026/12/sukupuuttoon/
 image: /images/demog/2026/tottoro.png
 largeimage: /images/demog2026/tottoro.png
-summary: 'Blogi | Synkimmissä ennusteissa suomalaisten väitetään kuolevan sukupuuttoon. Onko tämä faktaa vai liioittelua? Väite on selvää liioittelua, mutta jos asiaa katsotaam riittävän suppeasta, etnonationalistisesta näkökulmasta siinä saattaa olla jotain perää. Keskeistä on kertoa, kuka on suomalainen.'
+summary: 'Blogi | Synkimmissä ennusteissa suomalaisten väitetään kuolevan sukupuuttoon. Väite on selvää liioittelua. Suomalaiset eivät ole kuolemassa sukupuuttoon.'
 tags:
   - väestöennuste
   - syntyvyys
 ---
 
-Kirjoituksessa arvioidaan sitä, miten suomalaisten määrä kehittyy jatkossa. Hurjimmissa ennusteissa kerrotaan, että suomalaiset ovat kuolemassa sukupuuttoon. Syntyvyyden lasku vähentää väestön määrää Suomessa. Suomalaistaustaisten määrä alenee, mutta jos maahanmuutto säilyy kohtuullisena, myös suomalaistaustaiset säilyvät jatkossakin merkittävänä joukkona. Suomalaiset eivät ole kuolemassa sukupuuttoon.
+Kirjoituksessa arvioidaan sitä, miten suomalaisten määrä kehittyy jatkossa. Hurjimmissa ennusteissa kerrotaan, että suomalaiset ovat kuolemassa sukupuuttoon. Vaikka syntyvyyden lasku vähentää väestön määrää Suomessa, mutta jos maahanmuutto säilyy kohtuullisena, myös suomalaistaustaiset säilyvät jatkossakin merkittävänä joukkona. Suomalaiset eivät ole kuolemassa sukupuuttoon.
 
 1 Väestön rakenne
 ===
