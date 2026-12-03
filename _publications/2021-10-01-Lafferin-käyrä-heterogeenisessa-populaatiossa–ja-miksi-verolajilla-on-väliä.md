@@ -1,7 +1,7 @@
 ---
 title: "Lafferin käyrä heterogeenisessa populaatiossa – ja miksi verolajilla on väliä"
 collection: publications
-permalink: /publication/2010-10-01-paper-title-number-2
+permalink: /publication/2021-10-01-Lafferin-kayra-heterogeenisessa-populaatiossa
 excerpt: 'Taxation influences incentives to work. This article considers the so called Laffer curve connecting tax rate to sum of taxes collected. In Finnish.'
 date: 2021-10-01
 venue: 'Kansantaloudellinen aikakauskirja'

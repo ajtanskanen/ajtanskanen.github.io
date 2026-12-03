@@ -1,6 +1,6 @@
 ---
 title: 'Sairauspoissaolot maksavat Suomelle noin viisi miljardia euroa vuodessa'
-date: 2026-12-03
+date: 2026-12-01
 permalink: /posts/2026/12/sairauspoissaolot/
 largeimage: /images/DU.png
 image: /images/DU.png
