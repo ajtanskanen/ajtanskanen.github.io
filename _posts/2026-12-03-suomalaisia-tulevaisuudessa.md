@@ -10,12 +10,12 @@ tags:
   - syntyvyys
 ---
 
-Kirjoituksessa arvioidaan sitä, miten suomalaisten määrä kehittyy jatkossa. Hurjimmissa ennusteissa kerrotaan, että suomalaiset ovat kuolemassa sukupuuttoon. Vaikka syntyvyyden lasku vähentää väestön määrää Suomessa, mutta jos maahanmuutto säilyy kohtuullisena, myös suomalaistaustaiset säilyvät jatkossakin merkittävänä joukkona. Suomalaiset eivät ole kuolemassa sukupuuttoon.
+Kirjoituksessa arvioidaan sitä, miten suomalaisten määrä kehittyy jatkossa. Hurjimmissa ennusteissa kerrotaan, että suomalaiset ovat kuolemassa sukupuuttoon. Vaikka syntyvyyden lasku vähentää väestön määrää Suomessa, suomalaiset eivät ole kuolemassa sukupuuttoon.
 
 1 Väestön rakenne
 ===
 
-Väestö määrä ja rakenne muuttuvat hitaasti. Syntyvyyden muutos vaikuttaa hitaasti mutta vääjäämättömästi. Samoin nettomaahanmuutto muokkaa väestön määrää ja rakennetta, ja sen määrä on vaihdellut nopeasti viime vuosina. Kuolleisuus on toisaalta pienentynyt pikkuhiljaa, mikä kasvattaa väestön määrää. Näiden tekijöiden seurauksena väestöennusteiden pitkän aikavälin ennusteet väestön määrästä ovat muuttuneet aiemmasta.
+Väestö määrä ja rakenne muuttuvat hitaasti. Syntyvyyden muutos vaikuttaa hitaasti mutta vääjäämättömästi väestön määrään. Samoin nettomaahanmuutto muokkaa väestön määrää ja rakennetta, ja sen määrä on vaihdellut nopeasti viime vuosina. Kuolleisuus on toisaalta pienentynyt pikkuhiljaa, mikä puolestaan kasvattaa väestön määrää. Näiden tekijöiden seurauksena väestöennusteiden pitkän aikavälin ennusteet väestön määrästä ovat muuttuneet aiemmasta.
 
 Väestön ikärakennetta kuvataan usein väestöpyramidilla, joka näyttää sekä miesten että naisten lukumäärän ikäluokittain. Kun nuorempia on enemmän kuin vanhempia, saadaan pyramidi järjestämällä
 lukumäärät niin että ylhäältä on vanhimmat ja alhaalla nuorimmat. 
@@ -23,8 +23,7 @@ lukumäärät niin että ylhäältä on vanhimmat ja alhaalla nuorimmat.
 ![Väestöennuste ikärakenne](/images/demog/2026/pyramid_anim.gif)<br>
 _Kuvio 2. Suomessa asuvien ikärakenteen ennuste._
 
-Suomessa ikärakenne painottuu ikääntyneisiin matalasta syntyvyydestä johtuen. Toisaalta nettomaahanmuutto kasvattaa varsinkin 20-40 vuotiaiden määrää. Tällöin pyramidista muotoutuu tötterö, jossa
-nuoria onkin vähän (Kuvio 6).
+Matala syntyvyys tarkoittaa, ettö nuoremmat ikäluokat ovat pienempiä kuin vanhemmat. Tätä kehitystä vahvistaa nettomaahanmuutto, joka kasvattaa varsinkin 20-40 vuotiaiden määrää. Näissä oloissa pyramidista muotoutuu tötterö, jossa nuoria on vähän (Kuvio 6).
 
 2 Suomalaisten syntyvyys on edelleen matalaa
 ===
@@ -40,7 +39,7 @@ Huolimatta laskeneesta syntyvyydestä, väestön määrän arvioidaan nettomaaha
 ![Väestöennuste kokonaismäärä](/images/demog/2026/basepop.png)<br>
 _Kuvio 3. Suomessa asuvien kokonaismäärä._
 
-Syntyneiden määrän on ylittänyt nettomaahanmuuton kaikkina vuosina paitsi vuonsina 2023 ja 2024, jolloin nettomaahanmuutto oli poikkeuksellisen korkea.
+Syntyneiden määrän on ylittänyt nettomaahanmuuton kaikkina muina vuosina paitsi vuonsina 2023 ja 2024, jolloin nettomaahanmuutto oli poikkeuksellisen korkea.
 
 ![Väestöennuste maahanmuutto](/images/demog/2026/migration.png)<br>
 _Kuvio 4. Syntyneiden lukumäärä ja nettomaahanmuutto Suomeen._
@@ -48,7 +47,7 @@ _Kuvio 4. Syntyneiden lukumäärä ja nettomaahanmuutto Suomeen._
 3 Syntyvyyden ja nettomaahanmuuton vaikutus väkilukuun
 ===
 
-Pitkällä aikavälillä syntyvyys vaikuttaa voimakkaasti väestömäärän, kuten Kuvio 3 osoittaa.
+Pitkällä aikavälillä syntyvyys vaikuttaa voimakkaasti väestömäärän, kuten Kuvio 3 osoittaa. Lyhyellä aikavälillä syntyvyyden vaikutus on melko maltillista.
 
 ![Väestöennuste syntyvyys](/images/demog/2026/tfr_on_pop.png)<br>
 _Kuvio 5. Kokonaishedelmällisyysluvun vaikutus väestönmäärään Suomessa._
@@ -58,7 +57,7 @@ Myös maahanmuutto vaikuttaa väestömäärän, mutta lyhyemmällä aikavälill�
 ![Väestöennuste maahanmuutto](/images/demog/2026/nettomaahanmuutto.png)<br>
 _Kuvio 6. Nettomaahanmuuton vaikutus väestönmäärään Suomessa._
 
-Nykyisellä syntyvyydellä (tfr 1,34) ja nettomaahanmuutolla (31 233 hlö) Suomessa asuvien määrä säilyy melko hyvin ennallaan. Tämä vaikuttaisi olevan väestön määrän osalta juuri oikea, jos tavoitteena on säilyttää nykyinen väestön määrä.
+Nykyisellä syntyvyydellä (kokonaishedelmällisyysluku 1,34) ja nettomaahanmuutolla (31 233 hlö/v) Suomessa asuvien määrä säilyy melko hyvin ennallaan. Tämä vaikuttaisi olevan väestön määrän osalta juuri oikea, jos tavoitteena on säilyttää nykyinen väestön määrä.
 
 4 Suomalaistaustaiset
 ===
@@ -66,11 +65,11 @@ Nykyisellä syntyvyydellä (tfr 1,34) ja nettomaahanmuutolla (31 233 hlö) Suome
 Jos halutaan ymmärtää _suomalaistaustaisten_ määrää ja sen muutoksia, on tärkeää määritellä suomalaistaustainen täsmällisesti. Tässä kirjoituksessa käytetään Tilastokeskuksen [määritelmää suomalaistaustaiselle henkilölle](https://stat.fi/meta/kas/suomalaistausta.html). 
 
 Suomalaistaustaisen henkilön _vanhemmista vähintään toinen_ on syntynyt Suomessa, kun taas ulkomaalaustaustaisella näin ei ole. Jos esimerkiksi äiti on syntynyt Suomessa, on lapsi suomalaistaustainen.
-Jos esimerkiksi kaikki isovanhemmat ovat syntyneet Suomessa, mutta kumpikaan vanhemmista ei, on lapsi ulkomaalaistaustainen. Suomeen muuttaneiden ulkomaalaistaustaisten Suomessa syntyneet lapset ovat ulkomaalaistaustaisia. Vasta heidän lapsensa ovat suomalaistaustaisia. Tätä tematiikkaa ja sen vaikutuksia on 
+Jos taas kaikki isovanhemmat ovat syntyneet Suomessa, mutta kumpikaan vanhemmista ei, on lapsi ulkomaalaistaustainen. Suomeen muuttaneiden ulkomaalaistaustaisten Suomessa syntyneet lapset ovat ulkomaalaistaustaisia. Vasta heidän lapsensa ovat suomalaistaustaisia. Tätä tematiikkaa ja sen vaikutuksia on 
 avattu [vanhemmassa kirjoituksessa](https://ajtanskanen.github.io/posts/2024/4/migration/).
 
 Suomalaistaustaiset eivät ole kuolemassa sukupuuttoon nykyisellä syntyvyydellä (Kuvio 4). 
-Väestötötterö vakiintuun tulevaisuudessa aikalailla 
+Väestötötterö vakiintuu tulevaisuudessa aikalailla.
 
 ![Väestöennuste](/images/demog/2026/baseline134_31233.gif)<br>
 _Kuvio 7. Väestön rakenne perusoletuksilla (tfr 1,340 ja nettomaahanmuutto 31 233/v) jaoteltuna suomalais- ja ulkomaalaistaustaisiin._
