@@ -13,7 +13,7 @@ tags:
 
 Suomen julkista taloutta pitäisi sopeuttaa miljardeilla. Sopeuttaminen on palapeliä, jossa palikat eivät istu toisiinsa ja niiden nimet ovat pitkiä. Tässä pelissä nimetkin osuvat kohdalleen: jokainen palikka on nimetty jonkin finanssipolitiikan (fipon) tai EU:n nettomenopolun termin mukaan.
 
-Täytä vaakarivejä. Jokainen täysi rivi on 100 miljoonaa euroa sopeutusta, ja usean rivin kerralla tyhjentämisestä saa bonusta. Jokainen miljardi nostaa tasoa, ja tavoite on 11 miljardia. Alussa palikat ovat pieniä ja tuttuja, kuten menokehys ja kehysriihi. Myöhemmin mukaan tulevat kontrollitili, velkakestävyysanalyysi ja lopulta yleinen poikkeuslauseke, jonka keskellä on reikä.
+Pelin kulku on tuttua Tetris-pelist: Täytä palikoilla vaakarivejä. Jokainen täysi rivi antaa 100 miljoonaa euroa sopeutusta julkiselle taloudelle, ja usean rivin kerralla tyhjentämisestä saa Brysselistä lisäbonusta. Jokainen sopeutettu miljardi vaikeuttaa urakkaa, ja tavoite on FIPO-ryhmän haarukan maksimi 11 miljardia. Alussa palikat ovat pieniä ja tuttuja, kuten menokehys ja kehysriihi. Myöhemmin mukaan tulevat kontrollitili, velkakestävyysanalyysi ja lopulta yleinen poikkeuslauseke, jonka keskellä on reikä. Onnea sopeutukseen!
 
 <div id="fipo-peli" class="fipo-game" markdown="0">
   <div class="fipo-board-wrap">
@@ -47,6 +47,8 @@ Täytä vaakarivejä. Jokainen täysi rivi on 100 miljoonaa euroa sopeutusta, ja
 </div>
 
 <script src="/assets/js/fipo-peli.js" defer></script>
+
+Napauta Aloita-nappulaa, niin sopeutus pääsee käyntiin.
 
 ## Sanasto
 

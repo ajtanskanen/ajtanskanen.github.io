@@ -56,3 +56,28 @@
 .vmi-pad .fipo-btn { margin: 0; padding: 14px 0; font-size: 1.8rem; touch-action: none; }
 .post-full-content .vmi-keys { margin: 0; font-size: 1.25rem; color: #738a94; line-height: 1.5; }
 .vm-note { margin: 2em 0; padding: 1.2em 1.4em; border-left: 6px solid #5fd3c6; background: #eef6f8; border-radius: 4px; }
+.post-full-content .vmi-table { display: table; width: 100%; margin: 0 0 1em; border-collapse: collapse; white-space: normal; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 1.4rem; line-height: 1.35; background: none; }
+.post-full-content .vmi-table th, .post-full-content .vmi-table td { padding: 5px 6px; border: 0; border-bottom: 1px solid #e3e9f0; text-align: left; vertical-align: middle; white-space: normal; background: none; }
+.post-full-content .vmi-table td:last-child { text-align: right; font-weight: 700; white-space: nowrap; color: #15212a; }
+.post-full-content .vmi-stats th { color: #738a94; font-weight: 600; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.post-full-content .vmi-legend thead th { color: #738a94; font-size: 1.2rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+.post-full-content .vmi-legend thead th:last-child { text-align: right; }
+.post-full-content .vmi-legend caption { caption-side: top; padding: 0 0 4px; text-align: left; font-size: 1.25rem; color: #5b6b7d; }
+.vmi-swatch { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; vertical-align: baseline; }
+.vmi-side { flex-basis: 230px; }
+
+/* Game layout: board exactly centred on the page, side panel to its right */
+.fipo-game, .vmi-game {
+  --game-w: min(1100px, calc(100vw - 32px));
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 24px; align-items: start;
+  width: var(--game-w); margin-left: calc((100% - var(--game-w)) / 2);
+}
+.fipo-board-wrap, .vmi-board-wrap { grid-column: 2; justify-self: center; }
+.fipo-board-wrap { width: min(360px, calc(100vw - 32px)); }
+.vmi-board-wrap { width: min(480px, calc(100vw - 32px)); }
+.fipo-side, .vmi-side { grid-column: 3; justify-self: start; width: 230px; }
+@media (max-width: 1000px) {
+  .fipo-game, .vmi-game { grid-template-columns: 1fr; }
+  .fipo-board-wrap, .vmi-board-wrap, .fipo-side, .vmi-side { grid-column: 1; justify-self: center; }
+  .fipo-side, .vmi-side { width: min(360px, 100%); }
+}

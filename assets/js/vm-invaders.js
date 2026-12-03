@@ -279,12 +279,6 @@
     if (!orcs) { overlay('VM invaders', 'Puolusta hyvinvointivaltiota. Paina Aloita.'); return; }
 
     orcs.forEach(function (o) { if (o.alive) drawOrc(o); });
-    // row labels on the left of each living row
-    ctx.font = '600 10px -apple-system, Segoe UI, Roboto, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
-    ROWS.forEach(function (row, r) {
-      var first = orcs.filter(function (o) { return o.alive && o.row === r; })[0];
-      if (first) { ctx.fillStyle = 'rgba(242,177,52,0.75)'; ctx.fillText(row.label, Math.max(4, first.x), first.y - 1); }
-    });
     sacks.forEach(drawSack);
     drawPlayer();
     if (bullet) { ctx.fillStyle = '#f4f7fb'; ctx.fillRect(bullet.x - 1.5, bullet.y - 10, 3, 10); }
