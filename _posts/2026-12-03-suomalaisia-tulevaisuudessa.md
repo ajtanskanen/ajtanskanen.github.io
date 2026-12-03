@@ -78,7 +78,7 @@ _Kuvio 7. Väestön rakenne perusoletuksilla (tfr 1,340 ja nettomaahanmuutto 31 
 Kokonaishedelmällisyysluku kertoo, montako lasta yksi nainen saa elämänsä aikana. Jos tarkastellaan suljettua populaatiota, pitäisi kokonaishedelmällisyysluvun olla hieman yli kaksi, jotta väestö ei ala pienentyä. Tämä johtuu siitä, että osa jälkeläisistä ei voi saada itse lapsia.
 Laskelmassa kokonaishedelmällisyysluku on 1,340 lasta naista kohden. Nettomaahanmuutto on noin 31 233 hlö vuodessa perustuen vuoden 2025 alkuvuoden lukuihin skaalattuna vuositasolle. 
 
-Tässä laskelmassa ulkomaalaistaustaisten lastenlapset ovat suomalaistaustaisia, koska heidän vanhempansa ovat syntyneet Suomessa. Tämä seuraa suoraan suomalaistaustaisen määritelmästä.
+Tässä laskelmassa ulkomaalaistaustaisten lastenlasten oletetaan olevan suomalaistaustaisia, koska heidän vanhempiensa oletetaan syntyneet Suomessa. Tällöin lapsenlapset ovat Tilastokeskukse määritelmän mukaisesti suomalaistaustaisia. 
 
 5 Miten nettomaahanmuutto vaikuttaa väestörakenteeseen?
 ===
@@ -88,7 +88,7 @@ Entä jos rajoitutaan tarkastelemaan _vain_ nykyisiä suomalaistaustaisia ja hei
 ![Väestöennuste](/images/demog/2026/current1340_0.gif)<br>
 _Kuvio 8. Väestön rakenne olettaen nettomaahanmuuton olevan nolla ja tfr 1,251 jaoteltuna suomalais- ja ulkomaalaistaustaisiin._
 
-Tässä etnonationalistisessa skenaariossa suomalaistaustaisia on erittäin vähän 2200-luvulla. Matala syntyvyys ja maahanmuuton puute vaikuttaa väestön kokonaismäärään. 
+Tässä epärealistisessa etnonationalistisessa skenaariossa suomalaistaustaisia on erittäin vähän 2200-luvulla. Matala syntyvyys ja maahanmuuton puute vaikuttaa väestön kokonaismäärään. 
 Skenaariossa suomalaistaustaisten määrä pienenee pikkuhiljaa. Sama näkyy väestöpyramidissa, joka näyttää miten miesten ja naisten lukumäärät poikkeava näissä kahdessa skenaariossa. Ero johtuu maahanmuutosta, mutta kaaviossa eroja ei selitä ulkomaalaistaustaisten osuus, koska kolmannen polven maahanmuuttajat ovat suomalaistaustaisia.
 
 ![Väestöennuste ikärakenne](/images/demog/2026/pyramid4_anim.gif)<br>

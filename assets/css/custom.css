@@ -10,3 +10,34 @@
 
 /* Post images: keep figures within the text column on small screens */
 .post-full-content img { max-width: 100%; height: auto; }
+
+/* FIPO-palikat game */
+.fipo-game { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; align-items: flex-start; margin: 1.5em 0 2.5em; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+.fipo-board-wrap { position: relative; flex: 0 1 360px; min-width: 220px; }
+.fipo-board { display: block; margin: 0 auto; border-radius: 8px; outline: none; touch-action: none; box-shadow: 0 8px 24px rgba(13,27,42,0.25); }
+.fipo-term { min-height: 4.2em; margin-bottom: 8px; text-align: center; }
+.fipo-term-name { display: block; font-size: 2.2rem; font-weight: 700; line-height: 1.2; color: #24577a; }
+.fipo-term-short { display: block; font-size: 1.45rem; line-height: 1.4; color: #5b6b7d; }
+.fipo-side { flex: 0 1 200px; min-width: 180px; font-size: 1.5rem; line-height: 1.5; }
+.fipo-side dl { margin: 0 0 1em; }
+.fipo-side dt { color: #738a94; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.fipo-side dd { margin: 0 0 0.6em; font-weight: 700; color: #15212a; }
+.fipo-next { display: block; border-radius: 6px; }
+.fipo-next-name { display: block; margin: 4px 0 1em; font-size: 1.3rem; color: #5b6b7d; }
+.fipo-btn { display: inline-block; margin: 0 4px 6px 0; padding: 8px 14px; border: 0; border-radius: 6px; background: #24577a; color: #fff; font: 600 1.4rem/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; cursor: pointer; }
+.fipo-btn:hover { background: #1b3a5c; }
+.fipo-start { background: #ef6f6c; min-width: 110px; }
+.fipo-start:hover { background: #d9534f; }
+.fipo-pad { display: grid; grid-template-columns: repeat(3, 52px); gap: 6px; margin: 10px 0; }
+.fipo-pad .fipo-btn { margin: 0; padding: 10px 0; font-size: 1.8rem; }
+.fipo-keys { font-size: 1.25rem; color: #738a94; line-height: 1.5; }
+.fipo-toast { position: absolute; left: 50%; top: 5.5em; transform: translateX(-50%); max-width: 92%; padding: 6px 12px; border-radius: 6px; background: #f2b134; color: #15212a; font-size: 1.3rem; font-weight: 600; text-align: center; opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 2; }
+.fipo-toast.show { opacity: 1; }
+.fipo-glossary dt { margin-top: 1.2em; font-weight: 700; }
+.fipo-glossary dd { margin-left: 0; }
+.fipo-tier { display: inline-block; width: 0.8em; height: 0.8em; margin-right: 0.4em; border-radius: 2px; vertical-align: baseline; }
+.post-full-content .fipo-side dt, .post-full-content .fipo-side dd { float: none; clear: none; width: auto; margin-left: 0; text-align: left; }
+.post-full-content .fipo-side dt { margin: 0; }
+.post-full-content .fipo-glossary dt { float: none; width: auto; margin: 1.2em 0 0; text-align: left; }
+.post-full-content .fipo-glossary dd { margin: 0.2em 0 0; }
+.post-full-content .fipo-keys { margin: 0; }
