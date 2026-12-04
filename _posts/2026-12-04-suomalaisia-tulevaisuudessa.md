@@ -1,6 +1,6 @@
 ---
 title: 'Suomalaisten määrä tulevaisuudessa'
-date: 2026-12-03
+date: 2026-12-04
 permalink: /posts/2026/12/sukupuuttoon/
 image: /images/demog/2026/tottoro.png
 largeimage: /images/demog2026/tottoro.png
