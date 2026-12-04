@@ -10,12 +10,14 @@
   'use strict';
   // Phones and tablets; a laptop with a touch screen keeps the desktop layout
   var touch = window.matchMedia('(pointer: coarse)').matches || (navigator.maxTouchPoints > 0 && Math.min(screen.width, screen.height) < 820);
-  if (!touch) return;
+  // X share pages (layout game-x) open every game straight into its full-window view, on any device
+  var X = !!window.peliX;
+  if (!touch && !X) return;
   var root = document.querySelector('.vmi-game, .fipo-game');
   if (!root || root.hasAttribute('data-embed')) return;
 
   var html = document.documentElement;
-  html.classList.add('peli-touch');
+  html.classList.add(touch ? 'peli-touch' : 'peli-mouse');
   var wrap = root.querySelector('.vmi-board-wrap, .fipo-board-wrap');
   var canvas = wrap && wrap.querySelector('canvas');
   var pad = root.querySelector('.vmi-pad, .fipo-pad');
@@ -91,7 +93,12 @@
       b.addEventListener('click', function (e) { e.preventDefault(); fn(); b.blur(); });
       tools.appendChild(b); return b;
     }
-    tool('✕', 'Poistu koko ruudun tilasta', exit, 'peli-exit');
+    if (X) {
+      tool('↗', 'Avaa blogikirjoitus', function () { window.open(window.peliX.post, '_blank', 'noopener'); }, 'peli-exit');
+      if (root.requestFullscreen || root.webkitRequestFullscreen) tool('⛶', 'Koko näyttö', function () {
+        if (document.fullscreenElement || document.webkitFullscreenElement) leaveFs(); else goFull();
+      });
+    } else tool('✕', 'Poistu koko ruudun tilasta', exit, 'peli-exit');
     var startPill = start ? tool(start.textContent, 'Aloita', function () { start.click(); }, 'peli-start') : null;
     var soundTool = sound ? tool(sound.textContent.indexOf('🔇') >= 0 ? '🔇' : '🔊', 'Ääni päälle tai pois', function () { sound.click(); }) : null;
     var swap = root.querySelector('.linna3d-swap');
@@ -124,18 +131,24 @@
       root.parentNode.insertBefore(holder, root); document.body.appendChild(root);
       root.classList.add('peli-vaaka'); html.classList.add('peli-vaaka-on');
       savedScale = window.gameMaxScale; window.gameMaxScale = 8;
-      var req = root.requestFullscreen || root.webkitRequestFullscreen;
-      if (req) {
-        try {
-          var p = req.call(root, { navigationUI: 'hide' });
-          if (p && p.then) p.then(lock, function () { /* CSS full screen stays */ });
-          else lock();
-        } catch (e) { /* CSS full screen stays */ }
-      }
+      if (!X) goFull();
       emit(true);
       setTimeout(relayout, 60); setTimeout(relayout, 400);
-      hint.classList.add('show'); clearTimeout(hintT); hintT = setTimeout(function () { hint.classList.remove('show'); }, 4500);
-      if (start && !cfg.noAutoStart) setTimeout(function () { start.click(); canvas.focus({ preventScroll: true }); }, 120);
+      if (touch) { hint.classList.add('show'); clearTimeout(hintT); hintT = setTimeout(function () { hint.classList.remove('show'); }, 4500); }
+      if (!X && start && !cfg.noAutoStart) setTimeout(function () { start.click(); canvas.focus({ preventScroll: true }); }, 120);
+    }
+    function goFull() {
+      var req = root.requestFullscreen || root.webkitRequestFullscreen;
+      if (!req) return;
+      try {
+        var p = req.call(root, { navigationUI: 'hide' });
+        if (p && p.then) p.then(lock, function () { /* CSS full screen stays */ });
+        else lock();
+      } catch (e) { /* CSS full screen stays */ }
+    }
+    function leaveFs() {
+      var ex = document.exitFullscreen || document.webkitExitFullscreen;
+      try { var p = ex.call(document); if (p && p.catch) p.catch(function () {}); } catch (e) { /* ignore */ }
     }
     function lock() {
       try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock(cfg.orient).catch(function () { /* not allowed */ }); } catch (e) { /* ignore */ }
@@ -154,7 +167,7 @@
       setTimeout(function () { wrap.scrollIntoView({ block: 'center' }); }, 120);
     }
     function emit(state) { root.dispatchEvent(new CustomEvent('peli-vaaka', { detail: { on: state } })); }
-    function fsChange() { if (on && !(document.fullscreenElement || document.webkitFullscreenElement)) exit(); else relayout(); }
+    function fsChange() { if (on && !X && !(document.fullscreenElement || document.webkitFullscreenElement)) exit(); else relayout(); }
     document.addEventListener('fullscreenchange', fsChange);
     document.addEventListener('webkitfullscreenchange', fsChange);
 
@@ -269,6 +282,7 @@
     window.addEventListener('resize', function () { if (!busy) requestAnimationFrame(relayout); });
     relayout();
     window.addEventListener('load', relayout);
+    if (X) enter();
   }
 
 })();

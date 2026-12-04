@@ -62,7 +62,8 @@
   var state = 'idle', lanes, pl, lives, score, crossings, year, timeLeft, goingUp, bestRow, bonus, coffee, bonusT;
   var dieT = 0, overT = 0, frozen = false, killer = null, clock = 0, last = 0, acc = 0, running = false, newBest = false;
   var particles = [], floats = [], toast = null, best = 0, hornT = 0, lastTick = 99;
-  setMode(root.hasAttribute('data-land'));
+  // the full-window view may already be open when this deferred script runs (X share pages)
+  setMode(root.hasAttribute('data-land') || root.classList.contains('peli-vaaka'));
 
   // ---------- sound: everything is synthesised with WebAudio ----------
   var AC = null, master = null, soundOn = true, traffic = null;
