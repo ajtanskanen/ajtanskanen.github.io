@@ -154,6 +154,13 @@
 .mato-game .vmi-pad [data-dir="up"] { grid-column: 2; }
 .mato-game .vmi-pad [data-dir="left"] { grid-column: 1; }
 
+/* Tien yli: road-crossing game with a 600x564 board */
+.tie-board-wrap { width: min(720px, calc(100vw - 32px)); }
+.tie-game .vmi-side { width: 230px; }
+.tie-game .vmi-pad { grid-template-columns: repeat(3, 1fr); }
+.tie-game .vmi-pad [data-dir="up"] { grid-column: 2; }
+.tie-game .vmi-pad [data-dir="left"] { grid-column: 1; }
+
 /* Eläkelinna: top-down stealth game with a 640x480 board */
 .linna-board-wrap { width: min(768px, calc(100vw - 32px)); }
 .linna-game .vmi-side { width: 230px; }

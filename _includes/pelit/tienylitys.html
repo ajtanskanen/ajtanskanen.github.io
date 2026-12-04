@@ -1,0 +1,43 @@
+<div id="tienylitys" class="vmi-game tie-game" markdown="0">
+  <div class="vmi-board-wrap tie-board-wrap">
+    <canvas class="vmi-board tie-board" tabindex="0" aria-label="Pelinäkymä: eläkeläinen rollaattorin kanssa yrittää ylittää vilkkaan tien, jolla ajavat indeksileikkaus, eläkeiän nosto, finanssipoliittinen sopeutus ja nettomenopolku"></canvas>
+    <p class="vmi-msg tie-msg" role="status"></p>
+  </div>
+  <div class="vmi-side">
+    <button type="button" class="fipo-btn fipo-start tie-start">Aloita</button>
+    <button type="button" class="fipo-btn tie-sound" aria-label="Ääni päälle tai pois" aria-pressed="true">🔊 Ääni</button>
+    <table class="vmi-table vmi-stats">
+      <tbody>
+        <tr><th scope="row">Vuosi</th><td class="tie-year">–</td></tr>
+        <tr><th scope="row">Ylitykset</th><td class="tie-crossings">–</td></tr>
+        <tr><th scope="row">Elämät</th><td class="tie-lives">–</td></tr>
+        <tr><th scope="row">Pisteet</th><td class="tie-score">–</td></tr>
+        <tr><th scope="row">Ennätys</th><td class="tie-best">–</td></tr>
+      </tbody>
+    </table>
+    <div class="vmi-pad">
+      <button type="button" class="fipo-btn" data-dir="up" aria-label="Ylös">↑</button>
+      <button type="button" class="fipo-btn" data-dir="left" aria-label="Vasemmalle">←</button>
+      <button type="button" class="fipo-btn" data-dir="down" aria-label="Alas">↓</button>
+      <button type="button" class="fipo-btn" data-dir="right" aria-label="Oikealle">→</button>
+    </div>
+    <table class="vmi-table vmi-legend">
+      <caption>Liikenteessä</caption>
+      <thead><tr><th scope="col">Ajoneuvo</th><th scope="col">Koko</th></tr></thead>
+      <tbody>
+        <tr><td><span class="vmi-swatch" style="background:#ff6b6b"></span>Säästölista</td><td>auto</td></tr>
+        <tr><td><span class="vmi-swatch" style="background:#4dabf7"></span>Taitettu indeksi</td><td>auto</td></tr>
+        <tr><td><span class="vmi-swatch" style="background:#ffd43b"></span>Lääkekorvausleikkaus</td><td>taksi</td></tr>
+        <tr><td><span class="vmi-swatch" style="background:#20c997"></span>Raamiriihi</td><td>pakettiauto</td></tr>
+        <tr><td><span class="vmi-swatch" style="background:#f03e3e"></span>Indeksileikkaus</td><td>kuorma-auto</td></tr>
+        <tr><td><span class="vmi-swatch" style="background:#fd7e14"></span>Sopeutus</td><td>tiejyrä</td></tr>
+        <tr><td><span class="vmi-swatch" style="background:#868e96"></span>Kestävyysvaje</td><td>säiliöauto</td></tr>
+        <tr><td><span class="vmi-swatch" style="background:#fab005"></span>Eläkeiän nosto</td><td>bussi</td></tr>
+        <tr><td><span class="vmi-swatch" style="background:#7950f2"></span>Nettomenopolku</td><td>rekka</td></tr>
+      </tbody>
+    </table>
+    <p class="vmi-keys">Nuolinäppäimet tai WASD siirtävät askeleen kerrallaan, P pysäyttää ja M vaihtaa äänen. Kosketusnäytöllä voi pyyhkäistä tai napauttaa eläkeläisen viereen.</p>
+  </div>
+</div>
+
+<script src="/assets/js/tienylitys.js" defer></script>

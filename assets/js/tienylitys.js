@@ -638,7 +638,7 @@
   if (soundBtn) soundBtn.addEventListener('click', function () { setSound(!soundOn); soundBtn.blur(); if (soundOn) sfx.island(); });
   startBtn.addEventListener('click', function () {
     audio();
-    if (state === 'play' || state === 'paused') togglePause(); else newGame();
+    newGame();
     startBtn.blur(); canvas.focus({ preventScroll: true });
   });
 
