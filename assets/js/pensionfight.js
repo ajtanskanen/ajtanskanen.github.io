@@ -13,7 +13,7 @@
 
   var canvas = root.querySelector('canvas.pfight-board');
   var ctx = canvas.getContext('2d');
-  var startBtn = root.querySelector('.pfight-start');
+  var startBtn = root.querySelector('.pfight-start'), soundBtn = root.querySelector('.pfight-sound');
   var msgEl = root.querySelector('.pfight-msg');
   var sideEl = root.querySelector('.pfight-side'), heroEl = root.querySelector('.pfight-hero');
   var oppEl = root.querySelector('.pfight-opp'), roundEl = root.querySelector('.pfight-rounds');
@@ -159,6 +159,81 @@
   var hideHud = false, score = 0, best = 0, keys = {}, last = 0, acc = 0, bgCache = {}, koSlow = 0;
   try { best = +localStorage.getItem(BEST_KEY) || 0; } catch (e) { best = 0; }
 
+  // ---------- sound: synthesised punches, kicks, bells and fanfares with WebAudio ----------
+  var AC = null, soundOn = true, master = null;
+  try { soundOn = localStorage.getItem('pfight-sound') !== '0'; } catch (e) { /* ignore */ }
+  function audio() {
+    if (!AC) {
+      var C = window.AudioContext || window.webkitAudioContext;
+      if (C) { try { AC = new C(); master = AC.createDynamicsCompressor(); master.connect(AC.destination); } catch (e) { AC = null; } }
+    }
+    if (AC && AC.state === 'suspended') AC.resume();
+    return AC;
+  }
+  function tone(freq, dur, type, vol, slideTo, delay) {
+    if (!soundOn) return; var a = audio(); if (!a) return;
+    var o = a.createOscillator(), g = a.createGain(), t0 = a.currentTime + (delay || 0);
+    o.type = type || 'square'; o.frequency.setValueAtTime(freq, t0);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+    g.gain.setValueAtTime(0.0001, a.currentTime); g.gain.setValueAtTime(vol || 0.05, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(master); o.start(t0); o.stop(t0 + dur + 0.02);
+  }
+  // filtered noise: low cutoff gives a thump, high cutoff a whoosh or a slap
+  function noise(dur, vol, cutoff, delay, sweepTo) {
+    if (!soundOn) return; var a = audio(); if (!a) return;
+    var n = Math.max(1, Math.floor(a.sampleRate * dur)), buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
+    for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2);
+    var src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(), t0 = a.currentTime + (delay || 0);
+    src.buffer = buf; f.type = 'lowpass'; f.frequency.setValueAtTime(cutoff || 2000, t0);
+    if (sweepTo) f.frequency.exponentialRampToValueAtTime(sweepTo, t0 + dur);
+    g.gain.value = vol || 0.2; src.connect(f); f.connect(g); g.connect(master); src.start(t0);
+  }
+  var lastSwing = 0;
+  var sfx = {
+    swing: function (m) {
+      var now = performance.now(); if (now - lastSwing < 60) return; lastSwing = now;
+      noise(m === 'kick' || m === 'low' ? 0.16 : 0.1, 0.12, 900, 0, 3500);
+    },
+    hit: function (dmg) {
+      var big = dmg >= 15;
+      noise(big ? 0.22 : 0.12, big ? 0.55 : 0.4, big ? 700 : 1100);
+      tone(big ? 150 : 210, big ? 0.22 : 0.12, 'sine', big ? 0.35 : 0.25, 45);
+      noise(0.04, 0.18, 6000);
+      if (big) tone(90, 0.3, 'triangle', 0.15, 40, 0.02);
+    },
+    block: function () { tone(1250, 0.07, 'square', 0.04); tone(860, 0.12, 'triangle', 0.06); noise(0.05, 0.12, 4500); },
+    special: function (kind) {
+      if (kind === 'loan' || kind === 'bill' || kind === 'paper') { noise(0.18, 0.12, 5000, 0, 1200); tone(700, 0.12, 'triangle', 0.04, 1100); }
+      else if (kind === 'hype') { tone(300, 0.25, 'sawtooth', 0.05, 1400); tone(600, 0.25, 'sine', 0.04, 2400, 0.03); }
+      else if (kind === 'key') { tone(1800, 0.08, 'square', 0.03); tone(2400, 0.1, 'square', 0.03, null, 0.07); }
+      else { tone(420, 0.18, 'square', 0.04, 900); noise(0.12, 0.1, 2500); }
+    },
+    cancel: function () { tone(1500, 0.08, 'square', 0.04); tone(1000, 0.14, 'triangle', 0.05, null, 0.05); },
+    jump: function () { tone(260, 0.12, 'triangle', 0.05, 520); },
+    thud: function () { noise(0.25, 0.5, 300); tone(70, 0.3, 'sine', 0.3, 35); },
+    superStart: function () {
+      tone(180, 0.7, 'sawtooth', 0.06, 900); noise(0.7, 0.12, 400, 0, 6000);
+      [523, 659, 784, 1047].forEach(function (f, i) { tone(f, 0.45, 'square', 0.035, null, 0.55 + i * 0.05); });
+    },
+    ko: function () {
+      noise(0.6, 0.6, 500); tone(110, 0.8, 'sine', 0.35, 30);
+      [392, 330, 262, 196].forEach(function (f, i) { tone(f, 0.22, 'sawtooth', 0.04, null, 0.35 + i * 0.16); });
+    },
+    bell: function () { [0, 0.18].forEach(function (d) { tone(1320, 0.9, 'sine', 0.09, null, d); tone(1980, 0.6, 'sine', 0.04, null, d); tone(660, 0.9, 'triangle', 0.04, null, d); }); },
+    vs: function () { for (var i = 0; i < 10; i++) noise(0.06, 0.2 + i * 0.02, 600, i * 0.07); tone(98, 0.6, 'sawtooth', 0.08, 196, 0.72); noise(0.4, 0.4, 3000, 0.72); },
+    time: function () { tone(880, 0.25, 'square', 0.05); tone(660, 0.25, 'square', 0.05, null, 0.25); tone(440, 0.5, 'square', 0.05, null, 0.5); },
+    win: function () { [523, 659, 784, 1047, 784, 1047].forEach(function (f, i) { tone(f, i === 5 ? 0.6 : 0.16, 'square', 0.045, null, i * 0.14); tone(f / 2, i === 5 ? 0.6 : 0.16, 'triangle', 0.05, null, i * 0.14); }); },
+    lose: function () { [[311, 0.3], [294, 0.3], [277, 0.3], [262, 0.9]].forEach(function (n, i) { tone(n[0], n[1], 'sawtooth', 0.05, i === 3 ? 200 : n[0] * 0.97, i * 0.32); }); },
+    move: function () { tone(660, 0.05, 'square', 0.03); },
+    confirm: function () { tone(523, 0.1, 'square', 0.04); tone(784, 0.16, 'square', 0.04, null, 0.08); },
+    back: function () { tone(523, 0.08, 'square', 0.035); tone(392, 0.12, 'square', 0.035, null, 0.07); },
+    pause: function () { tone(784, 0.08, 'triangle', 0.05); tone(523, 0.1, 'triangle', 0.05, null, 0.08); }
+  };
+  function setSound(on) {
+    soundOn = on; try { localStorage.setItem('pfight-sound', on ? '1' : '0'); } catch (e) { /* ignore */ }
+    if (soundBtn) { soundBtn.textContent = root.hasAttribute('data-embed') ? (on ? '🔊' : '🔇') : (on ? '🔊 Ääni' : '🔇 Ääni'); soundBtn.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+  }
+
   function rnd(a) { return a[Math.floor(Math.random() * a.length)]; }
   function fmt(n) { return Math.round(n).toLocaleString('fi-FI'); }
   function lerp(a, b, t) { return a + (b - a) * t; }
@@ -186,6 +261,7 @@
     say('Valitse puoli ja taistelija: nuolet vaihtavat, A tai Enter vahvistaa, S palaa. Voit myös napauttaa.');
   }
   function confirmSelect() {
+    sfx.confirm();
     if (selStep === 'side') { selStep = 'fighter'; heroIdx = 0; selT = 15; selLock = 0; flash('#fdfefe', 0.15); return; }
     oppIdx = 0; score = 0; flash('#fdfefe', 0.25);
     startMatch();
@@ -210,7 +286,11 @@
     speak(p2, rnd(p2.def.taunts));
     setPhase('intro', 2.2);
   }
-  function setPhase(p, t) { phase = p; phaseT = t; hud(); }
+  function setPhase(p, t) {
+    phase = p; phaseT = t; hud();
+    if (p === 'fight') sfx.bell(); else if (p === 'vs') sfx.vs(); else if (p === 'victory') sfx.win(); else if (p === 'over') sfx.lose();
+    else if (p === 'match' && p1 && p1.wins >= 2) sfx.win();
+  }
   function run() {
     paused = false; startBtn.textContent = 'Tauko';
     last = performance.now(); acc = 0;
@@ -224,6 +304,7 @@
       if (winner === p1) score += 1000 + Math.max(0, p1.hp) * 10 + Math.ceil(timer) * 10 + (p1.hp === p1.def.hp ? 2000 : 0);
       speak(winner, rnd(winner.def.taunts));
     }
+    if (why === 'time') sfx.time(); else if (!winner) sfx.time();
     var text = why === 'time' ? 'AIKA LOPPUI!' : winner ? loserWord(loser.def) : 'TASAPELI!';
     var sub = winner && winner.hp === winner.def.hp ? 'TÄYDELLINEN ERÄ!' : why === 'time' ? (winner ? loserWord(loser.def) : '') : '';
     banner = { text: text, sub: sub, color: winner === p1 ? '#f4d03f' : '#ff6b6b' };
@@ -299,9 +380,10 @@
       var cur = selStep === 'side' ? sideIdx : heroIdx;
       if (edge('left')) cur = Math.max(0, cur - 1);
       if (edge('right')) cur = Math.min(n - 1, cur + 1);
+      if (cur !== (selStep === 'side' ? sideIdx : heroIdx)) sfx.move();
       if (selStep === 'side') sideIdx = cur; else heroIdx = cur;
       if (edge('punch') || selT <= 0) confirmSelect();
-      else if (selStep === 'fighter' && (edge('kick') || edge('up'))) { selStep = 'side'; selT = 15; }
+      else if (selStep === 'fighter' && (edge('kick') || edge('up'))) { selStep = 'side'; selT = 15; sfx.back(); }
     }
     selPrev = { left: keys.left, right: keys.right, punch: keys.punch, kick: keys.kick, up: keys.up };
     hud();
@@ -346,7 +428,7 @@
         else if (pressed(f, 'special') && f.cool <= 0) startMove(f, 'special');
         else if (pressed(f, 'kick')) startMove(f, c.down ? 'low' : 'kick');
         else if (pressed(f, 'punch')) startMove(f, 'punch');
-        else if (c.up) { f.state = 'jump'; f.vy = d.jump; f.vx = dir * d.speed * 1.1; f.y = 0.01; f.airAtk = false; }
+        else if (c.up) { sfx.jump(); f.state = 'jump'; f.vy = d.jump; f.vx = dir * d.speed * 1.1; f.y = 0.01; f.airAtk = false; }
         else if (c.down) f.state = 'crouch';
         else if (dir) { f.state = 'walk'; f.x += dir * d.speed * (dir === f.face ? 1 : 0.75) * dt; }
         else f.state = 'idle';
@@ -357,7 +439,7 @@
       f.y += f.vy * dt; f.vy -= GRAV * dt; f.x += f.vx * dt;
       if (f.y <= 0) {
         if (f.state === 'ko' && !f.bounced) { // one dramatic bounce off the floor
-          f.bounced = true; f.y = 0.01; f.vy = 300; f.vx *= 0.6; shake = Math.max(shake, 9); burst(f.x, FLOOR - 4, '#d5dbdb', 12);
+          f.bounced = true; f.y = 0.01; f.vy = 300; f.vx *= 0.6; shake = Math.max(shake, 9); sfx.thud(); burst(f.x, FLOOR - 4, '#d5dbdb', 12);
         } else {
           f.y = 0; f.vy = 0; f.vx = f.state === 'ko' ? f.vx : 0; f.airAtk = false;
           if (f.state === 'jump' || (f.state === 'attack' && f.move === 'air')) { f.state = 'idle'; f.move = null; }
@@ -370,7 +452,7 @@
     f.prev = { left: c.left, right: c.right, up: c.up, down: c.down, punch: c.punch, kick: c.kick, special: c.special, super: c.super };
   }
 
-  function startMove(f, m) { f.state = 'attack'; f.move = m; f.moveT = 0; f.hitDone = false; f.spawned = false; }
+  function startMove(f, m) { if (m !== 'special') sfx.swing(m); f.state = 'attack'; f.move = m; f.moveT = 0; f.hitDone = false; f.spawned = false; }
   function advanceMove(f, o, dt) {
     var m = MOVES[f.move]; f.moveT += dt;
     if (f.move === 'special') {
@@ -399,9 +481,10 @@
     if (blocking(d, a, h)) {
       var chip = Math.max(1, Math.round(dmg * 0.15));
       d.hp -= chip; d.state = 'block'; d.t = 0.18; d.vx = sign * push * 0.6; d.meter = Math.min(100, d.meter + 4);
-      burst(hx, hy, '#aed6f1', 7); hitStop = Math.max(hitStop, 0.03);
+      burst(hx, hy, '#aed6f1', 7); hitStop = Math.max(hitStop, 0.03); sfx.block();
       if (Math.random() < 0.3) words.push({ x: hx, y: hy - 20, text: 'TORJUTTU!', t: 0.6, max: 0.6, rot: (Math.random() - 0.5) * 0.3, size: 20, color: '#aed6f1' });
     } else {
+      sfx.hit(dmg);
       d.hp -= dmg; d.state = 'hit'; d.t = 0.32; d.vx = sign * push; d.move = null; d.sup = null; d.hurtT = 0.12;
       if (d.y > 0) { d.vy = 260; d.vx = sign * push; }
       a.meter = Math.min(100, a.meter + dmg * 1.4); d.meter = Math.min(100, d.meter + dmg * 0.9);
@@ -419,7 +502,7 @@
     }
     if (d.hp <= 0) {
       d.hp = 0; d.state = 'ko'; d.koT = 0; d.vy = 560; d.y = Math.max(d.y, 0.01); d.vx = sign * 260; shake = 16;
-      hitStop = 0.28; flash('#fdfefe', 0.3); burst(hx, hy, '#f4d03f', 30);
+      hitStop = 0.28; flash('#fdfefe', 0.3); burst(hx, hy, '#f4d03f', 30); sfx.ko();
     }
   }
   function burst(x, y, color, n) {
@@ -427,7 +510,7 @@
   }
 
   function spawnSpecial(f) {
-    var s = f.def.special, n = s.fan || 1;
+    var s = f.def.special, n = s.fan || 1; sfx.special(s.kind);
     for (var i = 0; i < n; i++) {
       projectiles.push({ x: f.x + f.face * 34 * f.def.k, y: 72 * f.def.k, vx: f.face * s.speed, vy: n > 1 ? (i - 1) * 70 : 0, owner: f, dmg: s.dmg, kind: s.kind, r: 14, t: 0, h: 'mid' });
     }
@@ -439,7 +522,7 @@
       for (var i = 0; i < projectiles.length; i++) {
         var q = projectiles[i];
         if (q !== p && q.owner !== p.owner && !q.dead && Math.abs(q.x - p.x) < p.r + q.r && Math.abs(q.y - p.y) < 30 && p.kind !== 'steam' && q.kind !== 'steam') {
-          q.dead = true; p.dead = true; burst((p.x + q.x) / 2, FLOOR - p.y, '#f9e79f', 14);
+          q.dead = true; p.dead = true; sfx.cancel(); burst((p.x + q.x) / 2, FLOOR - p.y, '#f9e79f', 14);
           words.push({ x: (p.x + q.x) / 2, y: FLOOR - p.y - 24, text: 'KUMOTTU!', t: 0.6, max: 0.6, rot: 0, size: 22, color: '#f9e79f' });
         }
       }
@@ -466,7 +549,7 @@
 
   // ---------- supers ----------
   function startSuper(f, o) {
-    f.meter = 0; f.state = 'super'; f.sup = { type: f.def.super.type, t: 0, hit: false, tick: 0, spawned: false, mark: null };
+    sfx.superStart(); f.meter = 0; f.state = 'super'; f.sup = { type: f.def.super.type, t: 0, hit: false, tick: 0, spawned: false, mark: null };
     freeze = 0.95; superText = { name: f.def.super.name, who: f.def.name, f: f, color: f === p1 ? '#f4d03f' : '#ff6b6b', band: f.def.side === 'young' ? '#1f618d' : '#922b21' };
     flash('#fdfefe', 0.2); speak(f, f.def.super.name + '!');
     if (f === p1) score += 200;
@@ -1066,6 +1149,7 @@
   function togglePause() {
     if (phase === 'idle' || phase === 'over' || phase === 'victory') return;
     paused = !paused; startBtn.textContent = paused ? 'Jatka' : (phase === 'select' ? 'Valitse' : 'Tauko');
+    sfx.pause();
     if (!paused) { last = performance.now(); requestAnimationFrame(loop); } else draw();
   }
 
@@ -1074,6 +1158,7 @@
     s: 'kick', S: 'kick', k: 'kick', K: 'kick', d: 'special', D: 'special', l: 'special', L: 'special', f: 'super', F: 'super', ';': 'super' };
   function active() { return phase !== 'idle' && phase !== 'over' && phase !== 'victory'; }
   document.addEventListener('keydown', function (e) {
+    if ((e.key === 'm' || e.key === 'M') && !(e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA'))) { setSound(!soundOn); if (active()) e.preventDefault(); return; }
     if (!active()) return;
     if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'BUTTON')) return;
     if (e.key === 'p' || e.key === 'P') { e.preventDefault(); togglePause(); return; }
@@ -1097,7 +1182,9 @@
     else heroIdx = clamp(Math.floor((x - 10) / 206), 0, 2);
     selLock = 0.35;
   });
+  if (soundBtn) soundBtn.addEventListener('click', function () { setSound(!soundOn); soundBtn.blur(); if (soundOn) sfx.confirm(); });
   startBtn.addEventListener('click', function () {
+    audio();
     if (phase === 'over') { score = Math.floor(score / 2); startMatch(); }
     else if (phase === 'idle' || phase === 'victory') newGame();
     else if (phase === 'select' && !paused) confirmSelect();
@@ -1138,12 +1225,12 @@
       select: function () { openSelect(); paused = true; },
       step: function (sec) { var n = Math.round(sec / STEP); for (var i = 0; i < n; i++) update(STEP); draw(); return this.info(); },
       set: function (o) { if ('phase' in o) phase = o.phase; if ('oppIdx' in o) oppIdx = o.oppIdx; if ('timer' in o) timer = o.timer; if ('phaseT' in o) phaseT = o.phaseT; if ('paused' in o) paused = o.paused; if ('hideHud' in o) hideHud = o.hideHud; if (o.noWords) words.length = 0; },
-      f: function () { return [p1, p2]; }, keys: keys, canvas: canvas, draw: draw,
+      f: function () { return [p1, p2]; }, sfx: sfx, sound: function () { return { on: soundOn, ctx: AC && AC.state }; }, fx: function () { return { words: words, sparks: sparks, floats: floats }; }, keys: keys, canvas: canvas, draw: draw,
       sup: function (i) { var f = i ? p2 : p1; f.state = 'idle'; f.y = 0; startSuper(f, i ? p1 : p2); },
       match: function (i) { oppIdx = i; startMatch(); paused = true; }
     };
   }
 
   window.addEventListener('resize', resize);
-  resize(); hud();
+  setSound(soundOn); resize(); hud();
 })();

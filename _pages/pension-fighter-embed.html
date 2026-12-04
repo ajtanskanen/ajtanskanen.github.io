@@ -26,7 +26,7 @@ sitemap: false
   .pfight-bar b { color: #fff; }
   .pfight-bar button { padding: 5px 14px; border: 0; border-radius: 6px; background: #e8704f; color: #fff; font: 700 13px/1.2 inherit; font-family: inherit; cursor: pointer; }
   .pfight-bar button:hover { background: #c95a3c; }
-  .pfight-bar .pfight-full { background: #2e86c1; }
+  .pfight-bar .pfight-full, .pfight-bar .pfight-sound { background: #2e86c1; }
   .pfight-bar .spacer { flex: 1; }
   .pfight-bar a { color: #85c1e9; text-decoration: none; }
   .pfight-stage { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 0; }
@@ -56,6 +56,7 @@ sitemap: false
     <span class="hide-narrow">Vastustaja <b class="pfight-opp">–</b></span>
     <span>Pisteet <b class="pfight-score">0</b></span>
     <span class="spacer"></span>
+    <button type="button" class="pfight-sound" aria-label="Ääni päälle tai pois" aria-pressed="true">🔊</button>
     <button type="button" class="pfight-full" aria-label="Koko näyttö">⛶</button>
     <a href="{{ site.url }}/posts/2026/12/pension-fight/" target="_blank" rel="noopener">Blogi ↗</a>
   </div>

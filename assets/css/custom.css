@@ -135,7 +135,7 @@
 .fipo-choice [data-rule="keep"] { background: #5b6b7d; }
 .fipo-choice [hidden] { display: none; }
 
-/* Eläkejahti: maze chase with a 504x540 board */
+/* Pensionman: maze chase with a 504x540 board */
 .jahti-board-wrap { width: min(605px, calc(100vw - 32px)); }
 .jahti-game .vmi-side { width: 230px; }
 .jahti-game .vmi-pad { grid-template-columns: repeat(3, 1fr); }
@@ -146,6 +146,13 @@
   .jahti-game .vmi-board-wrap, .jahti-game .vmi-side { grid-column: 1; justify-self: center; }
   .jahti-game .vmi-side { width: min(360px, 100%); }
 }
+
+/* Eläkemato: snake game with a 576x480 board */
+.mato-board-wrap { width: min(691px, calc(100vw - 32px)); }
+.mato-game .vmi-side { width: 230px; }
+.mato-game .vmi-pad { grid-template-columns: repeat(3, 1fr); }
+.mato-game .vmi-pad [data-dir="up"] { grid-column: 2; }
+.mato-game .vmi-pad [data-dir="left"] { grid-column: 1; }
 
 /* Eläkelinna: top-down stealth game with a 640x480 board */
 .linna-board-wrap { width: min(768px, calc(100vw - 32px)); }

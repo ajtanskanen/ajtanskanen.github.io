@@ -1,9 +1,9 @@
-/* Eläkejahti: a maze chase. A young worker collects assets and pension accrual
+/* Pensionman: a maze chase. A young worker collects assets and pension accrual
    while four baby-boomer ghosts roam the maze. Reform stamps freeze the ghosts for a while. */
 (function () {
   'use strict';
 
-  var root = document.getElementById('elakejahti');
+  var root = document.getElementById('pensionman');
   if (!root) return;
 
   var MAZE = [
@@ -48,22 +48,22 @@
   var OPP = { up: 'down', down: 'up', left: 'right', right: 'left' };
 
   var GHOSTS = [
-    { name: 'Mökki-Matti', color: '#27ae60', hat: 'bucket', corner: { x: 20, y: -3 }, release: 0,
+    { name: 'Mökki-Matti', color: '#3ddc84', hat: 'bucket', corner: { x: 20, y: -3 }, release: 0,
       caught: 'Matti kertoi, että hänen aikanaan asunnon sai kolmen kuukauden palkalla.' },
-    { name: 'Asunto-Aila', color: '#a569bd', hat: 'bun', corner: { x: 0, y: -3 }, release: 2,
+    { name: 'Asunto-Aila', color: '#c77dff', hat: 'bun', corner: { x: 0, y: -3 }, release: 2,
       caught: 'Aila nosti vuokraa. Indeksiehto, ei mitään henkilökohtaista.' },
-    { name: 'Indeksi-Ilmari', color: '#d4ac0d', hat: 'cap', corner: { x: 20, y: 23 }, release: 5,
+    { name: 'Indeksi-Ilmari', color: '#ffb703', hat: 'cap', corner: { x: 20, y: 23 }, release: 5,
       caught: 'Ilmari muistutti, että taitettu indeksi on jo leikkaus.' },
-    { name: 'Perintö-Pirjo', color: '#48c9b0', hat: 'perm', corner: { x: 0, y: 23 }, release: 8,
+    { name: 'Perintö-Pirjo', color: '#4cc9f0', hat: 'perm', corner: { x: 0, y: 23 }, release: 8,
       caught: 'Pirjo kysyi, joko sait vakituisen työpaikan.' }
   ];
   var REFORMS = ['Indeksijäädytys', 'Eläkeuudistus', 'Taitettu indeksi', 'Eläkeputki pois', 'Elinaikakerroin'];
   var BONUSES = [
-    { abbr: 'KT', name: 'Kesätyöpaikka', pts: 200, color: '#f5b041' },
-    { abbr: 'ASP', name: 'ASP-tili', pts: 300, color: '#5dade2' },
-    { abbr: 'OLH', name: 'Opintolainahyvitys', pts: 400, color: '#af7ac5' },
-    { abbr: 'OST', name: 'Osakesäästötili', pts: 500, color: '#58d68d' },
-    { abbr: '€€€', name: 'Ennakkoperintö – kiitos mummo!', pts: 1000, color: '#f4d03f' }
+    { abbr: 'KT', name: 'Kesätyöpaikka', pts: 200, color: '#ff9f1c' },
+    { abbr: 'ASP', name: 'ASP-tili', pts: 300, color: '#4cc9f0' },
+    { abbr: 'OLH', name: 'Opintolainahyvitys', pts: 400, color: '#c77dff' },
+    { abbr: 'OST', name: 'Osakesäästötili', pts: 500, color: '#3ddc84' },
+    { abbr: '€€€', name: 'Ennakkoperintö – kiitos mummo!', pts: 1000, color: '#ffd23f' }
   ];
   // scatter ("mökkikausi") and chase phases in seconds
   var PHASES = [6, 20, 6, 20, 5, 25, 5, Infinity];
@@ -234,7 +234,7 @@
       var name = REFORMS[reformIdx++ % REFORMS.length];
       frightMax = Math.max(2.5, 7.5 - (level - 1) * 0.9); fright = frightMax; combo = 0;
       ghosts.forEach(function (g) { if (g.mode === 'active' || g.mode === 'house' || g.mode === 'leaving') { g.frozen = true; if (g.mode === 'active' && centred(g)) g.dir = OPP[g.dir]; } });
-      showToast(name + '!', 'Haamut jäätyivät hetkeksi. Nyt ne voi lähettää etelään.', '#a9cce3');
+      showToast(name + '!', 'Haamut jäätyivät hetkeksi. Nyt ne voi lähettää etelään.', '#9bf6ff');
     }
     if ((eaten === 60 || eaten === 140) && !bonus) {
       var b = BONUSES[Math.min(bonusShown++, BONUSES.length - 1) % BONUSES.length];
@@ -271,8 +271,8 @@
       if (phaseT >= PHASES[phaseIdx]) {
         phaseT = 0; phaseIdx = Math.min(phaseIdx + 1, PHASES.length - 1);
         ghosts.forEach(function (g) { if (g.mode === 'active' && centred(g)) g.dir = OPP[g.dir]; });
-        if (phaseIdx % 2 === 0) showToast('Mökkikausi', 'Haamut lähtivät hetkeksi mökille.', '#82e0aa');
-        else showToast('Mökkikausi ohi', 'Haamut palasivat kaupunkiin.', '#f5b7b1');
+        if (phaseIdx % 2 === 0) showToast('Mökkikausi', 'Haamut lähtivät hetkeksi mökille.', '#80ffdb');
+        else showToast('Mökkikausi ohi', 'Haamut palasivat kaupunkiin.', '#ffc8dd');
       }
     }
 
@@ -325,26 +325,57 @@
   // ---------- drawing ----------
   function rr(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
 
+  // the maze is static, so it is drawn once into an offscreen canvas at 2x resolution
+  var mazeCache = null;
   function drawMaze() {
-    ctx.fillStyle = '#0f1d2b'; ctx.fillRect(0, HUD, W, ROWS * T);
-    for (var r = 0; r < ROWS; r++) for (var c = 0; c < COLS; c++) {
-      var ch = MAZE[r][c], x = c * T, y = HUD + r * T;
+    if (!mazeCache) {
+      mazeCache = document.createElement('canvas'); mazeCache.width = W * 2; mazeCache.height = ROWS * T * 2;
+      var main = ctx; ctx = mazeCache.getContext('2d'); ctx.scale(2, 2); ctx.translate(0, -HUD);
+      paintMaze();
+      ctx = main;
+    }
+    ctx.drawImage(mazeCache, 0, HUD, W, ROWS * T);
+  }
+  function wallHue(r) { return (330 + r * 9) % 360; }
+  function paintMaze() {
+    var g = ctx.createLinearGradient(0, HUD, 0, HUD + ROWS * T);
+    g.addColorStop(0, '#2a1b6b'); g.addColorStop(1, '#3b1f78');
+    ctx.fillStyle = g; ctx.fillRect(0, HUD, W, ROWS * T);
+    ctx.fillStyle = 'rgba(255,255,255,0.05)';
+    for (var yy = 0; yy < ROWS; yy++) for (var xx = 0; xx < COLS; xx++) if ((xx + yy) % 2) ctx.fillRect(xx * T, HUD + yy * T, T, T);
+    var r, c, ch, x, y;
+    // soft glow under the walls
+    ctx.save(); ctx.shadowBlur = 10;
+    for (r = 0; r < ROWS; r++) for (c = 0; c < COLS; c++) {
+      if (MAZE[r][c] !== '#') continue;
+      ctx.shadowColor = 'hsla(' + wallHue(r) + ',100%,65%,0.8)';
+      ctx.fillStyle = 'hsl(' + wallHue(r) + ',85%,62%)'; ctx.fillRect(c * T, HUD + r * T, T, T);
+    }
+    ctx.restore();
+    for (r = 0; r < ROWS; r++) for (c = 0; c < COLS; c++) {
+      ch = MAZE[r][c]; x = c * T; y = HUD + r * T;
       if (ch === '#') {
-        ctx.fillStyle = '#34506b'; ctx.fillRect(x, y, T, T);
-        ctx.fillStyle = '#4a6c8c';
-        if (tile(c, r - 1) !== '#') ctx.fillRect(x, y, T, 3);
-        ctx.fillStyle = '#243a50';
-        if (tile(c, r + 1) !== '#') ctx.fillRect(x, y + T - 3, T, 3);
+        var h = wallHue(r);
+        ctx.fillStyle = 'hsl(' + h + ',85%,62%)'; ctx.fillRect(x, y, T, T);
+        ctx.fillStyle = 'hsl(' + h + ',100%,82%)';
+        if (tile(c, r - 1) !== '#') ctx.fillRect(x, y, T, 4);
+        if (tile(c - 1, r) !== '#') ctx.fillRect(x, y, 3, T);
+        ctx.fillStyle = 'hsl(' + h + ',70%,44%)';
+        if (tile(c, r + 1) !== '#') ctx.fillRect(x, y + T - 4, T, 4);
+        if (tile(c + 1, r) !== '#') ctx.fillRect(x + T - 3, y, 3, T);
       } else if (ch === 'G') {
-        ctx.fillStyle = '#1d3a4f'; ctx.fillRect(x, y, T, T);
+        ctx.fillStyle = '#ffe8a3'; ctx.fillRect(x, y, T, T);
+        ctx.fillStyle = '#ffd166'; ctx.fillRect(x, y + T - 6, T, 6);
       } else if (ch === '-') {
-        ctx.fillStyle = '#e59866'; ctx.fillRect(x + 2, y + T / 2 - 2, T - 4, 4);
+        ctx.fillStyle = '#ffffff'; rr(x + 1, y + T / 2 - 3, T - 2, 6, 3); ctx.fill();
+        ctx.fillStyle = '#ff4d8d'; for (var k = 0; k < 4; k++) ctx.fillRect(x + 3 + k * 5, y + T / 2 - 3, 2.5, 6);
       }
     }
-    // house sign
-    ctx.fillStyle = '#f5cba7'; ctx.font = '700 9px ' + FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    // house sign: a sunny beach
+    ctx.font = '800 9px ' + FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#e85d04';
     ctx.fillText('☀ FUENGIROLA ☀', HOUSE.x * T + T / 2, HUD + (HOUSE.y + 1) * T + T / 2);
-    ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.font = '600 8px ' + FONT;
+    ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.font = '700 8px ' + FONT;
     ctx.fillText('⛴ RUOTSINLAIVA', 2.5 * T, HUD + 9 * T - 5);
     ctx.fillText('RUOTSINLAIVA ⛴', 18.5 * T, HUD + 9 * T - 5);
   }
@@ -354,12 +385,14 @@
       var v = dots[r][c]; if (!v) continue;
       var x = c * T + T / 2, y = HUD + r * T + T / 2;
       if (v === 1) {
-        ctx.fillStyle = '#f4d03f'; ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#b7950b'; ctx.fillRect(x - 0.5, y - 1.5, 1, 3);
+        ctx.fillStyle = 'rgba(255,210,63,0.25)'; ctx.beginPath(); ctx.arc(x, y, 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.arc(x, y, 3.4, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fff6c2'; ctx.beginPath(); ctx.arc(x - 1, y - 1, 1.2, 0, Math.PI * 2); ctx.fill();
       } else {
         var s = 7 + Math.sin(clock * 6) * 1.2;
-        ctx.fillStyle = '#c0392b'; ctx.beginPath(); ctx.arc(x, y, s, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#fadbd8'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(x, y, s - 2, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = 'rgba(255,77,141,0.3)'; ctx.beginPath(); ctx.arc(x, y, s + 4, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#ff4d8d'; ctx.beginPath(); ctx.arc(x, y, s, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(x, y, s - 2, 0, Math.PI * 2); ctx.stroke();
         ctx.fillStyle = '#fff'; ctx.font = '700 10px ' + FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ctx.fillText('§', x, y + 0.5);
       }
@@ -373,7 +406,7 @@
     if (blink) return;
     ctx.fillStyle = b.color; rr(x - 15, y - 9, 30, 18, 5); ctx.fill();
     ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
-    ctx.fillStyle = '#15212a'; ctx.font = '800 9px ' + FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#2a1b6b'; ctx.font = '800 9px ' + FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(b.abbr, x, y + 0.5);
   }
 
@@ -389,20 +422,22 @@
     if (state === 'dying') { k = Math.max(0, 1 - timer / 1.3); ctx.translate(x, y); ctx.rotate(timer * 9); ctx.scale(k, k); ctx.translate(-x, -y); }
     y -= bob;
     // hoodie
-    ctx.fillStyle = '#2e86c1'; rr(x - 8, y + 2, 16, 9, 4); ctx.fill();
+    ctx.fillStyle = '#00d1b2'; rr(x - 8, y + 2, 16, 9, 4); ctx.fill(); ctx.fillStyle = '#ffffff'; ctx.fillRect(x - 1, y + 4, 2, 5);
     // backpack
-    if (v.x) { ctx.fillStyle = '#1b4f72'; rr(x - v.x * 10 - 3, y + 1, 6, 8, 2); ctx.fill(); }
+    if (v.x) { ctx.fillStyle = '#ff9f1c'; rr(x - v.x * 10 - 3, y + 1, 6, 8, 2); ctx.fill(); }
     // head
-    ctx.fillStyle = '#f5cba7'; ctx.beginPath(); ctx.arc(x, y - 2, 7.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ffd7b5'; ctx.beginPath(); ctx.arc(x, y - 2, 7.5, 0, Math.PI * 2); ctx.fill();
     // beanie
-    ctx.fillStyle = '#e67e22'; ctx.beginPath(); ctx.arc(x, y - 3, 7.8, Math.PI, 0); ctx.fill();
+    ctx.fillStyle = '#ff3e7f'; ctx.beginPath(); ctx.arc(x, y - 3, 7.8, Math.PI, 0); ctx.fill();
     ctx.fillRect(x - 8, y - 4, 16, 3);
-    ctx.fillStyle = '#fdebd0'; ctx.beginPath(); ctx.arc(x, y - 11, 2.4, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(x, y - 11, 2.4, 0, Math.PI * 2); ctx.fill();
     // eyes
     if (player.dir !== 'up') {
       ctx.fillStyle = '#15212a';
       var ex = v.x * 2.5, ey = v.y * 1.5;
       ctx.fillRect(x - 3.5 + ex, y + ey, 2, 2.4); ctx.fillRect(x + 1.5 + ex, y + ey, 2, 2.4);
+      ctx.fillStyle = 'rgba(255,90,120,0.45)'; ctx.beginPath(); ctx.arc(x - 4.5 + ex, y + 3.5, 1.6, 0, Math.PI * 2); ctx.arc(x + 4.5 + ex, y + 3.5, 1.6, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#2a1b6b'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(x + ex, y + 2.5 + ey, 2.2, 0.2, Math.PI - 0.2); ctx.stroke();
     }
     // earbuds
     ctx.fillStyle = '#fff';
@@ -415,7 +450,7 @@
     var v = DIRS[g.dir] || DIRS.left;
     if (g.mode !== 'eyes') {
       var body = g.def.color;
-      if (g.frozen) body = fright < 2 && Math.floor(clock * 8) % 2 ? '#ffffff' : '#a9cce3';
+      if (g.frozen) body = fright < 2 && Math.floor(clock * 8) % 2 ? '#ffffff' : '#9bf6ff';
       ctx.fillStyle = body;
       ctx.beginPath();
       ctx.arc(x, y - 1, r, Math.PI, 0);
@@ -426,9 +461,10 @@
         ctx.quadraticCurveTo(x0 - w / 2, bottom - 4 + Math.sin(g.anim + i) * 2, x0 - w, bottom);
       }
       ctx.closePath(); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.beginPath(); ctx.ellipse(x - r * 0.45, y - r * 0.45, r * 0.28, r * 0.18, -0.6, 0, Math.PI * 2); ctx.fill();
       drawHat(g, x, y - 1, r);
       if (g.frozen) {
-        ctx.fillStyle = '#1b4f72'; ctx.font = '700 9px ' + FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#3a0ca3'; ctx.font = '700 9px ' + FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ctx.fillText('❄', x, y + 5);
       }
     }
@@ -436,7 +472,7 @@
     var gx = v.x * 2, gy = v.y * 2;
     ctx.fillStyle = '#fff';
     ctx.beginPath(); ctx.arc(x - 4 + gx, y - 3 + gy, 3.4, 0, Math.PI * 2); ctx.arc(x + 4 + gx, y - 3 + gy, 3.4, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = '#2c3e50'; ctx.lineWidth = 1.2;
+    ctx.strokeStyle = '#2a1b6b'; ctx.lineWidth = 1.2;
     ctx.beginPath(); ctx.arc(x - 4 + gx, y - 3 + gy, 3.4, 0, Math.PI * 2); ctx.stroke();
     ctx.beginPath(); ctx.arc(x + 4 + gx, y - 3 + gy, 3.4, 0, Math.PI * 2); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(x - 0.6 + gx, y - 3 + gy); ctx.lineTo(x + 0.6 + gx, y - 3 + gy); ctx.stroke();
@@ -466,28 +502,29 @@
   }
 
   function drawHud() {
-    ctx.fillStyle = '#0b1622'; ctx.fillRect(0, 0, W, HUD);
+    var hg = ctx.createLinearGradient(0, 0, W, 0); hg.addColorStop(0, '#ff3e7f'); hg.addColorStop(0.5, '#7b2ff7'); hg.addColorStop(1, '#00b4d8');
+    ctx.fillStyle = hg; ctx.fillRect(0, 0, W, HUD); ctx.fillStyle = 'rgba(255,255,255,0.18)'; ctx.fillRect(0, 0, W, HUD / 2);
     ctx.textBaseline = 'middle'; ctx.font = '700 13px ' + FONT;
-    ctx.textAlign = 'left'; ctx.fillStyle = '#f4d03f';
+    ctx.textAlign = 'left'; ctx.fillStyle = '#fff3b0';
     ctx.fillText('Omaisuus ' + fmt(score || 0) + ' €', 10, HUD / 2);
-    ctx.fillStyle = '#82e0aa'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center';
     ctx.fillText('Eläketurva ' + fmt(pension || 0) + ' €/kk', W / 2 + 10, HUD / 2);
-    ctx.textAlign = 'right'; ctx.fillStyle = '#d6eaf8';
+    ctx.textAlign = 'right'; ctx.fillStyle = '#ffffff';
     ctx.fillText('Taso ' + (level || 1), W - 64, HUD / 2);
     for (var i = 0; i < (state === 'idle' ? 3 : lives); i++) {
       var x = W - 50 + i * 16, y = HUD / 2 + 2;
-      ctx.fillStyle = '#e67e22'; ctx.beginPath(); ctx.arc(x, y, 6, Math.PI, 0); ctx.fill(); ctx.fillRect(x - 6.5, y - 1, 13, 3);
-      ctx.fillStyle = '#fdebd0'; ctx.beginPath(); ctx.arc(x, y - 7, 2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.arc(x, y, 6, Math.PI, 0); ctx.fill(); ctx.fillRect(x - 6.5, y - 1, 13, 3);
+      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(x, y - 7, 2, 0, Math.PI * 2); ctx.fill();
     }
   }
 
   function banner(title, sub, color) {
     var y = HUD + 13.5 * T;
-    ctx.fillStyle = 'rgba(11,22,34,0.82)'; rr(40, y - 30, W - 80, sub ? 62 : 42, 10); ctx.fill();
+    ctx.fillStyle = 'rgba(58,12,163,0.9)'; rr(40, y - 30, W - 80, sub ? 62 : 42, 12); ctx.fill(); ctx.strokeStyle = '#ffd23f'; ctx.lineWidth = 3; ctx.stroke();
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillStyle = color || '#f4d03f'; ctx.font = '800 22px ' + FONT;
+    ctx.fillStyle = color || '#ffd23f'; ctx.font = '800 22px ' + FONT;
     ctx.fillText(title, W / 2, y - 8);
-    if (sub) { ctx.fillStyle = '#d6eaf8'; ctx.font = '500 13px ' + FONT; ctx.fillText(sub, W / 2, y + 17); }
+    if (sub) { ctx.fillStyle = '#ffffff'; ctx.font = '500 13px ' + FONT; ctx.fillText(sub, W / 2, y + 17); }
   }
 
   function drawToast() {
@@ -497,11 +534,11 @@
     ctx.font = '700 14px ' + FONT;
     var w = Math.max(ctx.measureText(toast.title).width, (ctx.font = '500 11px ' + FONT, ctx.measureText(toast.sub).width)) + 30;
     w = Math.min(W - 20, w);
-    ctx.fillStyle = 'rgba(11,22,34,0.9)'; rr(W / 2 - w / 2, y - 18, w, 38, 8); ctx.fill();
+    ctx.fillStyle = 'rgba(58,12,163,0.92)'; rr(W / 2 - w / 2, y - 18, w, 38, 8); ctx.fill();
     ctx.strokeStyle = toast.color; ctx.lineWidth = 2; ctx.stroke();
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillStyle = toast.color; ctx.font = '700 14px ' + FONT; ctx.fillText(toast.title, W / 2, y - 6);
-    ctx.fillStyle = '#d6eaf8'; ctx.font = '500 11px ' + FONT; ctx.fillText(toast.sub, W / 2, y + 10);
+    ctx.fillStyle = '#ffffff'; ctx.font = '500 11px ' + FONT; ctx.fillText(toast.sub, W / 2, y + 10);
     ctx.globalAlpha = 1;
   }
 
@@ -515,10 +552,10 @@
       placeActors(); ghosts.forEach(drawGhost); drawPlayer();
     }
     drawToast();
-    if (state === 'idle') banner('Eläkejahti', 'Paina Aloita tai välilyöntiä');
+    if (state === 'idle') banner('Pensionman', 'Paina Aloita tai välilyöntiä');
     else if (state === 'ready') banner(level === 1 && score === 0 ? 'Työura alkaa!' : 'Valmiina!', 'Eläkeikä ' + ageText(ageMonths));
-    else if (state === 'clear') banner('Taso läpi!', 'Elinajanodote nousi: eläkeikä +2 kk', '#82e0aa');
-    else if (state === 'over') banner('Työura päättyi', 'Omaisuus ' + fmt(score) + ' €, eläketurva ' + fmt(pension) + ' €/kk', '#f5b7b1');
+    else if (state === 'clear') banner('Taso läpi!', 'Elinajanodote nousi: eläkeikä +2 kk', '#80ffdb');
+    else if (state === 'over') banner('Työura päättyi', 'Omaisuus ' + fmt(score) + ' €, eläketurva ' + fmt(pension) + ' €/kk', '#ff8fab');
   }
 
   function loop(now) {

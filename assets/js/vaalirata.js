@@ -9,7 +9,7 @@
   var W = 560, H = 380;
   var canvas = root.querySelector('canvas.rata-board');
   var ctx = canvas.getContext('2d');
-  var startBtn = root.querySelector('.rata-start');
+  var startBtn = root.querySelector('.rata-start'), soundBtn = root.querySelector('.rata-sound');
   var msgEl = root.querySelector('.rata-msg');
   var timeEl = root.querySelector('.rata-time'), votesEl = root.querySelector('.rata-votes');
   var stageEl = root.querySelector('.rata-stage'), bestEl = root.querySelector('.rata-best');
@@ -69,6 +69,88 @@
       return ((t ^ t >>> 14) >>> 0) / 4294967296;
     };
   }
+  // ---------- sound: engine, horns and fanfares synthesised with WebAudio ----------
+  var AC = null, master = null, soundOn = true, engine = null, lastBeat = 99;
+  try { soundOn = localStorage.getItem('rata-sound') !== '0'; } catch (e) { /* ignore */ }
+  function audio() {
+    if (!AC) {
+      var C = window.AudioContext || window.webkitAudioContext;
+      if (C) { try { AC = new C(); master = AC.createDynamicsCompressor(); master.connect(AC.destination); } catch (e) { AC = null; } }
+    }
+    if (AC && AC.state === 'suspended') AC.resume();
+    return AC;
+  }
+  function tone(freq, dur, type, vol, slideTo, delay) {
+    if (!soundOn) return; var a = audio(); if (!a) return;
+    var o = a.createOscillator(), g = a.createGain(), t0 = a.currentTime + (delay || 0);
+    o.type = type || 'square'; o.frequency.setValueAtTime(freq, t0);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+    g.gain.setValueAtTime(0.0001, a.currentTime); g.gain.setValueAtTime(vol || 0.05, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(master); o.start(t0); o.stop(t0 + dur + 0.02);
+  }
+  function noiseBuf(a, sec) {
+    var n = Math.floor(a.sampleRate * sec), b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0);
+    for (var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    return b;
+  }
+  function noise(dur, vol, cutoff, delay) {
+    if (!soundOn) return; var a = audio(); if (!a) return;
+    var src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(), t0 = a.currentTime + (delay || 0);
+    src.buffer = noiseBuf(a, dur); f.type = 'lowpass'; f.frequency.value = cutoff || 2000;
+    g.gain.setValueAtTime(vol || 0.2, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    src.connect(f); f.connect(g); g.connect(master); src.start(t0);
+  }
+  // the bus engine runs continuously while driving; its pitch follows the speed
+  function engineOn() {
+    if (!soundOn || engine) return; var a = audio(); if (!a) return;
+    var o1 = a.createOscillator(), o2 = a.createOscillator(), f = a.createBiquadFilter(), g = a.createGain();
+    o1.type = 'sawtooth'; o2.type = 'square'; o1.frequency.value = 55; o2.frequency.value = 27.5;
+    f.type = 'lowpass'; f.frequency.value = 500; g.gain.value = 0;
+    o1.connect(f); o2.connect(f); f.connect(g); g.connect(master); o1.start(); o2.start();
+    // gravel rumble when the bus leaves the road
+    var r = a.createBufferSource(), rf = a.createBiquadFilter(), rg = a.createGain();
+    r.buffer = noiseBuf(a, 1); r.loop = true; rf.type = 'lowpass'; rf.frequency.value = 350; rg.gain.value = 0;
+    r.connect(rf); rf.connect(rg); rg.connect(master); r.start();
+    engine = { o1: o1, o2: o2, f: f, g: g, r: r, rg: rg };
+  }
+  function engineOff() {
+    if (!engine) return;
+    try { engine.g.gain.setTargetAtTime(0, AC.currentTime, 0.05); engine.rg.gain.setTargetAtTime(0, AC.currentTime, 0.05);
+      engine.o1.stop(AC.currentTime + 0.3); engine.o2.stop(AC.currentTime + 0.3); engine.r.stop(AC.currentTime + 0.3); } catch (e) { /* ignore */ }
+    engine = null;
+  }
+  function engineUpdate() {
+    if (!engine) return;
+    var pct = speed / MAX_SPEED, now = AC.currentTime, f = 48 + pct * 150 + (keys.gas ? 10 : 0);
+    engine.o1.frequency.setTargetAtTime(f, now, 0.08); engine.o2.frequency.setTargetAtTime(f / 2, now, 0.08);
+    engine.f.frequency.setTargetAtTime(350 + pct * 1400, now, 0.1);
+    engine.g.gain.setTargetAtTime(0.05 + pct * 0.05, now, 0.1);
+    engine.rg.gain.setTargetAtTime(Math.abs(playerX) > 1 && speed > 0 ? 0.25 * Math.min(1, pct * 2) : 0, now, 0.05);
+  }
+  var sfx = {
+    count: function (go) { if (go) { tone(880, 0.5, 'square', 0.06); tone(1320, 0.5, 'triangle', 0.04); } else tone(440, 0.18, 'square', 0.06); },
+    ballot: function () { tone(988, 0.08, 'square', 0.04); tone(1319, 0.16, 'square', 0.04, null, 0.07); tone(2637, 0.12, 'sine', 0.02, null, 0.07); },
+    hit: function () { noise(0.35, 0.6, 1400); tone(160, 0.3, 'sine', 0.3, 50); tone(520, 0.35, 'sawtooth', 0.04, 180, 0.05); },
+    horn: function () { noise(0.15, 0.4, 600); tone(392, 0.32, 'square', 0.045, null, 0.05); tone(494, 0.32, 'square', 0.045, null, 0.05); },
+    stage: function () { [523, 659, 784, 1047].forEach(function (f, i) { tone(f, i === 3 ? 0.35 : 0.12, 'square', 0.04, null, i * 0.1); tone(f / 2, 0.12, 'triangle', 0.04, null, i * 0.1); }); },
+    tick: function () { tone(1760, 0.05, 'square', 0.035); },
+    elected: function () {
+      [523, 523, 523, 659, 784, 659, 784, 1047].forEach(function (f, i) {
+        var d = [0, 0.12, 0.24, 0.36, 0.6, 0.84, 0.96, 1.2][i], l = i === 7 ? 0.9 : 0.14;
+        tone(f, l, 'square', 0.045, null, d); tone(f / 2, l, 'triangle', 0.05, null, d);
+      });
+      for (var i = 0; i < 6; i++) noise(0.4, 0.08, 6000, 1.3 + i * 0.12); // applause
+    },
+    reserve: function () { tone(523, 0.2, 'triangle', 0.05); tone(587, 0.2, 'triangle', 0.05, null, 0.22); tone(523, 0.5, 'triangle', 0.05, null, 0.44); },
+    late: function () { [[311, 0.3], [294, 0.3], [277, 0.3], [262, 0.9]].forEach(function (n, i) { tone(n[0], n[1], 'sawtooth', 0.05, i === 3 ? 200 : n[0] * 0.97, i * 0.32); }); },
+    pause: function () { tone(784, 0.08, 'triangle', 0.05); tone(523, 0.1, 'triangle', 0.05, null, 0.08); }
+  };
+  function setSound(on) {
+    soundOn = on; try { localStorage.setItem('rata-sound', on ? '1' : '0'); } catch (e) { /* ignore */ }
+    if (!on) engineOff(); else if (state === 'run' || state === 'count') engineOn();
+    if (soundBtn) { soundBtn.textContent = on ? '🔊 Ääni' : '🔇 Ääni'; soundBtn.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+  }
+
   function lerp(a, b, p) { return a + (b - a) * p; }
   function easeIn(a, b, p) { return a + (b - a) * p * p; }
   function easeInOut(a, b, p) { return a + (b - a) * (-Math.cos(p * Math.PI) / 2 + 0.5); }
@@ -168,7 +250,7 @@
   }
 
   function start() {
-    reset(); state = 'count'; countdown = 3;
+    reset(); state = 'count'; countdown = 3; lastBeat = 99; engineOn();
     say('Kampanja alkaa. Väistä esteitä ja kerää ääniä.');
     last = performance.now();
     requestAnimationFrame(loop);
@@ -178,12 +260,12 @@
   function showToast(title, sub, color) { toast = { title: title, sub: sub, color: color || '#f2b134', t: 2.4 }; say(title + ': ' + sub); }
 
   function togglePause() {
-    if (state === 'run') { state = 'pause'; startBtn.textContent = 'Jatka'; say('Tauko. Kampanja odottaa.'); draw(); }
-    else if (state === 'pause') { state = 'run'; startBtn.textContent = 'Tauko'; last = performance.now(); requestAnimationFrame(loop); }
+    if (state === 'run') { state = 'pause'; engineOff(); sfx.pause(); startBtn.textContent = 'Jatka'; say('Tauko. Kampanja odottaa.'); draw(); }
+    else if (state === 'pause') { state = 'run'; engineOn(); startBtn.textContent = 'Tauko'; last = performance.now(); requestAnimationFrame(loop); }
   }
 
   function finish(kind) {
-    state = 'over';
+    state = 'over'; engineOff();
     if (kind === 'finish') {
       votes += Math.round(timeLeft * 20);
       result = votes >= threshold
@@ -192,6 +274,7 @@
     } else {
       result = { title: 'Vaalit menivät jo', sub: 'Jäit etapille ' + STAGES[stage].name + '. Ääniä ' + fmt(votes) + '.' };
     }
+    if (kind !== 'finish') sfx.late(); else if (votes >= threshold) sfx.elected(); else sfx.reserve();
     if (votes > best) { best = votes; try { localStorage.setItem('rata-best', String(best)); } catch (e) {} }
     startBtn.textContent = 'Uusi kampanja';
     say(result.title + ' ' + result.sub);
@@ -220,9 +303,9 @@
     for (var i = i0; i <= i1 && i < segments.length; i++) {
       segments[i].sprites.forEach(function (s) {
         if (s.hit) return;
-        if (s.kind === 'ballot' && Math.abs(playerX - s.offset) < 0.2) { s.hit = true; votes += BALLOT_VOTES; }
+        if (s.kind === 'ballot' && Math.abs(playerX - s.offset) < 0.2) { s.hit = true; votes += BALLOT_VOTES; sfx.ballot(); }
         else if (s.kind === 'obs' && invuln <= 0 && Math.abs(playerX - s.offset) < s.w / 2 / ROAD_W * 0.85 + PLAYER_HALF) {
-          s.hit = true; speed *= 0.4; votes = Math.max(0, votes - HIT_VOTES); shake = 0.35; invuln = 0.5;
+          s.hit = true; sfx.hit(); speed *= 0.4; votes = Math.max(0, votes - HIT_VOTES); shake = 0.35; invuln = 0.5;
           showToast(s.o.name, s.o.line + ' −' + HIT_VOTES + ' ääntä', s.o.color);
         }
       });
@@ -234,7 +317,7 @@
       if (c.z > finishZ - SEG * 10) c.z = finishZ - SEG * 10;
       var gap = c.z - z;
       if (gap > -SEG * 0.6 && gap < SEG * 0.6 && Math.abs(playerX - c.offset) < 0.14 + PLAYER_HALF && speed > c.speed && c.cool <= 0) {
-        speed = c.speed * 0.6; position = c.z - PLAYER_Z - SEG * 0.6; c.cool = 1; shake = 0.25;
+        speed = c.speed * 0.6; position = c.z - PLAYER_Z - SEG * 0.6; c.cool = 1; shake = 0.25; sfx.horn();
         votes = Math.max(0, votes - CAR_VOTES);
         showToast('Kilpaileva ehdokas', 'Kiilasi eteen vaalikojulla. −' + CAR_VOTES + ' ääntä', c.color);
       }
@@ -243,10 +326,13 @@
     // stages, time, finish
     var si = findSeg(position + PLAYER_Z).stage;
     if (position + PLAYER_Z < finishZ && si > stage) {
-      stage = si; timeLeft += STAGES[si].bonus;
+      stage = si; timeLeft += STAGES[si].bonus; sfx.stage();
       showToast('Etappi ' + (si + 1) + ': ' + STAGES[si].name, '+' + STAGES[si].bonus + ' s kampanja-aikaa', '#5fd3c6');
     }
+    var before = Math.ceil(timeLeft);
     timeLeft -= dt;
+    if (timeLeft <= 5 && timeLeft > 0 && Math.ceil(timeLeft) < before) sfx.tick();
+    engineUpdate();
     if (position + PLAYER_Z >= finishZ) { finish('finish'); return; }
     if (timeLeft <= 0) { timeLeft = 0; finish('time'); }
   }
@@ -605,6 +691,8 @@
     var dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt;
     if (state === 'count') {
       countdown -= dt;
+      var beat = Math.ceil(countdown);
+      if (beat < lastBeat) { lastBeat = beat; if (beat >= 1) sfx.count(false); else if (beat === 0) sfx.count(true); }
       if (countdown <= -0.4) { state = 'run'; startBtn.textContent = 'Tauko'; }
     } else update(dt);
     if (state === 'over') return;
@@ -633,6 +721,9 @@
     ArrowUp: 'gas', w: 'gas', W: 'gas', ArrowDown: 'brake', s: 'brake', S: 'brake'
   };
   document.addEventListener('keydown', function (e) {
+    if ((e.key === 'm' || e.key === 'M') && !(e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA'))) {
+      setSound(!soundOn); if (state === 'run' || state === 'pause' || state === 'count') e.preventDefault(); return;
+    }
     if (state !== 'run' && state !== 'pause' && state !== 'count') return;
     if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') { togglePause(); e.preventDefault(); return; }
     var k = KEYMAP[e.key]; if (!k) return;
@@ -648,7 +739,9 @@
     b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
   });
 
+  if (soundBtn) soundBtn.addEventListener('click', function () { setSound(!soundOn); soundBtn.blur(); if (soundOn) sfx.ballot(); });
   startBtn.addEventListener('click', function () {
+    audio();
     if (state === 'run' || state === 'pause') togglePause(); else if (state !== 'count') start();
     startBtn.blur(); canvas.focus({ preventScroll: true });
   });
@@ -666,7 +759,7 @@
       set: function (o) { if ('time' in o) timeLeft = o.time; if ('votes' in o) votes = o.votes; if ('x' in o) playerX = o.x; if ('speed' in o) speed = o.speed; if ('state' in o) state = o.state; },
       keys: keys,
       step: function (sec) { var n = Math.round(sec * 60); for (var i = 0; i < n && state === 'run'; i++) { t += 1 / 60; update(1 / 60); } draw(); },
-      draw: function () { draw(); },
+      draw: function () { draw(); }, sfx: sfx, sound: function () { return { on: soundOn, ctx: AC && AC.state, engine: !!engine }; },
       canvas: canvas,
       seg: function (i) { return segments[i]; },
       carsAhead: function () {
@@ -689,6 +782,8 @@
   }
 
   reset(); state = 'idle';
+  // silence the engine when the tab is hidden
+  document.addEventListener('visibilitychange', function () { if (document.hidden && state === 'run') togglePause(); });
   window.addEventListener('resize', resize);
-  resize(); hud();
+  setSound(soundOn); resize(); hud();
 })();

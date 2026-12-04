@@ -22,6 +22,7 @@ Eläkekeskustelu käydään yleensä lehtien mielipidesivuilla ja työryhmissä.
   </div>
   <div class="vmi-side">
     <button type="button" class="fipo-btn fipo-start pfight-start">Aloita</button>
+    <button type="button" class="fipo-btn pfight-sound" aria-label="Ääni päälle tai pois" aria-pressed="true">🔊 Ääni</button>
     <table class="vmi-table vmi-stats">
       <tbody>
         <tr><th scope="row">Puoli</th><td class="pfight-side">–</td></tr>
@@ -42,7 +43,7 @@ Eläkekeskustelu käydään yleensä lehtien mielipidesivuilla ja työryhmissä.
       <button type="button" class="fipo-btn pfight-special" data-hold="special" aria-label="Erikoisliike">Erikois</button>
       <button type="button" class="fipo-btn pfight-super" data-hold="super" aria-label="Superliike">Super</button>
     </div>
-    <p class="vmi-keys">Valintaruudussa nuolet vaihtavat, ja Enter tai A vahvistaa. Ottelussa nuolet liikkuvat, ↑ hyppää ja ↓ kyykistää. A lyö, S potkaisee, D tekee erikoisliikkeen ja F superliikkeen, kun indeksimittari on täynnä. Torju pitämällä poispäin vastustajasta. P pitää tauon.</p>
+    <p class="vmi-keys">Valintaruudussa nuolet vaihtavat, ja Enter tai A vahvistaa. Ottelussa nuolet liikkuvat, ↑ hyppää ja ↓ kyykistää. A lyö, S potkaisee, D tekee erikoisliikkeen ja F superliikkeen, kun indeksimittari on täynnä. Torju pitämällä poispäin vastustajasta. P pitää tauon ja M vaihtaa äänen.</p>
   </div>
 </div>
 

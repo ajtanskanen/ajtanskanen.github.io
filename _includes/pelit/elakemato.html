@@ -1,0 +1,44 @@
+<div id="elakemato" class="vmi-game mato-game" markdown="0">
+  <div class="vmi-board-wrap mato-board-wrap">
+    <canvas class="vmi-board mato-board" tabindex="0" aria-label="Pelinäkymä: värikäs mato syö eläke-etuuksia ja kasvaa kohti julkisen talouden kantokyvyn rajaa"></canvas>
+    <p class="vmi-msg mato-msg" role="status"></p>
+  </div>
+  <div class="vmi-side">
+    <button type="button" class="fipo-btn fipo-start mato-start">Aloita</button>
+    <button type="button" class="fipo-btn mato-sound" aria-label="Ääni päälle tai pois" aria-pressed="true">🔊 Ääni</button>
+    <table class="vmi-table vmi-stats">
+      <tbody>
+        <tr><th scope="row">Eläkemenot</th><td class="mato-cost">–</td></tr>
+        <tr><th scope="row">Madon pituus</th><td class="mato-len">–</td></tr>
+        <tr><th scope="row">Suurin koko</th><td class="mato-max">–</td></tr>
+        <tr><th scope="row">Kantokyky</th><td class="mato-cap">–</td></tr>
+        <tr><th scope="row">Ennätys</th><td class="mato-best">–</td></tr>
+      </tbody>
+    </table>
+    <div class="vmi-pad">
+      <button type="button" class="fipo-btn" data-dir="up" aria-label="Ylös">↑</button>
+      <button type="button" class="fipo-btn" data-dir="left" aria-label="Vasemmalle">←</button>
+      <button type="button" class="fipo-btn" data-dir="down" aria-label="Alas">↓</button>
+      <button type="button" class="fipo-btn" data-dir="right" aria-label="Oikealle">→</button>
+    </div>
+    <table class="vmi-table vmi-legend">
+      <caption>Ruokalista</caption>
+      <thead><tr><th scope="col">Etuus</th><th scope="col">Mato</th></tr></thead>
+      <tbody>
+        <tr><td><span class="vmi-swatch" style="background:#ff6b6b"></span>Kansaneläke</td><td>+1</td></tr>
+        <tr><td><span class="vmi-swatch" style="background:#ff922b"></span>Takuueläke</td><td>+1</td></tr>
+        <tr><td><span class="vmi-swatch" style="background:#fcc419"></span>Indeksikorotus</td><td>+2</td></tr>
+        <tr><td><span class="vmi-swatch" style="background:#51cf66"></span>Leskeneläke</td><td>+1</td></tr>
+        <tr><td><span class="vmi-swatch" style="background:#339af0"></span>Hoitotuki</td><td>+1</td></tr>
+        <tr><td><span class="vmi-swatch" style="background:#845ef7"></span>Asumistuki</td><td>+1</td></tr>
+        <tr><td><span class="vmi-swatch" style="background:#f06595"></span>Työeläke</td><td>+2</td></tr>
+        <tr><td><span class="vmi-swatch" style="background:#12b886"></span>Talouskasvu</td><td>kantokyky +4</td></tr>
+        <tr><td><span class="vmi-swatch" style="background:#1c7ed6"></span>Työllisyys</td><td>kantokyky +6</td></tr>
+        <tr><td><span class="vmi-swatch" style="background:#495057"></span>Eläkeuudistus</td><td>häntä −3</td></tr>
+      </tbody>
+    </table>
+    <p class="vmi-keys">Nuolinäppäimet tai WASD ohjaavat, P pysäyttää ja M vaihtaa äänen. Kosketusnäytöllä voi pyyhkäistä pelikentällä.</p>
+  </div>
+</div>
+
+<script src="/assets/js/elakemato.js" defer></script>

@@ -1,9 +1,11 @@
 ---
-title: 'Eläke-Pacman: nuori sukupolvi sokkelossa'
+title: 'Pensionman: nuori sukupolvi sokkelossa'
 date: 2026-12-03
-permalink: /posts/2026/12/elakejahti/
-image: /images/elakejahti/kansi.jpg
-largeimage: /images/elakejahti/kansi.jpg
+permalink: /posts/2026/12/pensionman/
+redirect_from:
+  - /posts/2026/12/elakejahti/
+image: /images/pensionman/kansi.jpg
+largeimage: /images/pensionman/kansi.jpg
 summary: 'Blogi | Nuoren ikäluokan edustaja kerää sokkelosta omaisuutta ja eläketurvaa, ja suurten ikäluokkien haamut jahtaavat häntä. Eläkeuudistukset jäädyttävät haamut hetkeksi, ja jäätyneet haamut lähtevät talveksi Fuengirolaan. Joka tasolla eläkeikä nousee kahdella kuukaudella.'
 tags:
   - peli
@@ -13,11 +15,11 @@ tags:
 
 Nuoren ihmisen talous on kuin sokkelo. Pitäisi säästää asuntoon, maksaa opintolaina ja kerryttää eläkettä, ja samalla käytävillä liikkuu sukupolvi, joka ehti ensin. Tässä pelissä nuoren ikäluokan edustaja kerää sokkelosta kolikoita. Jokainen kolikko kasvattaa omaisuutta ja vähän myös eläketurvaa.
 
-Sokkelossa liikkuu neljä suurten ikäluokkien haamua. Ne eivät ole pahoja, ne vain sattuvat olemaan joka paikassa. Punaiset §-leimat ovat eläkeuudistuksia. Kun nuori nappaa sellaisen, haamut jäätyvät hetkeksi, ja jäätyneen haamun voi lähettää talveksi Fuengirolaan.
+Sokkelossa liikkuu neljä suurten ikäluokkien haamua. Ne eivät ole pahoja, ne vain sattuvat olemaan joka paikassa. Vaaleanpunaiset §-leimat ovat eläkeuudistuksia. Kun nuori nappaa sellaisen, haamut jäätyvät hetkeksi, ja jäätyneen haamun voi lähettää talveksi Fuengirolaan.
 
-**[Pelaa koko ruudulla →](/pelit/elakejahti/)**
+**[Pelaa koko ruudulla →](/pelit/pensionman/)**
 
-{% include pelit/elakejahti.html %}
+{% include pelit/pensionman.html %}
 
 ## Mitä sokkelossa on
 
@@ -53,4 +55,4 @@ Suuret ikäluokat eivät ole haamuja. He maksoivat aikanaan omien vanhempiensa e
 
 </div>
 
-*Peli on tehty huumorimielessä. Se on oma pelinsä sokkelojahtien perinteessä, eikä se kopioi mitään olemassa olevaa peliä. Haamut ja nuori ovat keksittyjä hahmoja, eikä kukaan heistä ole oikea ihminen.*
+*Peli on tehty huumorimielessä. Se on oma pelinsä sokkelojahtien perinteessä, eikä se kopioi mitään olemassa olevaa peliä. Haamut ja nuori ovat keksittyjä hahmoja, eikä kukaan heistä ole oikea ihminen. Peli tunnettiin aiemmin nimellä Eläkejahti.*
