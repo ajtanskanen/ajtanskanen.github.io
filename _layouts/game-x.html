@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fi" class="peli-x-page">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>{{ page.title }} – peli</title>
+<link rel="canonical" href="{{ site.url }}{{ page.post }}">
+<meta name="description" content="{{ page.description }}">
+<!-- X player card: the game plays inside the feed where X shows player cards -->
+<meta name="twitter:card" content="player">
+<meta name="twitter:site" content="@{{ site.twitter }}">
+<meta name="twitter:title" content="{{ page.title }}">
+<meta name="twitter:description" content="{{ page.description }}">
+<meta name="twitter:image" content="{{ site.url }}{{ page.image }}">
+<meta name="twitter:image:alt" content="{{ page.image_alt | default: page.title }}">
+<meta name="twitter:player" content="{{ site.url }}{{ page.url }}">
+{% if page.orient == 'portrait' %}<meta name="twitter:player:width" content="360">
+<meta name="twitter:player:height" content="640">{% else %}<meta name="twitter:player:width" content="640">
+<meta name="twitter:player:height" content="400">{% endif %}
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ page.title }}">
+<meta property="og:description" content="{{ page.description }} Peli toimii suoraan selaimessa.">
+<meta property="og:image" content="{{ site.url }}{{ page.image }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<link rel="stylesheet" href="{{ '/assets/built/screen.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/built/screen.edited.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/custom.css' | relative_url }}">
+<style>
+  html, body { margin: 0; height: 100%; background: #0f1d2b; overflow: hidden; overscroll-behavior: none; }
+</style>
+<script>
+  // pelit-mobiili.js opens the game straight into its full-window view on every device
+  window.peliX = { post: '{{ site.url }}{{ page.post }}' };
+  window.gameMaxScale = 8;
+</script>
+</head>
+<body>
+<div class="post-full-content">
+{% include {{ page.game }} %}
+</div>
+<script src="{{ '/assets/js/pelit-mobiili.js' | relative_url }}"></script>
+</body>
+</html>
