@@ -15,8 +15,6 @@ Jossain vanhan linnan perällä on arkku, johon nuoren ihmisen eläke on tallete
 
 Nuoren aseena on **väriläiskäase**. Kun maalikuula osuu, zombi istahtaa maalin peittämänä odottamaan kuivumista, ja sillä välin voi livahtaa ohi. Kuivuttuaan zombi nousee ja jatkaa laahustamista, koska zombit eivät koskaan jää eläkkeelle. Maalatun zombin taskuista voi löytää lisää kuulia tai rahaa.
 
-**[Pelaa koko ruudulla →](/pelit/elakelinna/)**
-
 {% include pelit/elakelinna.html %}
 
 ## Linna

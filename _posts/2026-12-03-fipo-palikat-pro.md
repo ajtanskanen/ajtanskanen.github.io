@@ -20,8 +20,6 @@ Tavoite on sama kuin ennenkin: 11 miljardia euroa sopeutusta.
 
 Kun peli kaatuu, voit säätää toisen säännöistä pois. Jos säädät, peli helpottuu. Jos pidät säännöt, se pysyy yhtä mahdottomana. Kun molemmat säännöt on säädetty pois, sopeutus on helppoa. Jos sekin epäonnistuu, poistettavaa ei enää ole.
 
-**[Pelaa koko ruudulla →](/pelit/fipo-palikat-pro/)**
-
 {% include pelit/fipo-palikat-pro.html %}
 
 ## Mitä säätäminen tekee

@@ -196,9 +196,12 @@
 .peli-fullgame .vmi-pad, .peli-fullgame .fipo-pad, .peli-fullgame .vmi-side button, .peli-fullgame .fipo-side button,
 .peli-fullgame .vmi-side select, .peli-fullgame .vmi-side label, .peli-fullgame .vmi-keys, .peli-fullgame .fipo-keys { display: none !important; }
 .peli-fullgame .vmi-board-wrap, .peli-fullgame .fipo-board-wrap { position: relative; }
-.peli-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 4; display: flex; flex-direction: column; align-items: center; gap: 4px;
-  padding: 16px 26px; border: 0; border-radius: 16px; background: rgba(230, 73, 128, 0.94); color: #fff; box-shadow: 0 8px 24px rgba(0,0,0,0.35);
-  font: 800 1.8rem/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; cursor: pointer; white-space: nowrap; }
+.peli-play { position: absolute; inset: 0; z-index: 4; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 8px;
+  background: rgba(15, 29, 43, 0.18); cursor: pointer; }
+.peli-play:hover { background: rgba(15, 29, 43, 0.06); }
+.peli-play-pill { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 26px; border-radius: 16px; background: rgba(230, 73, 128, 0.94); color: #fff;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.35); font: 800 1.8rem/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; white-space: nowrap; transition: transform 0.15s; }
+.peli-play:hover .peli-play-pill { transform: scale(1.05); }
 .peli-play-icon { font-size: 3rem; line-height: 1; }
 .peli-play small { font-size: 1.2rem; font-weight: 600; opacity: 0.9; }
 .peli-tools, .peli-hint, .peli-rotate { display: none; }
@@ -239,4 +242,13 @@ html .peli-vaaka[data-orient="portrait"] .vmi-board-wrap, html .peli-vaaka[data-
 .peli-vaaka[data-orient="portrait"] .peli-tools button, .peli-vaaka[data-orient="portrait"] .peli-tools select { width: auto; min-width: 44px; padding: 4px 10px; }
 .peli-vaaka[data-orient="portrait"] .peli-tools .peli-start { font-size: 1.3rem; }
 .peli-vaaka[data-orient="portrait"] .peli-tools .peli-exit { margin-right: auto; }
-.peli-touch .gfull-fs { display: none; } /* the play button on the board opens full screen instead */
+.gfull-fs { display: none !important; } /* the play button on the board opens full screen instead */
+/* desktop full screen: the score panel stays beside the board */
+html.peli-mouse .peli-vaaka .vmi-board-wrap, html.peli-mouse .peli-vaaka .fipo-board-wrap { right: 330px; }
+html.peli-mouse .peli-vaaka[data-orient="portrait"] .vmi-board-wrap, html.peli-mouse .peli-vaaka[data-orient="portrait"] .fipo-board-wrap { top: 10px; right: 330px; }
+.peli-mouse .peli-vaaka .vmi-side, .peli-mouse .peli-vaaka .fipo-side { display: block !important; position: absolute; right: 64px; top: 50%; transform: translateY(-50%);
+  width: 250px !important; max-height: calc(100% - 24px); overflow: auto; margin: 0; padding: 14px 16px; border-radius: 12px; background: #fff; }
+.peli-mouse .peli-vaaka[data-orient="portrait"] .peli-tools { flex-direction: column; width: 44px; left: auto; }
+.peli-mouse .peli-vaaka[data-orient="portrait"] .peli-tools button { width: 44px; padding: 4px 0; }
+.peli-mouse .peli-vaaka[data-orient="portrait"] .peli-tools .peli-exit { margin-right: 0; }
+.peli-host { position: static; margin: 0; padding: 0; max-width: none; background: none; }

@@ -15,8 +15,6 @@ Eduskuntavaalit pidetään huhtikuussa 2027. Ehdokkaalle matka eduskuntaan on ki
 
 Tässä pelissä ajat ehdokkaan vaalibussia kotikunnan torilta Eduskuntatalolle. Matkalla on viisi etappia. Jokaisesta etapista saa lisää kampanja-aikaa, ja tieltä kerätään ääniä. Esteisiin törmääminen hidastaa ja maksaa ääniä. Jos ehdit maaliin ja ääniä on yli läpimenorajan, pääset eduskuntaan.
 
-**[Pelaa koko ruudulla →](/pelit/vaalirata/)**
-
 {% include pelit/vaalirata.html %}
 
 ## Etapit

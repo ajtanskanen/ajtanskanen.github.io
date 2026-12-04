@@ -15,8 +15,6 @@ Suomessa on odotettu tuottavuusloikkaa ainakin kolme vaalikautta. Sitä on lupai
 
 Pelaat veronmaksajaa, joka matkaa salkku kädessä kohti eduskuntaa. Matkalla kerätään verotuloja, väistellään puolueita ja hypätään julkisen talouden aukkojen yli.
 
-**[Pelaa koko ruudulla →](/pelit/tuottavuusloikka/)**
-
 <div id="tuottavuusloikka" class="vmi-game loikka-game" markdown="0">
   <div class="vmi-board-wrap loikka-board-wrap">
     <canvas class="vmi-board loikka-board" tabindex="0" aria-label="Pelinäkymä: veronmaksaja hyppii kohti eduskuntaa"></canvas>

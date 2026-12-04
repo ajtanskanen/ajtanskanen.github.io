@@ -15,8 +15,6 @@ Suomalaisessa työmarkkinapolitiikassa on aina ollut kaksi puolta, ja ne ovat yl
 
 Puoli valitaan pelin alussa suoraan peliruudulta: palkansaajat, työnantajat tai kaksinpeli samalla koneella. Palkansaajat ovat vasemmalla ja työnantajat oikealla. Välissä on kukkula, jonka yli ei ammuta suoraan. Pelaaja säätää tykin kulman ja voiman, valitsee aseen ja laukaisee. Suhdanne puhaltaa joka vuorolla eri suuntaan, joten sama tähtäys ei toimi kahta kertaa.
 
-**[Pelaa koko ruudulla →](/pelit/tupo-tykit/)**
-
 {% include pelit/tupo-tykit.html %}
 
 ## Aseet

@@ -17,8 +17,6 @@ Nuoren ihmisen talous on kuin sokkelo. Pitäisi säästää asuntoon, maksaa opi
 
 Sokkelossa liikkuu neljä suurten ikäluokkien haamua. Ne eivät ole pahoja, ne vain sattuvat olemaan joka paikassa. Vaaleanpunaiset §-leimat ovat eläkeuudistuksia. Kun nuori nappaa sellaisen, haamut jäätyvät hetkeksi, ja jäätyneen haamun voi lähettää talveksi Fuengirolaan.
 
-**[Pelaa koko ruudulla →](/pelit/pensionman/)**
-
 {% include pelit/pensionman.html %}
 
 ## Mitä sokkelossa on

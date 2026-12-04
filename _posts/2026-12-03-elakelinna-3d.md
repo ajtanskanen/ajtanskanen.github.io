@@ -15,8 +15,6 @@ tags:
 
 Peli on piirretty säteenheittotekniikalla. Se on sama vanha temppu, jolla 1990-luvun alun 3D-pelit saivat tavallisen tietokoneen näyttämään käytäviä: jokaista kuvan pystyriviä kohti lähetetään säde, ja seinä piirretään sitä korkeammaksi, mitä lähempänä se on. Grafiikka on tehty itse, ja jokaisella huoneella on omat seinänsä. Kirjastossa on kirjahyllyt, kassaholvissa teräslevyt ja aarrekammiossa kultatiilet.
 
-**[Pelaa koko ruudulla →](/pelit/elakelinna-3d/)**
-
 {% include pelit/elakelinna-3d.html %}
 
 ## Mitä on uutta

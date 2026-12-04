@@ -17,8 +17,6 @@ Eläkkeisiin kohdistuu uhkia riveittäin. Ensin tulee taitettu indeksi, sitten e
 
 Puolustajalla on yksi työeläketykki ja suojamuuri, joka on rakennettu kirjaimista T, E, L ja A. Tykki ampuu vain yhden laukauksen kerrallaan, joten jokaisen laukauksen pitää osua. Kirjaimet murenevat jokaisesta osumasta, myös omista laukauksista, eivätkä ne korjaannu itsestään. Ennen pitkää muurissa lukee jotain aivan muuta.
 
-**[Pelaa koko ruudulla →](/pelit/pension-invaders/)**
-
 {% include pelit/pension-invaders.html %}
 
 ## Uhat

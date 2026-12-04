@@ -15,8 +15,6 @@ Suomen julkista taloutta pitäisi sopeuttaa miljardeilla. Sopeuttaminen on palap
 
 Pelin kulku on tuttua Tetris-pelist: Täytä palikoilla vaakarivejä. Jokainen täysi rivi antaa 100 miljoonaa euroa sopeutusta julkiselle taloudelle, ja usean rivin kerralla tyhjentämisestä saa Brysselistä lisäbonusta. Jokainen sopeutettu miljardi vaikeuttaa urakkaa, ja tavoite on FIPO-ryhmän haarukan maksimi 11 miljardia. Alussa palikat ovat pieniä ja tuttuja, kuten menokehys ja kehysriihi. Myöhemmin mukaan tulevat kontrollitili, velkakestävyysanalyysi ja lopulta yleinen poikkeuslauseke, jonka keskellä on reikä. Onnea sopeutukseen!
 
-**[Pelaa koko ruudulla →](/pelit/fipo-palikat/)**
-
 {% include pelit/fipo-palikat.html %}
 
 Napauta Aloita-nappulaa, niin sopeutus pääsee käyntiin.

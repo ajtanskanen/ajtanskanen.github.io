@@ -1,18 +1,18 @@
-/* Shared touch-screen layer for the blog games.
+/* Shared full-screen layer for the blog games.
  *
- * On a phone the games are played only in full screen: the board shows a play button, and
- * tapping it turns the game into a full-screen view in landscape, or in portrait for the
+ * In a blog post the board is only a preview: clicking or tapping it opens the game in full
+ * screen, on the desktop as on a phone. On a phone the view is landscape, or portrait for the
  * falling-block and invader games. There are no on-screen pads: touches and swipes are translated
- * into the games' own hidden pad buttons, so the games keep their logic.
+ * into the games' own hidden pad buttons, so the games keep their logic. On the desktop the
+ * keyboard works as before and the score panel stays beside the board.
  * Games only read window.gameViewportHeight / window.gameMaxScale and listen to resize; Tien yli
  * also listens to the 'peli-vaaka' event to turn its world a quarter turn. */
 (function () {
   'use strict';
   // Phones and tablets; a laptop with a touch screen keeps the desktop layout
   var touch = window.matchMedia('(pointer: coarse)').matches || (navigator.maxTouchPoints > 0 && Math.min(screen.width, screen.height) < 820);
-  // X share pages (layout game-x) open every game straight into its full-window view, on any device
+  // X share pages (layout game-x) open every game straight into its full-window view
   var X = !!window.peliX;
-  if (!touch && !X) return;
   var root = document.querySelector('.vmi-game, .fipo-game');
   if (!root || root.hasAttribute('data-embed')) return;
 
@@ -74,13 +74,14 @@
   function setupFull() {
     root.classList.add('peli-fullgame');
     root.setAttribute('data-orient', cfg.orient);
-    var on = false, savedScale, holder = null;
+    var on = false, savedScale, holder = null, host = null;
 
     // play button over the board
     var play = document.createElement('button');
     play.type = 'button'; play.className = 'peli-play';
-    play.innerHTML = '<span class="peli-play-icon">▶</span><span>Pelaa koko ruudulla</span>' +
-      '<small>' + (cfg.orient === 'landscape' ? 'Käännä puhelin vaaka-asentoon' : 'Pidä puhelin pystyssä') + '</small>';
+    play.setAttribute('aria-label', 'Pelaa koko ruudulla');
+    play.innerHTML = '<span class="peli-play-pill"><span class="peli-play-icon">▶</span><span>Pelaa koko ruudulla</span>' +
+      (touch ? '<small>' + (cfg.orient === 'landscape' ? 'Käännä puhelin vaaka-asentoon' : 'Pidä puhelin pystyssä') + '</small>' : '') + '</span>';
     wrap.appendChild(play);
     play.addEventListener('click', enter);
 
@@ -112,7 +113,11 @@
     }
     root.appendChild(tools);
 
-    var hint = document.createElement('div'); hint.className = 'peli-hint'; hint.textContent = cfg.hint; root.appendChild(hint);
+    // on the desktop the hint is the game's own keyboard help
+    var keysEl = root.querySelector('.vmi-keys, .fipo-keys');
+    var hint = document.createElement('div'); hint.className = 'peli-hint';
+    hint.textContent = touch ? cfg.hint : (keysEl ? keysEl.textContent.replace(/\s*Kosketus[^.]*\.?/g, '').trim() + ' Esc palaa blogiin.' : 'Esc palaa blogiin.');
+    root.appendChild(hint);
     var rotate = document.createElement('div'); rotate.className = 'peli-rotate';
     rotate.innerHTML = '<span>📱↻</span>' + (cfg.orient === 'landscape' ? 'Käännä puhelin vaaka-asentoon' : 'Käännä puhelin pystyasentoon');
     root.appendChild(rotate);
@@ -128,14 +133,18 @@
       on = true;
       // lift the game out of the page so that no header or stacking context can cover it
       if (!holder) { holder = document.createComment('peli'); }
-      root.parentNode.insertBefore(holder, root); document.body.appendChild(root);
+      root.parentNode.insertBefore(holder, root);
+      // keep the post's content styles (tables in the score panel) in the new place
+      if (!host) { host = document.createElement('div'); host.className = 'post-full-content peli-host'; document.body.appendChild(host); }
+      host.appendChild(root);
       root.classList.add('peli-vaaka'); html.classList.add('peli-vaaka-on');
       savedScale = window.gameMaxScale; window.gameMaxScale = 8;
       if (!X) goFull();
       emit(true);
       setTimeout(relayout, 60); setTimeout(relayout, 400);
-      if (touch) { hint.classList.add('show'); clearTimeout(hintT); hintT = setTimeout(function () { hint.classList.remove('show'); }, 4500); }
+      if (touch || !X) { hint.classList.add('show'); clearTimeout(hintT); hintT = setTimeout(function () { hint.classList.remove('show'); }, 4500); }
       if (!X && start && !cfg.noAutoStart) setTimeout(function () { start.click(); canvas.focus({ preventScroll: true }); }, 120);
+      else setTimeout(function () { canvas.focus({ preventScroll: true }); }, 120);
     }
     function goFull() {
       var req = root.requestFullscreen || root.webkitRequestFullscreen;
@@ -169,6 +178,10 @@
     function emit(state) { root.dispatchEvent(new CustomEvent('peli-vaaka', { detail: { on: state } })); }
     function fsChange() { if (on && !X && !(document.fullscreenElement || document.webkitFullscreenElement)) exit(); else relayout(); }
     document.addEventListener('fullscreenchange', fsChange);
+    // when the browser refused real full screen, Esc still closes the full-window view
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && on && !X && !(document.fullscreenElement || document.webkitFullscreenElement)) { e.preventDefault(); exit(); }
+    });
     document.addEventListener('webkitfullscreenchange', fsChange);
 
     // ---- gestures: translated into the game's own pad buttons ----

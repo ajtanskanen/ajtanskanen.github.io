@@ -13,8 +13,6 @@ tags:
 
 Eläkekeskustelu käydään yleensä lehtien mielipidesivuilla ja työryhmissä. Tällä kertaa se käydään kehässä. Pension Fighter: the clash of generations on kahden ottelijan kamppailupeli. Valitse ensin puolesi, nuoret tai suuret ikäluokat, ja sitten taistelijasi. Sen jälkeen otat mittaa toisen sukupolven kolmesta edustajasta yksi kerrallaan. Jokainen ottelu ratkeaa kahdella voitetulla erällä.
 
-**[Pelaa koko ruudulla →](/pelit/pension-fighter/)** Koko ruudun versio toimii myös puhelimessa, ja siinä on kosketusnapit.
-
 <div id="pensionfight" class="vmi-game pfight-game" markdown="0">
   <div class="vmi-board-wrap pfight-board-wrap">
     <canvas class="vmi-board pfight-board" tabindex="0" aria-label="Pelinäkymä: kaksi ottelijaa kehässä, terveyspalkit ja aika"></canvas>

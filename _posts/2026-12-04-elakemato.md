@@ -17,8 +17,6 @@ Eläkemato on nälkäinen ja hyväntuulinen. Se syö eläke-etuuksia: kansanelä
 
 Julkisella taloudella on kuitenkin rajansa, ja sen kantokyky kasvaa hitaammin kuin mato. Ruudun yläreunan mittari kertoo, kuinka suuri mato on suhteessa siihen, mitä julkinen talous jaksaa kantaa. Kun mato ylittää 80 prosenttia kantokyvystä, kenttä alkaa punastua, madolle nousee hiki otsalle ja mittarissa vilkkuu sana kestävyysvaje. Jos mato kasvaa kantokykyä suuremmaksi, se on kasvanut julkisesta taloudesta ulos, ja peli päättyy.
 
-**[Pelaa koko ruudulla →](/pelit/elakemato/)**
-
 {% include pelit/elakemato.html %}
 
 ## Miten kantokykyä saa lisää
