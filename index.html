@@ -26,8 +26,11 @@ redirect_from:
 <main id="site-main" class="site-main outer" role="main">
     <div class="inner">
         <div class="post-feed">
+            {% comment %}Games live in their own section at /games/{% endcomment %}
             {% for post in paginator.posts %}
-                {% include post-card.html post=post %}
+                {% unless post.tags contains 'peli' %}
+                    {% include post-card.html post=post %}
+                {% endunless %}
             {% endfor %}
         </div>
     </div>

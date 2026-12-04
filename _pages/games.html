@@ -1,0 +1,33 @@
+---
+layout: default
+title: Games
+permalink: /games/
+current: games
+class: 'home-template'
+navigation: True
+redirect_from:
+  - /pelit/
+description: 'Humoristisia talous- ja politiikkapelejä, joita voi pelata selaimessa.'
+---
+
+<header class="site-header outer {% if site.cover %}" style="background-image: url({{ site.cover | relative_url }}){% else %}no-cover{% endif %}">
+    <div class="inner">
+        <div class="site-header-content">
+            <h1 class="site-title">Games</h1>
+            <h2 class="site-description">Humoristisia talous- ja politiikkapelejä. Pelaa selaimessa, ja lue pelin jälkeen, mitä sen takana oikeasti on.</h2>
+        </div>
+        {% include site-nav.html %}
+    </div>
+</header>
+
+<main id="site-main" class="site-main outer" role="main">
+    <div class="inner">
+        <div class="post-feed">
+            {% for post in site.posts %}
+                {% if post.tags contains 'peli' %}
+                    {% include post-card.html post=post %}
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+</main>
