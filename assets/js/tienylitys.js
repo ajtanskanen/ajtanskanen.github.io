@@ -8,11 +8,21 @@
   var root = document.getElementById('tienylitys');
   if (!root) return;
 
-  var COLS = 15, ROWS = 13, T = 40, HUD = 44;
-  var W = COLS * T, H = ROWS * T + HUD;
+  // data-land: the phone landscape version. The world is turned a quarter turn so that the lanes run
+  // up and down and the pensioner crosses from left (home) to right (pharmacy). The game logic keeps
+  // working in lane coordinates; only drawing and input are turned.
+  // The mode switches when the shared mobile layer (pelit-mobiili.js) enters or leaves landscape full screen.
+  var LAND = false, COLS, ROWS = 13, T = 40, HUD = 44, MID, LW, W, H, BEST_KEY;
+  function setMode(land) {
+    LAND = land; COLS = LAND ? 8 : 15; MID = Math.floor(COLS / 2);
+    LW = COLS * T; // length of a lane in pixels
+    W = LAND ? ROWS * T : LW; H = LAND ? HUD + LW : ROWS * T + HUD; // canvas size
+    TRACK = COLS + 2 * MARGIN;
+    BEST_KEY = LAND ? 'tie-best-vaaka' : 'tie-best';
+    try { best = +localStorage.getItem(BEST_KEY) || 0; } catch (e) { best = 0; }
+  }
   var STEP = 1 / 120, MOVE_TIME = 0.14, CROSS_TIME = 35, START_YEAR = 2027;
   var FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-  var BEST_KEY = 'tie-best';
   var TOP = 0, ISLAND = 6, BOTTOM = 12;
 
   var canvas = root.querySelector('canvas.tie-board');
@@ -47,12 +57,12 @@
     { row: 2, kinds: ['vaje', 'indeksi'], dir: -1, speed: 1.3, gap: [4, 6] },
     { row: 1, kinds: ['saasto', 'raami', 'taite'], dir: 1, speed: 2.2, gap: [3.5, 6] }
   ];
-  var MARGIN = 5, TRACK = COLS + 2 * MARGIN;
+  var MARGIN = 5, TRACK;
 
   var state = 'idle', lanes, pl, lives, score, crossings, year, timeLeft, goingUp, bestRow, bonus, coffee, bonusT;
   var dieT = 0, overT = 0, frozen = false, killer = null, clock = 0, last = 0, acc = 0, running = false, newBest = false;
   var particles = [], floats = [], toast = null, best = 0, hornT = 0, lastTick = 99;
-  try { best = +localStorage.getItem(BEST_KEY) || 0; } catch (e) { best = 0; }
+  setMode(root.hasAttribute('data-land'));
 
   // ---------- sound: everything is synthesised with WebAudio ----------
   var AC = null, master = null, soundOn = true, traffic = null;
@@ -141,6 +151,13 @@
     return size;
   }
   function rowY(r) { return HUD + r * T; }
+  // lane coordinates to canvas coordinates, and the matching canvas transform for the world
+  function toScreen(x, y) { return LAND ? [HUD + ROWS * T - y, HUD + x] : [x, y]; }
+  function world(fn) { if (!LAND) { fn(); return; } ctx.save(); ctx.transform(0, 1, -1, 0, HUD + ROWS * T, HUD); fn(); ctx.restore(); }
+  var FACE_ON_SCREEN = { up: 'right', down: 'left', left: 'up', right: 'down' };
+  var DIR_FROM_SCREEN = { right: 'up', left: 'down', up: 'left', down: 'right' };
+  function screenFace(f) { return LAND ? FACE_ON_SCREEN[f] : f; }
+  function input(d) { tryMove(LAND ? DIR_FROM_SCREEN[d] : d); }
   function mult() { return Math.min(2.4, 1 + 0.12 * crossings); }
 
   function hud() {
@@ -167,7 +184,7 @@
   }
   function placePlayer() {
     var r = goingUp ? BOTTOM : TOP;
-    pl = { col: 7, row: r, fx: 7, fy: r, tx: 7, ty: r, t: 0, face: goingUp ? 'up' : 'down', queued: null, bob: 0 };
+    pl = { col: MID, row: r, fx: MID, fy: r, tx: MID, ty: r, t: 0, face: goingUp ? 'up' : 'down', queued: null, bob: 0 };
     bestRow = r; timeLeft = CROSS_TIME; lastTick = 99;
   }
   function newGame() {
@@ -180,8 +197,9 @@
     if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); }
   }
   function showToast(t, col) { toast = { t: t, life: 3.2, col: col || '#212529' }; }
-  function addFloat(txt, x, y, col) { floats.push({ t: txt, x: x, y: y, life: 1.2, col: col || '#fff' }); }
+  function addFloat(txt, x, y, col) { var p = toScreen(x, y); floats.push({ t: txt, x: p[0], y: p[1], life: 1.2, col: col || '#fff' }); }
   function burst(x, y, cols, n, sp) {
+    var p = toScreen(x, y); x = p[0]; y = p[1];
     for (var i = 0; i < n; i++) {
       var a = Math.random() * Math.PI * 2, s = rand(40, sp || 220);
       particles.push({ x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 60, life: rand(0.5, 1.1), max: 1.1, col: pick(cols), r: rand(2, 4.5) });
@@ -226,7 +244,7 @@
     hud();
   }
   function die(why, kind) {
-    state = 'dying'; dieT = 0; killer = { why: why, kind: kind, col: pl.col, x: px(), y: py() };
+    state = 'dying'; dieT = 0; var sp = toScreen(px(), py()); killer = { why: why, kind: kind, col: pl.col, x: sp[0], y: sp[1] };
     lives--; trafficOff();
     if (why === 'hit') {
       sfx.hit(kind.type); burst(px(), py(), ['#e64980', '#ced4da', '#ffd8a8', '#495057', '#fff'], 26, 260);
@@ -308,13 +326,14 @@
     // sidewalks
     [TOP, BOTTOM].forEach(function (r) {
       var y = rowY(r);
-      ctx.fillStyle = '#e9e4dc'; ctx.fillRect(0, y, W, T);
+      ctx.fillStyle = '#e9e4dc'; ctx.fillRect(0, y, LW, T);
       ctx.strokeStyle = 'rgba(120,100,80,0.18)'; ctx.lineWidth = 1;
-      for (var x = 0; x <= W; x += 20) { ctx.beginPath(); ctx.moveTo(x + 0.5, y); ctx.lineTo(x + 0.5, y + T); ctx.stroke(); }
-      ctx.beginPath(); ctx.moveTo(0, y + T / 2 + 0.5); ctx.lineTo(W, y + T / 2 + 0.5); ctx.stroke();
+      for (var x = 0; x <= LW; x += 20) { ctx.beginPath(); ctx.moveTo(x + 0.5, y); ctx.lineTo(x + 0.5, y + T); ctx.stroke(); }
+      ctx.beginPath(); ctx.moveTo(0, y + T / 2 + 0.5); ctx.lineTo(LW, y + T / 2 + 0.5); ctx.stroke();
     });
     // shop fronts at the top, homes at the bottom
-    var shops = [{ x: 0.4, w: 3.6, t: 'APTEEKKI', c: '#2f9e44', icon: '✚' }, { x: 4.6, w: 2.6, t: 'KELA', c: '#1971c2' }, { x: 7.8, w: 3.4, t: 'LÄHIKAUPPA', c: '#e8590c' }, { x: 11.8, w: 2.8, t: 'KIRJASTO', c: '#862e9c' }];
+    var shops = LAND ? [{ x: 0.3, w: 4.2, t: 'APTEEKKI', c: '#2f9e44', icon: '✚' }, { x: 4.8, w: 2.9, t: 'KELA', c: '#1971c2' }]
+      : [{ x: 0.4, w: 3.6, t: 'APTEEKKI', c: '#2f9e44', icon: '✚' }, { x: 4.6, w: 2.6, t: 'KELA', c: '#1971c2' }, { x: 7.8, w: 3.4, t: 'LÄHIKAUPPA', c: '#e8590c' }, { x: 11.8, w: 2.8, t: 'KIRJASTO', c: '#862e9c' }];
     shops.forEach(function (s) {
       var x = s.x * T, y = rowY(TOP) + 3;
       ctx.fillStyle = s.c; rr(x, y, s.w * T, 15, 4); ctx.fill();
@@ -323,7 +342,8 @@
       ctx.fillStyle = '#fff'; fitFont((s.icon ? s.icon + ' ' : '') + s.t, s.w * T - 8, 10, 800);
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText((s.icon ? s.icon + ' ' : '') + s.t, x + s.w * T / 2, y + 8);
     });
-    var homes = [{ x: 0.4, w: 2.6, t: 'KOTI', c: '#c2255c' }, { x: 3.3, w: 3.2, t: 'PALVELUTALO', c: '#5f3dc4' }, { x: 8.5, w: 3.2, t: 'KERROSTALO', c: '#0b7285' }, { x: 12, w: 2.6, t: 'SAUNA', c: '#e8590c' }];
+    var homes = LAND ? [{ x: 0.3, w: 2.4, t: 'KOTI', c: '#c2255c' }, { x: 4.4, w: 3.3, t: 'PALVELUTALO', c: '#5f3dc4' }]
+      : [{ x: 0.4, w: 2.6, t: 'KOTI', c: '#c2255c' }, { x: 3.3, w: 3.2, t: 'PALVELUTALO', c: '#5f3dc4' }, { x: 8.5, w: 3.2, t: 'KERROSTALO', c: '#0b7285' }, { x: 12, w: 2.6, t: 'SAUNA', c: '#e8590c' }];
     homes.forEach(function (s) {
       var x = s.x * T, y = rowY(BOTTOM) + T - 16;
       ctx.fillStyle = s.c; rr(x, y, s.w * T, 13, 4); ctx.fill();
@@ -333,24 +353,24 @@
     [[1, 5], [7, 5]].forEach(function (b) {
       var y = rowY(b[0]), h = b[1] * T;
       var g = ctx.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, '#41464f'); g.addColorStop(1, '#363a42');
-      ctx.fillStyle = g; ctx.fillRect(0, y, W, h);
+      ctx.fillStyle = g; ctx.fillRect(0, y, LW, h);
       // curbs
-      ctx.fillStyle = '#adb5bd'; ctx.fillRect(0, y - 2, W, 3); ctx.fillRect(0, y + h - 1, W, 3);
+      ctx.fillStyle = '#adb5bd'; ctx.fillRect(0, y - 2, LW, 3); ctx.fillRect(0, y + h - 1, LW, 3);
       // lane markings
       ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 2; ctx.setLineDash([16, 14]);
-      for (var i = 1; i < b[1]; i++) { var ly = y + i * T; ctx.beginPath(); ctx.moveTo(0, ly); ctx.lineTo(W, ly); ctx.stroke(); }
+      for (var i = 1; i < b[1]; i++) { var ly = y + i * T; ctx.beginPath(); ctx.moveTo(0, ly); ctx.lineTo(LW, ly); ctx.stroke(); }
       ctx.setLineDash([]);
     });
     // traffic island with grass, flowers and a bench
     var iy = rowY(ISLAND);
     var gg = ctx.createLinearGradient(0, iy, 0, iy + T); gg.addColorStop(0, '#8ce99a'); gg.addColorStop(1, '#51cf66');
-    ctx.fillStyle = gg; ctx.fillRect(0, iy + 1, W, T - 2);
-    ctx.fillStyle = '#ffe066'; ctx.fillRect(0, iy, W, 3); ctx.fillRect(0, iy + T - 3, W, 3);
-    for (var f = 0; f < 22; f++) {
-      var fx = (f * 97 + 13) % W, fy = iy + 9 + (f * 53 % 22);
+    ctx.fillStyle = gg; ctx.fillRect(0, iy + 1, LW, T - 2);
+    ctx.fillStyle = '#ffe066'; ctx.fillRect(0, iy, LW, 3); ctx.fillRect(0, iy + T - 3, LW, 3);
+    for (var f = 0; f < Math.round(22 * COLS / 15); f++) {
+      var fx = (f * 97 + 13) % LW, fy = iy + 9 + (f * 53 % 22);
       ctx.fillStyle = ['#ff6b6b', '#fff', '#ffd43b', '#cc5de8'][f % 4]; ctx.beginPath(); ctx.arc(fx, fy, 2.2, 0, 6.3); ctx.fill();
     }
-    [2, 12].forEach(function (c) {
+    (LAND ? [1, 6] : [2, 12]).forEach(function (c) {
       var bx = c * T + 4, by = iy + 12;
       ctx.fillStyle = '#8d5524'; rr(bx, by, T - 8, 7, 2); ctx.fill(); rr(bx, by + 10, T - 8, 5, 2); ctx.fill();
       ctx.fillStyle = '#495057'; ctx.fillRect(bx + 3, by + 15, 3, 7); ctx.fillRect(bx + T - 17, by + 15, 3, 7);
@@ -358,7 +378,7 @@
     // a pulsing arrow towards the current goal
     if (state === 'play' || state === 'dying') {
       var gy = goingUp ? rowY(TOP) : rowY(BOTTOM), a = 0.25 + 0.2 * Math.sin(clock * 5);
-      ctx.fillStyle = 'rgba(255, 236, 153,' + a + ')'; ctx.fillRect(0, gy, W, T);
+      ctx.fillStyle = 'rgba(255, 236, 153,' + a + ')'; ctx.fillRect(0, gy, LW, T);
     }
   }
 
@@ -377,7 +397,7 @@
   function glassRect(x, y, w, h) { ctx.fillStyle = '#a5d8ff'; rr(x, y, w, h, 3); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.fillRect(x + 2, y + 2, Math.max(1, w * 0.35), h - 4); }
   function drawVehicle(c, L) {
     var k = c.k, w = k.len * T, x = c.x * T, y = rowY(L.row) + 6, h = T - 12, d = L.dir;
-    if (x > W + 4 || x + w < -4) return;
+    if (x > LW + 4 || x + w < -4) return;
     ctx.save();
     // draw everything facing right, mirror for leftward lanes
     if (d < 0) { ctx.translate(2 * x + w, 0); ctx.scale(-1, 1); }
@@ -485,13 +505,13 @@
 
   function drawItems() {
     if (bonus && (bonus.life > 2 || Math.floor(clock * 8) % 2)) {
-      var bx = bonus.col * T + T / 2, by = rowY(bonus.row) + T / 2 + Math.sin(clock * 4) * 2;
+      var bp = toScreen(bonus.col * T + T / 2, rowY(bonus.row) + T / 2), bx = bp[0], by = bp[1] + Math.sin(clock * 4) * 2;
       ctx.fillStyle = '#fab005'; ctx.beginPath(); ctx.arc(bx, by, 12, 0, 6.3); ctx.fill();
       ctx.fillStyle = '#ffe066'; ctx.beginPath(); ctx.arc(bx, by, 9, 0, 6.3); ctx.fill();
       ctx.fillStyle = '#e67700'; ctx.font = '900 13px ' + FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('€', bx, by + 1);
     }
     if (coffee && (coffee.life > 2 || Math.floor(clock * 8) % 2)) {
-      var cx = coffee.col * T + T / 2, cy = rowY(coffee.row) + T / 2;
+      var cp = toScreen(coffee.col * T + T / 2, rowY(coffee.row) + T / 2), cx = cp[0], cy = cp[1];
       ctx.fillStyle = '#fff'; rr(cx - 8, cy - 5, 14, 13, 3); ctx.fill();
       ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(cx + 7, cy + 1, 4, -1.4, 1.4); ctx.stroke();
       ctx.fillStyle = '#6f4e37'; ctx.fillRect(cx - 6, cy - 3, 10, 3);
@@ -534,7 +554,7 @@
   function drawToast() {
     if (!toast) return;
     var a = Math.min(1, toast.life * 2), s = fitFont(toast.t, W - 60, 14, 800), tw = ctx.measureText(toast.t).width;
-    var y = rowY(ISLAND) + T / 2;
+    var y = HUD + (H - HUD) / 2;
     ctx.globalAlpha = a; ctx.fillStyle = toast.col; rr(W / 2 - tw / 2 - 14, y - 14, tw + 28, 28, 14); ctx.fill();
     ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
     ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(toast.t, W / 2, y + 1);
@@ -542,7 +562,7 @@
   }
   function banner(title, sub, col, sub2, hint) {
     ctx.fillStyle = 'rgba(20, 16, 40, 0.55)'; ctx.fillRect(0, HUD, W, H - HUD);
-    var bw = 500, bh = sub2 ? 190 : 160, bx = (W - bw) / 2, by = HUD + (H - HUD - bh) / 2;
+    var bw = Math.min(500, W - 24), bh = sub2 ? 190 : 160, bx = (W - bw) / 2, by = HUD + (H - HUD - bh) / 2;
     ctx.fillStyle = '#fff'; rr(bx, by, bw, bh, 22); ctx.fill();
     ctx.strokeStyle = col || '#845ef7'; ctx.lineWidth = 5; ctx.stroke();
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -554,13 +574,14 @@
 
   function draw() {
     ctx.clearRect(0, 0, W, H);
-    drawGround();
+    world(drawGround);
     if (lanes) drawItems();
-    if (lanes) lanes.forEach(function (L) { L.cars.forEach(function (c) { drawVehicle(c, L); }); });
+    if (lanes) world(function () { lanes.forEach(function (L) { L.cars.forEach(function (c) { drawVehicle(c, L); }); }); });
     if (state === 'idle') {
-      drawPensioner(7 * T + T / 2, rowY(BOTTOM) + T / 2 - 4, 'down', 0);
+      var ip = toScreen(MID * T + T / 2, rowY(BOTTOM) + T / 2);
+      drawPensioner(ip[0], ip[1] - 4, 'down', 0);
       drawHud();
-      banner('Tien yli', 'Vie eläkeläinen apteekkiin ja takaisin kotiin.', '#e64980', 'Varo indeksileikkausta, eläkeiän nostoa ja sopeutusta.', 'Paina Aloita tai välilyöntiä');
+      banner('Tien yli', 'Vie eläkeläinen apteekkiin ja takaisin kotiin.', '#e64980', 'Varo indeksileikkausta, eläkeiän nostoa ja sopeutusta.', LAND ? 'Napauta ruutua aloittaaksesi' : 'Paina Aloita tai välilyöntiä');
       return;
     }
     if (state === 'dying' || (state === 'over' && killer)) {
@@ -572,13 +593,14 @@
         ctx.lineJoin = 'round'; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,0.5)'; ctx.strokeText('★', sx, sy); ctx.fillText('★', sx, sy);
       }
     } else if (state !== 'over') {
-      drawPensioner(px(), py() - 4 - Math.abs(Math.sin(pl.bob)) * (pl.t > 0 ? 2 : 0), pl.face, pl.bob);
+      var pp = toScreen(px(), py());
+      drawPensioner(pp[0], pp[1] - 4 - Math.abs(Math.sin(pl.bob)) * (pl.t > 0 ? 2 : 0), screenFace(pl.face), pl.bob);
     }
     drawEffects(); drawHud(); drawToast();
-    if (state === 'paused') banner('Tauko', 'Liikenne odottaa. Harvinaista.', '#845ef7', null, 'Jatka painamalla P tai välilyöntiä');
+    if (state === 'paused') banner('Tauko', 'Liikenne odottaa. Harvinaista.', '#845ef7', null, LAND ? 'Jatka napauttamalla ruutua' : 'Jatka painamalla P tai välilyöntiä');
     if (state === 'over' && overT > 0.6) {
       banner('Matka päättyi', 'Ylityksiä ' + crossings + ' – vuosi ' + year, '#e64980',
-        'Pisteet ' + fmt(score) + (newBest ? ' – uusi ennätys!' : best ? ', ennätys ' + fmt(best) : ''), 'Uusi peli: välilyönti tai Aloita');
+        'Pisteet ' + fmt(score) + (newBest ? ' – uusi ennätys!' : best ? ', ennätys ' + fmt(best) : ''), LAND ? 'Uusi peli: napauta ruutua' : 'Uusi peli: välilyönti tai Aloita');
     }
   }
 
@@ -592,8 +614,9 @@
   function kick() { if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); } }
 
   function resize() {
-    var wrap = root.querySelector('.tie-board-wrap');
-    var avail = Math.max(240, Math.min(wrap.clientWidth, W * (window.gameMaxScale || 1.2), ((window.gameViewportHeight || window.innerHeight) - 110) * W / H));
+    var wrap = root.querySelector('.tie-board-wrap'), avail;
+    if (LAND) avail = Math.max(200, Math.min(wrap.clientWidth, wrap.clientHeight * W / H)); // fill the window
+    else avail = Math.max(240, Math.min(wrap.clientWidth, W * (window.gameMaxScale || 1.2), ((window.gameViewportHeight || window.innerHeight) - 110) * W / H));
     var scale = avail / W, dpr = window.devicePixelRatio || 1;
     canvas.style.width = W * scale + 'px'; canvas.style.height = H * scale + 'px';
     canvas.width = Math.round(W * scale * dpr); canvas.height = Math.round(H * scale * dpr);
@@ -611,7 +634,7 @@
   document.addEventListener('keydown', function (e) {
     if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA')) return;
     var k = KEYMAP[e.key];
-    if (k && state === 'play') { e.preventDefault(); if (!e.repeat || pl.t <= 0) tryMove(k); return; }
+    if (k && state === 'play') { e.preventDefault(); if (!e.repeat || pl.t <= 0) input(k); return; }
     if (k && (state === 'dying' || state === 'paused')) { e.preventDefault(); return; }
     if (e.key === 'm' || e.key === 'M') { if (state !== 'idle' && state !== 'over') e.preventDefault(); setSound(!soundOn); return; }
     if ((e.key === 'p' || e.key === 'P') && (state === 'play' || state === 'paused')) { e.preventDefault(); togglePause(); return; }
@@ -623,7 +646,7 @@
   });
   document.addEventListener('visibilitychange', function () { if (document.hidden && state === 'play') togglePause(); });
   root.querySelectorAll('[data-dir]').forEach(function (b) {
-    b.addEventListener('pointerdown', function (e) { e.preventDefault(); tryMove(b.getAttribute('data-dir')); });
+    b.addEventListener('pointerdown', function (e) { e.preventDefault(); input(b.getAttribute('data-dir')); });
     b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
   });
   // touch: swipe in any direction, or tap above, below or beside the pensioner
@@ -633,16 +656,19 @@
     if (!touch0 || state !== 'play') { touch0 = null; return; }
     var t = e.changedTouches[0], dx = t.clientX - touch0.x, dy = t.clientY - touch0.y;
     if (Math.abs(dx) < 12 && Math.abs(dy) < 12) {
-      var rect = canvas.getBoundingClientRect(), s = rect.width / W;
-      dx = (t.clientX - rect.left) / s - px(); dy = (t.clientY - rect.top) / s - py();
+      var rect = canvas.getBoundingClientRect(), s = rect.width / W, sp = toScreen(px(), py());
+      dx = (t.clientX - rect.left) / s - sp[0]; dy = (t.clientY - rect.top) / s - sp[1];
     }
     e.preventDefault();
-    tryMove(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
+    input(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
     touch0 = null;
   }, { passive: false });
-  canvas.addEventListener('pointerdown', function () { if (state === 'idle' || state === 'over') { canvas.focus({ preventScroll: true }); newGame(); } });
+  canvas.addEventListener('pointerdown', function () {
+    if (state === 'idle' || (state === 'over' && overT > 0.6)) { canvas.focus({ preventScroll: true }); newGame(); }
+    else if (state === 'paused') togglePause();
+  });
   if (soundBtn) soundBtn.addEventListener('click', function () { setSound(!soundOn); soundBtn.blur(); if (soundOn) sfx.island(); });
-  startBtn.addEventListener('click', function () {
+  if (startBtn) startBtn.addEventListener('click', function () {
     audio();
     newGame();
     startBtn.blur(); canvas.focus({ preventScroll: true });
@@ -676,6 +702,13 @@
   }
 
   buildLanes(); timeLeft = CROSS_TIME;
+  root.addEventListener('peli-vaaka', function (e) {
+    var on = !!(e.detail && e.detail.on);
+    if (on === LAND) return;
+    if (state === 'play' || state === 'paused' || state === 'dying') trafficOff();
+    setMode(on); state = 'idle'; particles = []; floats = []; toast = null; killer = null; bonus = null; coffee = null;
+    buildLanes(); timeLeft = CROSS_TIME; goingUp = true; hud(); resize();
+  });
   window.addEventListener('resize', resize);
   setSound(soundOn); resize(); hud();
 })();

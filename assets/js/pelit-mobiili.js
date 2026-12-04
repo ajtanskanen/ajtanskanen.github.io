@@ -1,9 +1,11 @@
 /* Shared touch-screen layer for the blog games.
- * On phones and tablets the start button, sound button and touch pad move
- * right under the board, and the board is sized so that it and the pad fit
- * on the screen together. In landscape on a phone the controls float beside
- * the board instead. Games keep their own logic: they only read
- * window.gameViewportHeight and listen to the resize event. */
+ *
+ * On a phone the games are played only in full screen: the board shows a play button, and
+ * tapping it turns the game into a full-screen view in landscape, or in portrait for the
+ * falling-block and invader games. There are no on-screen pads: touches and swipes are translated
+ * into the games' own hidden pad buttons, so the games keep their logic.
+ * Games only read window.gameViewportHeight / window.gameMaxScale and listen to resize; Tien yli
+ * also listens to the 'peli-vaaka' event to turn its world a quarter turn. */
 (function () {
   'use strict';
   // Phones and tablets; a laptop with a touch screen keeps the desktop layout
@@ -18,35 +20,26 @@
   var canvas = wrap && wrap.querySelector('canvas');
   var pad = root.querySelector('.vmi-pad, .fipo-pad');
   if (!wrap || !canvas || !pad) return;
-
-  // Collect the controls into one block under the board
-  var box = document.createElement('div');
-  box.className = 'peli-controls';
-  var bar = document.createElement('div');
-  bar.className = 'peli-bar';
   var start = root.querySelector('.fipo-start');
   var sound = root.querySelector('button[class*="-sound"]');
-  var extras = root.querySelectorAll('.tupo-weapon, .tupo-fire');
-  if (start) bar.appendChild(start);
-  if (sound) bar.appendChild(sound);
-  box.appendChild(bar);
-  Array.prototype.forEach.call(extras, function (e) { if (e.tagName === 'SELECT') bar.appendChild(e); });
-  box.appendChild(pad);
-  Array.prototype.forEach.call(extras, function (e) { if (e.tagName !== 'SELECT') box.appendChild(e); });
-  var msg = wrap.querySelector('.vmi-msg');
-  if (msg && msg.parentNode === wrap) wrap.insertBefore(box, msg.nextSibling); else wrap.appendChild(box);
 
-  // Held buttons must not open the long-press menu or select text
-  box.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-  canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-
+  function viewH() { return window.visualViewport ? window.visualViewport.height : window.innerHeight; }
+  // Height of everything else in the board column (title line, status text)
+  function othersH() {
+    var h = 0;
+    Array.prototype.forEach.call(wrap.children, function (c) {
+      if (c === canvas || c.contains(canvas) || c.classList.contains('peli-controls') || c.classList.contains('peli-play')) return;
+      var cs = getComputedStyle(c);
+      if (cs.position === 'absolute' || cs.position === 'fixed' || cs.display === 'none') return;
+      h += c.offsetHeight + (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0);
+    });
+    return h;
+  }
   // Height of fixed or sticky bars at the top of the page (site header, game bar)
   function topOffset() {
-    // The theme's floating header slides in once the page is scrolled: always leave room for it
-    var fl = document.querySelector('.floating-header');
+    var fl = document.querySelector('.floating-header'); // slides in once the page is scrolled
     var y = fl ? fl.offsetHeight : 0;
-    var els = document.querySelectorAll('.gfull-bar, .site-header, .site-nav-main, nav');
-    Array.prototype.forEach.call(els, function (e) {
+    Array.prototype.forEach.call(document.querySelectorAll('.gfull-bar, .site-header, .site-nav-main, nav'), function (e) {
       var cs = getComputedStyle(e);
       if (cs.position !== 'fixed' && cs.position !== 'sticky') return;
       var r = e.getBoundingClientRect();
@@ -54,57 +47,228 @@
     });
     return y;
   }
+  var busy = false;
+  function relayout() { if (busy) return; busy = true; window.dispatchEvent(new Event('resize')); busy = false; }
+  window.addEventListener('orientationchange', function () { setTimeout(relayout, 250); });
 
-  function viewH() { return window.visualViewport ? window.visualViewport.height : window.innerHeight; }
-  function landscape() { return window.innerWidth > window.innerHeight && window.innerHeight < 600; }
+  // ---------------- full-screen games ----------------
+  var FULL = {
+    tienylitys: { orient: 'landscape', gest: 'swipe', hint: 'Pyyhkäise tai napauta eläkeläisen viereen.' },
+    elakemato: { orient: 'landscape', gest: 'swipe', hint: 'Pyyhkäise kääntääksesi matoa.' },
+    pensionman: { orient: 'landscape', gest: 'swipe', hint: 'Pyyhkäise kääntyäksesi.' },
+    vaalirata: { orient: 'landscape', gest: 'race', hint: 'Kosketus kaasuttaa. Paina vasenta tai oikeaa reunaa kääntyäksesi, vedä alas jarruttaaksesi.' },
+    'tupo-tykit': { orient: 'landscape', gest: 'aim', noAutoStart: true, hint: 'Vedä sivulle kääntääksesi tykkiä, ylös tai alas säätääksesi voimaa. Napauta laukaistaksesi.' },
+    tuottavuusloikka: { orient: 'landscape', gest: 'jump', hint: 'Vasen peukalo: vedä sivulle liikkuaksesi. Oikea peukalo: napauta hypätäksesi.' },
+    pensionfight: { orient: 'landscape', gest: 'fight', hint: 'Vasen puoli liikkuu, hyppää ja kyykistyy. Oikea: napauta lyö, sivulle potku, ylös erikois, alas super.' },
+    elakelinna: { orient: 'landscape', gest: 'stick', hint: 'Vasen peukalo: vedä liikkuaksesi. Oikea peukalo: paina heittääksesi.' },
+    elakelinna3d: { orient: 'landscape', gest: 'fps', hint: 'Vasen peukalo kävelee. Oikealla: vedä sivulle kääntyäksesi, napauta ampuaksesi.' },
+    'pension-invaders': { orient: 'portrait', gest: 'shoot', hint: 'Kosketus ampuu. Vedä sivulle liikkuaksesi.' },
+    'fipo-peli': { orient: 'portrait', gest: 'own', hint: 'Napauta kääntääksesi, pyyhkäise sivulle siirtääksesi, alas pudottaaksesi.' }
+  };
+  var cfg = FULL[root.id];
 
-  // Room the board may use: the visible height minus the header, the controls
-  // and whatever else sits in the board column (title line, status text).
-  function boardRoom() {
-    var others = 0;
-    Array.prototype.forEach.call(wrap.children, function (c) {
-      if (c === canvas || c === box || c.contains(canvas)) return;
-      var cs = getComputedStyle(c);
-      if (cs.position === 'absolute' || cs.position === 'fixed' || cs.display === 'none') return;
-      others += c.offsetHeight + (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0);
-    });
-    var controls = root.classList.contains('peli-land') ? 0 : box.offsetHeight + 10;
-    return Math.max(200, viewH() - topOffset() - controls - others - 14);
+  if (cfg) setupFull();
+
+  function setupFull() {
+    root.classList.add('peli-fullgame');
+    root.setAttribute('data-orient', cfg.orient);
+    var on = false, savedScale, holder = null;
+
+    // play button over the board
+    var play = document.createElement('button');
+    play.type = 'button'; play.className = 'peli-play';
+    play.innerHTML = '<span class="peli-play-icon">▶</span><span>Pelaa koko ruudulla</span>' +
+      '<small>' + (cfg.orient === 'landscape' ? 'Käännä puhelin vaaka-asentoon' : 'Pidä puhelin pystyssä') + '</small>';
+    wrap.appendChild(play);
+    play.addEventListener('click', enter);
+
+    // toolbar shown in full screen
+    var tools = document.createElement('div');
+    tools.className = 'peli-tools';
+    function tool(txt, label, fn, cls) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = txt; b.setAttribute('aria-label', label);
+      if (cls) b.className = cls;
+      b.addEventListener('click', function (e) { e.preventDefault(); fn(); b.blur(); });
+      tools.appendChild(b); return b;
+    }
+    tool('✕', 'Poistu koko ruudun tilasta', exit, 'peli-exit');
+    var startPill = start ? tool(start.textContent, 'Aloita', function () { start.click(); }, 'peli-start') : null;
+    var soundTool = sound ? tool(sound.textContent.indexOf('🔇') >= 0 ? '🔇' : '🔊', 'Ääni päälle tai pois', function () { sound.click(); }) : null;
+    var swap = root.querySelector('.linna3d-swap');
+    if (swap) tool('⇄', 'Vaihda asetta', function () { swap.click(); });
+    var weapon = root.querySelector('.tupo-weapon');
+    if (weapon) tools.appendChild(weapon);
+    // mirror the game's own start and sound buttons
+    if (window.MutationObserver) {
+      if (start) new MutationObserver(function () { startPill.textContent = start.textContent; }).observe(start, { childList: true, characterData: true, subtree: true });
+      if (sound) new MutationObserver(function () { soundTool.textContent = sound.textContent.indexOf('🔇') >= 0 ? '🔇' : '🔊'; }).observe(sound, { childList: true, characterData: true, subtree: true, attributes: true });
+    }
+    root.appendChild(tools);
+
+    var hint = document.createElement('div'); hint.className = 'peli-hint'; hint.textContent = cfg.hint; root.appendChild(hint);
+    var rotate = document.createElement('div'); rotate.className = 'peli-rotate';
+    rotate.innerHTML = '<span>📱↻</span>' + (cfg.orient === 'landscape' ? 'Käännä puhelin vaaka-asentoon' : 'Käännä puhelin pystyasentoon');
+    root.appendChild(rotate);
+
+    Object.defineProperty(window, 'gameViewportHeight', { configurable: true, get: function () {
+      if (on) return Math.max(160, wrap.clientHeight - othersH() - 6) + 110;
+      return Math.max(200, viewH() - topOffset() - othersH() - 14) + 110;
+    } });
+
+    var hintT = 0;
+    function enter() {
+      if (on) return;
+      on = true;
+      // lift the game out of the page so that no header or stacking context can cover it
+      if (!holder) { holder = document.createComment('peli'); }
+      root.parentNode.insertBefore(holder, root); document.body.appendChild(root);
+      root.classList.add('peli-vaaka'); html.classList.add('peli-vaaka-on');
+      savedScale = window.gameMaxScale; window.gameMaxScale = 8;
+      var req = root.requestFullscreen || root.webkitRequestFullscreen;
+      if (req) {
+        try {
+          var p = req.call(root, { navigationUI: 'hide' });
+          if (p && p.then) p.then(lock, function () { /* CSS full screen stays */ });
+          else lock();
+        } catch (e) { /* CSS full screen stays */ }
+      }
+      emit(true);
+      setTimeout(relayout, 60); setTimeout(relayout, 400);
+      hint.classList.add('show'); clearTimeout(hintT); hintT = setTimeout(function () { hint.classList.remove('show'); }, 4500);
+      if (start && !cfg.noAutoStart) setTimeout(function () { start.click(); canvas.focus({ preventScroll: true }); }, 120);
+    }
+    function lock() {
+      try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock(cfg.orient).catch(function () { /* not allowed */ }); } catch (e) { /* ignore */ }
+    }
+    function exit() {
+      if (!on) return;
+      on = false; releaseAll();
+      root.classList.remove('peli-vaaka'); html.classList.remove('peli-vaaka-on');
+      if (holder && holder.parentNode) { holder.parentNode.insertBefore(root, holder); holder.parentNode.removeChild(holder); }
+      window.gameMaxScale = savedScale;
+      try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) { /* ignore */ }
+      var fs = document.fullscreenElement || document.webkitFullscreenElement;
+      if (fs) { var ex = document.exitFullscreen || document.webkitExitFullscreen; try { var p = ex.call(document); if (p && p.catch) p.catch(function () {}); } catch (e) { /* ignore */ } }
+      emit(false);
+      setTimeout(relayout, 60); setTimeout(relayout, 400);
+      setTimeout(function () { wrap.scrollIntoView({ block: 'center' }); }, 120);
+    }
+    function emit(state) { root.dispatchEvent(new CustomEvent('peli-vaaka', { detail: { on: state } })); }
+    function fsChange() { if (on && !(document.fullscreenElement || document.webkitFullscreenElement)) exit(); else relayout(); }
+    document.addEventListener('fullscreenchange', fsChange);
+    document.addEventListener('webkitfullscreenchange', fsChange);
+
+    // ---- gestures: translated into the game's own pad buttons ----
+    var held = {};
+    function fire(el, type) { if (el) el.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, pointerType: 'touch' })); }
+    function hold(k, down) {
+      if (!!held[k] === down) return;
+      held[k] = down;
+      fire(root.querySelector('[data-hold="' + k + '"]'), down ? 'pointerdown' : 'pointerup');
+    }
+    function pulse(k, ms) { hold(k, true); setTimeout(function () { hold(k, false); }, ms || 120); }
+    function step(d) { fire(root.querySelector('[data-dir="' + d + '"]'), 'pointerdown'); }
+    function releaseAll() { Object.keys(held).forEach(function (k) { hold(k, false); }); tracks = {}; }
+
+    var tracks = {};
+    var TH = 16;
+    function side(x) { return x < window.innerWidth / 2 ? 'L' : 'R'; }
+    function stick(t, keys, thr) {
+      // a virtual joystick around the point where the thumb went down
+      var dx = t.x - t.x0, dy = t.y - t.y0, th = thr || TH, want = {};
+      if (dx < -th) want[keys.left] = true; else if (dx > th) want[keys.right] = true;
+      if (keys.up && dy < -th * 1.6) want[keys.up] = true; else if (keys.down && dy > th * 1.6) want[keys.down] = true;
+      [keys.left, keys.right, keys.up, keys.down].forEach(function (k) { if (k) hold(k, !!want[k]); });
+    }
+    function stickOff(keys) { [keys.left, keys.right, keys.up, keys.down].forEach(function (k) { if (k) hold(k, false); }); }
+    var MOVE4 = { left: 'left', right: 'right', up: 'up', down: 'down' };
+    function isTap(t) { return Math.abs(t.x - t.x0) < 14 && Math.abs(t.y - t.y0) < 14 && Date.now() - t.t0 < 300; }
+
+    function raceUpdate() {
+      var ids = Object.keys(tracks), l = false, r = false, brake = false;
+      ids.forEach(function (id) {
+        var t = tracks[id], w = window.innerWidth;
+        if (t.y - t.y0 > 40) brake = true;
+        if (t.x < w * 0.35) l = true; else if (t.x > w * 0.65) r = true;
+      });
+      hold('gas', ids.length > 0 && !brake); hold('brake', brake);
+      hold('left', l && !r); hold('right', r && !l);
+    }
+
+    function begin(t) {
+      if (cfg.gest === 'jump' && t.side === 'R') hold('jump', true);
+      if (cfg.gest === 'stick' && t.side === 'R') hold('fire', true);
+      if (cfg.gest === 'shoot') hold('fire', true);
+    }
+    function move(t) {
+      var g = cfg.gest;
+      if (g === 'race') raceUpdate();
+      else if (g === 'jump' && t.side === 'L') stick(t, { left: 'left', right: 'right' });
+      else if (g === 'fight' && t.side === 'L') stick(t, MOVE4, 18);
+      else if (g === 'stick' && t.side === 'L') stick(t, MOVE4);
+      else if (g === 'aim') stick(t, MOVE4, 14);
+      else if (g === 'shoot') stick(t, { left: 'left', right: 'right' }, 12);
+      else if (g === 'fps') {
+        if (t.side === 'L') stick(t, { left: 'strafeL', right: 'strafeR', up: 'up', down: 'down' });
+        else stick(t, { left: 'left', right: 'right' }, 12);
+      }
+    }
+    function end(t) {
+      var g = cfg.gest, dx = t.x - t.x0, dy = t.y - t.y0, ax = Math.abs(dx), ay = Math.abs(dy);
+      if (g === 'swipe') { if (Math.max(ax, ay) > 20) step(ax > ay ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up')); }
+      else if (g === 'race') raceUpdate();
+      else if (g === 'shoot') { if (!Object.keys(tracks).length) hold('fire', false); stickOff({ left: 'left', right: 'right' }); }
+      else if (g === 'jump') { if (t.side === 'R') hold('jump', false); else stickOff({ left: 'left', right: 'right' }); }
+      else if (g === 'stick') { if (t.side === 'R') hold('fire', false); else stickOff(MOVE4); }
+      else if (g === 'fight') {
+        if (t.side === 'L') stickOff(MOVE4);
+        else if (isTap(t) || Math.max(ax, ay) < 24) pulse('punch');
+        else if (ax > ay) pulse('kick');
+        else pulse(dy < 0 ? 'special' : 'super');
+      } else if (g === 'aim') {
+        stickOff(MOVE4);
+        var fb = root.querySelector('.tupo-fire');
+        if (isTap(t) && fb && !fb.disabled) fb.click();
+      } else if (g === 'fps') {
+        if (t.side === 'L') stickOff({ left: 'strafeL', right: 'strafeR', up: 'up', down: 'down' });
+        else { stickOff({ left: 'left', right: 'right' }); if (isTap(t)) pulse('fire', 160); }
+      }
+    }
+    function ours(e) {
+      var tg = e.target;
+      if (!on || (tg.closest && tg.closest('.peli-tools, .peli-rotate, .fipo-choice'))) return false;
+      return true;
+    }
+    root.addEventListener('touchstart', function (e) {
+      if (!ours(e)) return;
+      var own = cfg.gest === 'own' || (cfg.gest === 'swipe' && e.target === canvas); // the game reads these itself
+      if (!own) e.preventDefault();
+      Array.prototype.forEach.call(e.changedTouches, function (c) {
+        if (own) return;
+        var t = { x0: c.clientX, y0: c.clientY, x: c.clientX, y: c.clientY, t0: Date.now(), side: side(c.clientX) };
+        tracks[c.identifier] = t; begin(t); move(t);
+      });
+    }, { passive: false });
+    root.addEventListener('touchmove', function (e) {
+      if (!on) return;
+      if (e.cancelable && !(e.target.closest && e.target.closest('.peli-tools'))) e.preventDefault();
+      Array.prototype.forEach.call(e.changedTouches, function (c) {
+        var t = tracks[c.identifier]; if (!t) return;
+        t.x = c.clientX; t.y = c.clientY; move(t);
+      });
+    }, { passive: false });
+    function touchEnd(e) {
+      Array.prototype.forEach.call(e.changedTouches, function (c) {
+        var t = tracks[c.identifier]; if (!t) return;
+        delete tracks[c.identifier]; t.x = c.clientX; t.y = c.clientY; end(t);
+      });
+    }
+    root.addEventListener('touchend', touchEnd);
+    root.addEventListener('touchcancel', touchEnd);
+    root.addEventListener('contextmenu', function (e) { if (on) e.preventDefault(); });
+    window.addEventListener('resize', function () { if (!busy) requestAnimationFrame(relayout); });
+    relayout();
+    window.addEventListener('load', relayout);
   }
 
-  // The games subtract 110 px from this value for their own margins
-  Object.defineProperty(window, 'gameViewportHeight', { configurable: true, get: function () { return boardRoom() + 110; } });
-
-  var lastLand = null, busy = false;
-  function layout() {
-    if (busy) return;
-    var land = landscape();
-    if (land !== lastLand) { root.classList.toggle('peli-land', land); lastLand = land; }
-    busy = true;
-    window.dispatchEvent(new Event('resize'));
-    busy = false;
-  }
-  window.addEventListener('resize', function () { if (!busy) requestAnimationFrame(layout); });
-  window.addEventListener('orientationchange', function () { setTimeout(layout, 250); });
-
-  // Floating controls show only while the board is on screen
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) {
-      root.classList.toggle('peli-inview', entries[0].intersectionRatio > 0.35);
-    }, { threshold: [0, 0.35, 0.7, 1] }).observe(canvas);
-  } else root.classList.add('peli-inview');
-
-  // Starting a game brings the board and its controls fully into view
-  function bringIntoView() {
-    var r = wrap.getBoundingClientRect(), top = topOffset();
-    var target = window.scrollY + r.top - top - 6;
-    if (Math.abs(r.top - top - 6) > 4) window.scrollTo({ top: Math.max(0, target), behavior: 'smooth' });
-  }
-  if (start) start.addEventListener('click', bringIntoView);
-  canvas.addEventListener('pointerdown', function () { if (wrap.getBoundingClientRect().top < topOffset() - 2 || wrap.getBoundingClientRect().bottom > viewH()) bringIntoView(); });
-
-  layout();
-  // Fonts and the theme can still shift things after load
-  window.addEventListener('load', layout);
-  setTimeout(layout, 400);
 })();
