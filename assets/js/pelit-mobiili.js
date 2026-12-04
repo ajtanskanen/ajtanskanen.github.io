@@ -141,7 +141,7 @@
       savedScale = window.gameMaxScale; window.gameMaxScale = 8;
       if (!X) goFull();
       emit(true);
-      setTimeout(relayout, 60); setTimeout(relayout, 400);
+      [60, 400, 900, 1500].forEach(function (ms) { setTimeout(relayout, ms); }); // full-screen animations take a moment
       if (touch || !X) { hint.classList.add('show'); clearTimeout(hintT); hintT = setTimeout(function () { hint.classList.remove('show'); }, 4500); }
       if (!X && start && !cfg.noAutoStart) setTimeout(function () { start.click(); canvas.focus({ preventScroll: true }); }, 120);
       else setTimeout(function () { canvas.focus({ preventScroll: true }); }, 120);
@@ -293,6 +293,14 @@
     root.addEventListener('touchcancel', touchEnd);
     root.addEventListener('contextmenu', function (e) { if (on) e.preventDefault(); });
     window.addEventListener('resize', function () { if (!busy) requestAnimationFrame(relayout); });
+    // refit whenever the board area changes size (entering full screen, window resizes)
+    if (window.ResizeObserver) {
+      var lastSize = '';
+      new ResizeObserver(function () {
+        var sz = wrap.clientWidth + 'x' + wrap.clientHeight;
+        if (on && sz !== lastSize) { lastSize = sz; requestAnimationFrame(relayout); }
+      }).observe(wrap);
+    }
     relayout();
     window.addEventListener('load', relayout);
     if (X) enter();
