@@ -528,7 +528,7 @@
         if ('len' in o) { while (snake.length < o.len) snake.push({ x: snake[snake.length - 1].x, y: snake[snake.length - 1].y }); prev = snake.map(function (p) { return { x: p.x, y: p.y }; }); }
         if ('snake' in o) { snake = o.snake.map(function (p) { return { x: p.x, y: p.y }; }); prev = snake.map(function (p) { return { x: p.x, y: p.y }; }); }
         if ('dir' in o) dir = o.dir;
-        if ('cap' in o) capacity = o.cap; if ('cost' in o) cost = o.cost; if ('state' in o) state = o.state;
+        if ('cap' in o) capacity = o.cap; if ('cost' in o) cost = o.cost; if ('state' in o) state = o.state; if ('maxLen' in o) maxLen = o.maxLen;
         if ('toast' in o) toast = o.toast; hud();
       },
       item: function (x, y, k) { items.push({ x: x, y: y, b: BENEFITS[k || 0], t: 1 }); },

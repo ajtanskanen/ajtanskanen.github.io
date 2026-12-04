@@ -2,8 +2,8 @@
 title: 'FIPO-palikat Pro: mahdoton taso'
 date: 2026-12-03
 permalink: /posts/2026/12/fipo-palikat-pro/
-image: /images/fipo-palikat/kansi.jpg
-largeimage: /images/fipo-palikat/kansi.jpg
+image: /images/fipo-palikat-pro/kansi.jpg
+largeimage: /images/fipo-palikat-pro/kansi.jpg
 summary: 'Blogi | FIPO-palikoiden pro-versio alkaa suoraan mahdottomalta tasolta. Kun peli kaatuu, voit säätää pois joko FIPO-kehikon tai nettomenopolun. Silloin peli helpottuu. Juuri niin kuin oikeassakin elämässä.'
 tags:
   - peli
