@@ -239,3 +239,4 @@ html.peli-touch .peli-vaaka[data-orient="portrait"] .vmi-board-wrap, html.peli-t
 .peli-vaaka[data-orient="portrait"] .peli-tools button, .peli-vaaka[data-orient="portrait"] .peli-tools select { width: auto; min-width: 44px; padding: 4px 10px; }
 .peli-vaaka[data-orient="portrait"] .peli-tools .peli-start { font-size: 1.3rem; }
 .peli-vaaka[data-orient="portrait"] .peli-tools .peli-exit { margin-right: auto; }
+.peli-touch .gfull-fs { display: none; } /* the play button on the board opens full screen instead */
