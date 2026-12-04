@@ -9,7 +9,7 @@
   var T = 32, ROWS = 13, COLS = 200, W = 640, H = ROWS * T;
   var canvas = root.querySelector('canvas.loikka-board');
   var ctx = canvas.getContext('2d');
-  var startBtn = root.querySelector('.loikka-start');
+  var startBtn = root.querySelector('.loikka-start'), soundBtn = root.querySelector('.loikka-sound');
   var msgEl = root.querySelector('.loikka-msg');
   var scoreEl = root.querySelector('.loikka-score'), livesEl = root.querySelector('.loikka-lives');
   var bestEl = root.querySelector('.loikka-best');
@@ -20,6 +20,67 @@
   var SPRING = 1100, STOMP = 420, MAXFALL = 900, STEP = 1 / 120;
   var EMPTY = 0, GROUND = 1, PLAT = 2, BOX = 3, USED = 4, STACK = 5;
   var VM_FROM = 86, VM_TO = 168, CHECK_COL = 100, DOOR_COL = 191;
+
+  // ---------- sound: chiptune-style effects synthesised with WebAudio ----------
+  var AC = null, master = null, soundOn = true;
+  try { soundOn = localStorage.getItem('loikka-sound') !== '0'; } catch (e) { /* ignore */ }
+  function audio() {
+    if (!AC) {
+      var C = window.AudioContext || window.webkitAudioContext;
+      if (C) { try { AC = new C(); master = AC.createDynamicsCompressor(); master.connect(AC.destination); } catch (e) { AC = null; } }
+    }
+    if (AC && AC.state === 'suspended') AC.resume();
+    return AC;
+  }
+  function tone(freq, dur, type, vol, slideTo, delay) {
+    if (!soundOn) return; var a = audio(); if (!a) return;
+    var o = a.createOscillator(), g = a.createGain(), t0 = a.currentTime + (delay || 0);
+    o.type = type || 'square'; o.frequency.setValueAtTime(freq, t0);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+    g.gain.setValueAtTime(0.0001, a.currentTime); g.gain.setValueAtTime(vol || 0.05, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(master); o.start(t0); o.stop(t0 + dur + 0.02);
+  }
+  function noise(dur, vol, cutoff, delay) {
+    if (!soundOn) return; var a = audio(); if (!a) return;
+    var n = Math.max(1, Math.floor(a.sampleRate * dur)), buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
+    for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+    var src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+    src.buffer = buf; f.type = 'lowpass'; f.frequency.value = cutoff || 2000; g.gain.value = vol || 0.2;
+    src.connect(f); f.connect(g); g.connect(master); src.start(a.currentTime + (delay || 0));
+  }
+  var coinStep = 0, coinT = 0;
+  var sfx = {
+    jump: function () { tone(330, 0.16, 'square', 0.035, 700); },
+    spring: function () { tone(180, 0.45, 'square', 0.04, 1300); tone(360, 0.45, 'triangle', 0.03, 2000); },
+    coin: function () {
+      // quick coins climb a little scale
+      var now = performance.now(); coinStep = now - coinT < 400 ? Math.min(coinStep + 1, 6) : 0; coinT = now;
+      var f = 880 * Math.pow(2, [0, 2, 4, 5, 7, 9, 11][coinStep] / 12);
+      tone(f, 0.06, 'square', 0.03); tone(f * 1.5, 0.14, 'triangle', 0.04, null, 0.05);
+    },
+    box: function () { noise(0.08, 0.3, 600); tone(150, 0.1, 'square', 0.05, 90); tone(1175, 0.08, 'square', 0.03, null, 0.08); tone(1568, 0.16, 'triangle', 0.04, null, 0.13); },
+    stomp: function () { noise(0.1, 0.25, 900); tone(420, 0.14, 'square', 0.04, 120); },
+    kick: function () { noise(0.06, 0.35, 2500); tone(240, 0.1, 'square', 0.05, 520); },
+    knock: function () { tone(880, 0.25, 'square', 0.035, 220); noise(0.08, 0.2, 3000); },
+    hurt: function () { noise(0.2, 0.4, 1200); [523, 494, 440, 392, 330, 262].forEach(function (f, i) { tone(f, 0.12, 'square', 0.04, null, 0.15 + i * 0.1); }); },
+    respawn: function () { tone(523, 0.08, 'triangle', 0.05); tone(784, 0.12, 'triangle', 0.05, null, 0.08); },
+    flag: function () { [523, 659, 784, 1047, 1319].forEach(function (f, i) { tone(f, 0.1, 'square', 0.035, null, i * 0.07); }); },
+    vm: function () { tone(110, 1.2, 'sawtooth', 0.05, 82); tone(116, 1.2, 'sawtooth', 0.04, 78); noise(1.0, 0.08, 500); },
+    snip: function () { noise(0.04, 0.2, 6000); noise(0.04, 0.2, 6000, 0.07); tone(1400, 0.12, 'sine', 0.02, 700, 0.03); },
+    vmDown: function () { noise(0.6, 0.6, 1200); tone(90, 0.6, 'sine', 0.3, 30); [784, 988, 1175, 1568].forEach(function (f, i) { tone(f, 0.14, 'square', 0.04, null, 0.4 + i * 0.09); }); },
+    win: function () {
+      [[523, 0], [659, 0.12], [784, 0.24], [1047, 0.36], [988, 0.6], [1047, 0.72], [1319, 0.84]].forEach(function (n, i) {
+        var l = i === 6 ? 0.8 : 0.12; tone(n[0], l, 'square', 0.04, null, n[1]); tone(n[0] / 2, l, 'triangle', 0.05, null, n[1]);
+      });
+    },
+    lose: function () { [[311, 0.3], [294, 0.3], [277, 0.3], [262, 0.9]].forEach(function (n, i) { tone(n[0], n[1], 'sawtooth', 0.05, i === 3 ? 200 : n[0] * 0.97, i * 0.32); }); },
+    start: function () { [392, 523, 659, 784].forEach(function (f, i) { tone(f, 0.1, 'square', 0.04, null, i * 0.07); }); },
+    pause: function () { tone(784, 0.08, 'triangle', 0.05); tone(523, 0.1, 'triangle', 0.05, null, 0.08); }
+  };
+  function setSound(on) {
+    soundOn = on; try { localStorage.setItem('loikka-sound', on ? '1' : '0'); } catch (e) { /* ignore */ }
+    if (soundBtn) { soundBtn.textContent = EMBED ? (on ? '🔊' : '🔇') : (on ? '🔊 Ääni' : '🔇 Ääni'); soundBtn.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+  }
 
   // ---------- level ----------
   var map, coins, enemies, springs, flags;
@@ -91,7 +152,7 @@
   }
 
   function start() {
-    reset(); state = 'run'; startBtn.textContent = 'Tauko';
+    reset(); state = 'run'; startBtn.textContent = 'Tauko'; sfx.start();
     say('Tuottavuusloikka alkaa. Hyppää eduskuntaan asti.');
     last = performance.now(); requestAnimationFrame(loop);
   }
@@ -102,12 +163,12 @@
   function addScore(n, x, y) { score += n; popups.push({ text: '+' + n, x: x, y: y, t: 0.8 }); }
 
   function togglePause() {
-    if (state === 'run') { state = 'pause'; startBtn.textContent = 'Jatka'; say('Tauko.'); draw(); }
+    if (state === 'run') { state = 'pause'; sfx.pause(); startBtn.textContent = 'Jatka'; say('Tauko.'); draw(); }
     else if (state === 'pause') { state = 'run'; startBtn.textContent = 'Tauko'; last = performance.now(); requestAnimationFrame(loop); }
   }
 
   function finish(win) {
-    state = 'over';
+    state = 'over'; if (win) sfx.win(); else sfx.lose();
     if (win) {
       score += lives * 100;
       result = { title: 'Budjetti hyväksytty!', sub: 'Verotuloja ' + score + ' M€. Tuottavuus loikkasi perille.' };
@@ -162,14 +223,14 @@
   function overlap(a, b) { return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y; }
 
   function bumpBox(c, r) {
-    map[r][c] = USED;
+    map[r][c] = USED; sfx.box();
     addScore(10, c * T + T / 2, r * T - 8);
     once('box', '€-laatikko', 'Verotuloja irtosi päätä seinään lyömällä.', '#f2b134');
   }
 
   function hurt(title, sub) {
     if (player.inv > 0 || state !== 'run') return;
-    state = 'dying'; deathTimer = 1.4; player.vy = -520; player.vx = 0;
+    state = 'dying'; deathTimer = 1.4; sfx.hurt(); player.vy = -520; player.vx = 0;
     showToast(title, sub, '#e74c3c');
   }
 
@@ -179,7 +240,7 @@
     player = newPlayer(spawn); player.inv = 1.5;
     camX = Math.max(0, Math.min(spawn - W * 0.4, COLS * T - W));
     scissors = [];
-    state = 'run';
+    state = 'run'; sfx.respawn();
   }
 
   function update(dt) {
@@ -198,7 +259,7 @@
     p.vx = Math.max(-RUN, Math.min(RUN, p.vx));
     p.coyote = p.onGround ? 0.1 : p.coyote - dt;
     p.jbuf -= dt;
-    if (p.jbuf > 0 && p.coyote > 0) { p.vy = -JUMP; p.jbuf = 0; p.coyote = 0; p.spring = false; }
+    if (p.jbuf > 0 && p.coyote > 0) { sfx.jump(); p.vy = -JUMP; p.jbuf = 0; p.coyote = 0; p.spring = false; }
     if (!keys.jump && !p.spring && p.vy < -JUMP_CUT) p.vy = -JUMP_CUT;
     if (p.vy >= 0) p.spring = false;
     moveEntity(p, dt, bumpBox);
@@ -211,19 +272,19 @@
       s.squash = Math.max(0, s.squash - dt);
       var cx = p.x + p.w / 2;
       if (p.vy >= 0 && cx > s.x - 4 && cx < s.x + s.w + 4 && p.y + p.h >= s.y && p.y + p.h <= s.y + s.h + 2) {
-        p.vy = -SPRING; p.spring = true; s.squash = 0.18; p.y = s.y - p.h;
+        sfx.spring(); p.vy = -SPRING; p.spring = true; s.squash = 0.18; p.y = s.y - p.h;
         once('spring', 'Ponnahduslauta', 'Vihdoin loikka! Tuottavuus nousee hetkeksi pilviin.', '#5fd3c6');
       }
     });
 
     // coins
     coins.forEach(function (c) {
-      if (!c.taken && Math.abs(p.x + p.w / 2 - c.x) < 18 && Math.abs(p.y + p.h / 2 - c.y) < 22) { c.taken = true; addScore(10, c.x, c.y - 10); }
+      if (!c.taken && Math.abs(p.x + p.w / 2 - c.x) < 18 && Math.abs(p.y + p.h / 2 - c.y) < 22) { c.taken = true; sfx.coin(); addScore(10, c.x, c.y - 10); }
     });
 
     // checkpoint
     flags.forEach(function (f) {
-      if (!f.reached && p.x > f.col * T) { f.reached = true; spawn = f.col * T; showToast('Välietappi: lisätalousarvio', 'Jos kaadut, jatkat tästä.', '#5fd3c6'); }
+      if (!f.reached && p.x > f.col * T) { f.reached = true; sfx.flag(); spawn = f.col * T; showToast('Välietappi: lisätalousarvio', 'Jos kaadut, jatkat tästä.', '#5fd3c6'); }
     });
 
     // enemies
@@ -245,7 +306,7 @@
       if (e.state === 'shell' && e.vx !== 0) {
         enemies.forEach(function (o) {
           if (o !== e && o.active && (o.state === 'walk' || o.state === 'shell') && overlap(e, o)) {
-            o.state = 'flip'; o.vy = -300; o.vx = e.vx * 0.3;
+            o.state = 'flip'; o.vy = -300; o.vx = e.vx * 0.3; sfx.knock();
             addScore(50, o.x + o.w / 2, o.y);
             showToast(o.label + ' kaatui kuoren alle', 'Hallitusneuvotteluissa sattuu.', '#ef6f6c');
           }
@@ -255,7 +316,7 @@
       if (state !== 'run' || !overlap(p, e)) return;
       var fromAbove = p.vy > 0 && p.y + p.h - e.y < 16;
       if (fromAbove) {
-        p.vy = keys.jump ? -STOMP * 1.35 : -STOMP; p.y = e.y - p.h;
+        p.vy = keys.jump ? -STOMP * 1.35 : -STOMP; p.y = e.y - p.h; sfx.stomp();
         if (e.type === 'sy') {
           e.state = 'flat'; e.dead = 0.5; addScore(20, e.x + e.w / 2, e.y);
           once('sy', 'SY litistyi', 'Lausunto aiheesta julkaistaan huomenna.', '#e67e22');
@@ -264,10 +325,10 @@
           showToast(e.label + ' vetäytyi kuoreensa', 'Potkaise kuori liikkeelle.', '#3f8f5a');
         } else if (e.state === 'shell') {
           if (e.vx !== 0) e.vx = 0;
-          else { e.vx = (p.x + p.w / 2 < e.x + e.w / 2 ? 1 : -1) * 420; e.kickGrace = 0.25; }
+          else { e.vx = (p.x + p.w / 2 < e.x + e.w / 2 ? 1 : -1) * 420; e.kickGrace = 0.25; sfx.kick(); }
         }
       } else if (e.state === 'shell' && e.vx === 0) {
-        e.vx = (p.x + p.w / 2 < e.x + e.w / 2 ? 1 : -1) * 420; e.kickGrace = 0.3;
+        e.vx = (p.x + p.w / 2 < e.x + e.w / 2 ? 1 : -1) * 420; e.kickGrace = 0.3; sfx.kick();
         once('kick', 'Kuori liukuu', 'Puolue kaataa kaiken edestään, myös muut puolueet.', '#3f8f5a');
       } else if (!(e.state === 'shell' && e.kickGrace > 0)) {
         if (e.type === 'sy') hurt('SY:n lausunto osui', 'Yrittäjien näkökulma unohtui.');
@@ -277,7 +338,7 @@
 
     // VM on its cloud
     if (!vm.active && !vm.defeated && p.x > VM_FROM * T) {
-      vm.active = true; vm.x = camX + W + 40;
+      vm.active = true; vm.x = camX + W + 40; sfx.vm();
       showToast('VM pilven päällä', 'Ylhäältä sataa säästöpaketteja. Ponnahduslaudalta sen voi pysäyttää.', '#8ab4f8');
     }
     if (vm.active && !vm.defeated) {
@@ -288,13 +349,13 @@
       if (leaving && vm.x > camX + W + 120) { vm.active = false; vm.gone = true; }
       vm.timer -= dt;
       if (vm.timer <= 0 && !leaving) {
-        vm.timer = 2.1;
+        vm.timer = 2.1; sfx.snip();
         scissors.push({ x: vm.x - 10, y: vm.y + 26, w: 20, h: 20, vx: (p.x > vm.x ? 1 : -1) * 50, vy: -220, life: 1.4, landed: false });
       }
       var box = { x: vm.x - 44, y: vm.y - 46, w: 88, h: 70 };
       if (state === 'run' && overlap(p, box)) {
         if (p.vy > 0 && p.y + p.h - box.y < 22) {
-          vm.defeated = true; vm.vy = -200; p.vy = -STOMP; scissors = [];
+          vm.defeated = true; vm.vy = -200; p.vy = -STOMP; scissors = []; sfx.vmDown();
           addScore(500, vm.x, vm.y);
           showToast('VM:n pilvi hajosi', 'Kartoitus siirtyy ensi kehysriiheen.', '#8ab4f8');
         } else hurt('Törmäsit VM:n pilveen', 'Siellä ylhäällä on kylmää.');
@@ -611,6 +672,9 @@
     ' ': 'jump', ArrowUp: 'jump', w: 'jump', W: 'jump', z: 'jump', Z: 'jump' };
   function press(k) { if (k === 'jump' && !keys.jump && player) player.jbuf = 0.12; keys[k] = true; }
   document.addEventListener('keydown', function (e) {
+    if ((e.key === 'm' || e.key === 'M') && !(e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA'))) {
+      setSound(!soundOn); if (state === 'run' || state === 'pause' || state === 'dying') e.preventDefault(); return;
+    }
     if (state !== 'run' && state !== 'pause' && state !== 'dying') return;
     if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') { togglePause(); e.preventDefault(); return; }
     var k = KEYMAP[e.key]; if (!k) return;
@@ -624,7 +688,9 @@
     b.addEventListener('pointerup', off); b.addEventListener('pointerleave', off); b.addEventListener('pointercancel', off);
     b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
   });
+  if (soundBtn) soundBtn.addEventListener('click', function () { setSound(!soundOn); soundBtn.blur(); if (soundOn) sfx.coin(); });
   startBtn.addEventListener('click', function () {
+    audio();
     if (state === 'run' || state === 'pause') togglePause(); else if (state !== 'dying') start();
     startBtn.blur(); canvas.focus({ preventScroll: true });
   });
@@ -648,11 +714,11 @@
       set: function (o) { if ('lives' in o) lives = o.lives; if ('state' in o) state = o.state; if ('inv' in o) player.inv = o.inv; if ('score' in o) score = o.score; },
       enemies: function () { return enemies.map(function (e) { return { type: e.type, label: e.label, state: e.state, x: Math.round(e.x), y: Math.round(e.y), col: Math.floor(e.x / T) }; }); },
       tile: function (c, r) { return map[r][c]; },
-      draw: function () { draw(); }, canvas: canvas
+      draw: function () { draw(); }, canvas: canvas, sfx: sfx, sound: function () { return { on: soundOn, ctx: AC && AC.state }; }
     };
   }
 
   reset(); state = 'idle';
   window.addEventListener('resize', resize);
-  resize(); hud();
+  setSound(soundOn); resize(); hud();
 })();

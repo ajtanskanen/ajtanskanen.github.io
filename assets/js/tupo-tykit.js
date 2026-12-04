@@ -9,7 +9,7 @@
   var W = 640, H = 400;
   var canvas = root.querySelector('canvas.tupo-board');
   var ctx = canvas.getContext('2d');
-  var startBtn = root.querySelector('.tupo-start'), fireBtn = root.querySelector('.tupo-fire');
+  var startBtn = root.querySelector('.tupo-start'), fireBtn = root.querySelector('.tupo-fire'), soundBtn = root.querySelector('.tupo-sound');
   var sideEl = root.querySelector('.tupo-side'), weaponSel = root.querySelector('.tupo-weapon');
   var msgEl = root.querySelector('.tupo-msg');
   var turnEl = root.querySelector('.tupo-turn'), angleEl = root.querySelector('.tupo-angle');
@@ -45,6 +45,83 @@
   var selIdx = 0, selArmed = false, CARD = { x0: 35, y: 122, w: 180, h: 168, gap: 15 };
   function modeName(m) { return m === 'p' ? 'Palkansaajat' : m === 't' ? 'Työnantajat' : 'Kaksinpeli'; }
 
+  // ---------- sound: cannons, whistles and explosions synthesised with WebAudio ----------
+  var AC = null, master = null, soundOn = true, whistle = null, aimTick = 0;
+  try { soundOn = localStorage.getItem('tupo-sound') !== '0'; } catch (e) { /* ignore */ }
+  function audio() {
+    if (!AC) {
+      var C = window.AudioContext || window.webkitAudioContext;
+      if (C) { try { AC = new C(); master = AC.createDynamicsCompressor(); master.connect(AC.destination); } catch (e) { AC = null; } }
+    }
+    if (AC && AC.state === 'suspended') AC.resume();
+    return AC;
+  }
+  function tone(freq, dur, type, vol, slideTo, delay) {
+    if (!soundOn) return; var a = audio(); if (!a) return;
+    var o = a.createOscillator(), g = a.createGain(), t0 = a.currentTime + (delay || 0);
+    o.type = type || 'square'; o.frequency.setValueAtTime(freq, t0);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+    g.gain.setValueAtTime(0.0001, a.currentTime); g.gain.setValueAtTime(vol || 0.05, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(master); o.start(t0); o.stop(t0 + dur + 0.02);
+  }
+  function noise(dur, vol, cutoff, delay, sweepTo) {
+    if (!soundOn) return; var a = audio(); if (!a) return;
+    var n = Math.max(1, Math.floor(a.sampleRate * dur)), buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
+    for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 1.5);
+    var src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(), t0 = a.currentTime + (delay || 0);
+    src.buffer = buf; f.type = 'lowpass'; f.frequency.setValueAtTime(cutoff || 2000, t0);
+    if (sweepTo) f.frequency.exponentialRampToValueAtTime(sweepTo, t0 + dur);
+    g.gain.value = vol || 0.2; src.connect(f); f.connect(g); g.connect(master); src.start(t0);
+  }
+  // a falling-shell whistle whose pitch follows the shell: high on the way up, dropping as it falls
+  function whistleOn() {
+    if (!soundOn || whistle) return; var a = audio(); if (!a) return;
+    var o = a.createOscillator(), g = a.createGain(); o.type = 'sine'; o.frequency.value = 900; g.gain.value = 0;
+    o.connect(g); g.connect(master); o.start(); whistle = { o: o, g: g };
+  }
+  function whistleUpdate(p) {
+    if (!whistle || !p) return;
+    var now = AC.currentTime, f = Math.max(280, Math.min(1500, 900 - p.vy * 1.1));
+    whistle.o.frequency.setTargetAtTime(f, now, 0.04); whistle.g.gain.setTargetAtTime(0.018, now, 0.05);
+  }
+  function whistleOff() {
+    if (!whistle) return;
+    try { whistle.g.gain.setTargetAtTime(0, AC.currentTime, 0.02); whistle.o.stop(AC.currentTime + 0.15); } catch (e) { /* ignore */ }
+    whistle = null;
+  }
+  var sfx = {
+    fire: function (w) {
+      var big = w.r >= 40;
+      noise(big ? 0.6 : 0.4, big ? 0.7 : 0.5, big ? 900 : 1400, 0, 200);
+      tone(big ? 70 : 95, big ? 0.45 : 0.3, 'sine', 0.4, 35);
+      if (w.cluster) tone(600, 0.15, 'square', 0.03, 300, 0.05);
+    },
+    pop: function () { noise(0.12, 0.25, 3000); tone(700, 0.1, 'square', 0.03, 400); },
+    boom: function (r) {
+      var k = Math.min(1.6, r / 26);
+      noise(0.5 + 0.4 * k, 0.45 + 0.25 * k, 1600, 0, 120);
+      tone(80, 0.6 + 0.3 * k, 'sine', 0.35, 28);
+      noise(0.08, 0.2, 7000);
+    },
+    clank: function () { tone(330, 0.18, 'square', 0.05, 220, 0.04); tone(990, 0.12, 'triangle', 0.05, null, 0.04); noise(0.06, 0.2, 5000, 0.04); },
+    oops: function () { tone(392, 0.25, 'sawtooth', 0.04, 370, 0.3); tone(330, 0.5, 'sawtooth', 0.04, 250, 0.56); },
+    miss: function () { tone(1400, 0.9, 'sine', 0.05, 200); },
+    turn: function () { tone(660, 0.1, 'triangle', 0.05); tone(990, 0.16, 'triangle', 0.04, null, 0.09); },
+    wind: function (w) { noise(0.9, 0.04 + Math.abs(w) * 0.08, 900, 0, 2500); },
+    tick: function () { tone(1600, 0.025, 'square', 0.015); },
+    click: function () { tone(1200, 0.04, 'square', 0.03); tone(800, 0.05, 'square', 0.03, null, 0.04); },
+    move: function () { tone(660, 0.05, 'square', 0.03); },
+    start: function () { [392, 523, 659, 784].forEach(function (f, i) { tone(f, 0.12, 'square', 0.04, null, i * 0.08); }); },
+    win: function () { [523, 659, 784, 1047, 784, 1047].forEach(function (f, i) { tone(f, i === 5 ? 0.6 : 0.16, 'square', 0.045, null, i * 0.14); tone(f / 2, i === 5 ? 0.6 : 0.16, 'triangle', 0.05, null, i * 0.14); }); },
+    lose: function () { [[311, 0.3], [294, 0.3], [277, 0.3], [262, 0.9]].forEach(function (n, i) { tone(n[0], n[1], 'sawtooth', 0.05, i === 3 ? 200 : n[0] * 0.97, i * 0.32); }); },
+    gavel: function () { [0, 0.25, 0.5].forEach(function (d) { noise(0.1, 0.5, 900, d); tone(180, 0.12, 'sine', 0.3, 90, d); }); tone(784, 0.6, 'triangle', 0.04, null, 0.8); }
+  };
+  function setSound(on) {
+    soundOn = on; try { localStorage.setItem('tupo-sound', on ? '1' : '0'); } catch (e) { /* ignore */ }
+    if (!on) whistleOff();
+    if (soundBtn) { soundBtn.textContent = on ? '🔊 Ääni' : '🔇 Ääni'; soundBtn.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+  }
+
   function rand(a, b) { return a + Math.random() * (b - a); }
 
   function makeGround() {
@@ -79,7 +156,7 @@
       return { side: s, x: x, y: tankY(x), hp: 100, angle: i ? 132 : 48, power: 62, weapon: 0,
         ammo: s.weapons.map(function (w) { return w.ammo; }) };
     });
-    cur = 0; shots = 0; proj = []; booms = []; debris = []; toast = null; result = null; aiTurns = 0; acc = 0;
+    cur = 0; shots = 0; proj = []; booms = []; debris = []; toast = null; result = null; aiTurns = 0; acc = 0; sfx.start();
     newWind();
     state = 'aim';
     startBtn.textContent = 'Uusi peli';
@@ -98,6 +175,7 @@
     var who = tk.side.name;
     say('Vuorossa ' + who + '. ' + (isAi(cur) ? 'Tietokone tähtää…' : 'Säädä kulma ja voima ja laukaise.'));
     if (isAi(cur)) { aiTimer = 0.7; aiPlan = planAi(); }
+    if (shots > 0) sfx.turn();
     hud();
   }
 
@@ -130,14 +208,14 @@
     tk.ammo[tk.weapon]--;
     var a = tk.angle * Math.PI / 180, m = muzzle(tk), v = tk.power * SPEED;
     proj = [{ x: m.x, y: m.y, vx: Math.cos(a) * v, vy: -Math.sin(a) * v, w: w, owner: cur, trail: [], cluster: w.cluster, split: false }];
-    state = 'fly';
+    state = 'fly'; sfx.fire(w); whistleOn();
     shots++;
     weaponSel.disabled = true;
     hud();
   }
 
   function explode(px, py, w, owner) {
-    booms.push({ x: px, y: py, r: w.r, t: 0 });
+    booms.push({ x: px, y: py, r: w.r, t: 0 }); sfx.boom(w.r);
     // carve the crater
     for (var x = Math.max(0, Math.floor(px - w.r)); x <= Math.min(W - 1, Math.ceil(px + w.r)); x++) {
       var dy = Math.sqrt(Math.max(0, w.r * w.r - (x - px) * (x - px)));
@@ -150,7 +228,7 @@
       if (d < w.r + 16) {
         var dmg = Math.round(w.dmg * (1 - d / (w.r + 16)) + 4);
         tk.hp = Math.max(0, tk.hp - dmg);
-        report.push({ i: i, dmg: dmg });
+        report.push({ i: i, dmg: dmg }); sfx.clank();
       }
       var ny = tankY(tk.x);
       if (ny > tk.y + 1) {
@@ -166,7 +244,7 @@
     var hitOther = report.filter(function (r) { return r.i === other; }).reduce(function (s, r) { return s + r.dmg; }, 0);
     var hitSelf = report.filter(function (r) { return r.i === owner; }).reduce(function (s, r) { return s + r.dmg; }, 0);
     if (hitOther > 0) showToast(w.hit, SIDES[other].name + ' −' + hitOther + ' neuvotteluvoimaa.', SIDES[owner].color);
-    else if (hitSelf > 0) showToast('Oma maali', owner === 0 ? 'Jäsenistö kysyy kysymyksiä. −' + hitSelf : 'Hallitus kysyy kysymyksiä. −' + hitSelf, '#7f8c8d');
+    else if (hitSelf > 0) { sfx.oops(); showToast('Oma maali', owner === 0 ? 'Jäsenistö kysyy kysymyksiä. −' + hitSelf : 'Hallitus kysyy kysymyksiä. −' + hitSelf, '#7f8c8d'); }
     else showToast('Ohi', 'Neuvottelut jatkuvat.', '#c9d3df');
   }
 
@@ -187,13 +265,14 @@
       return finish(w2, true);
     }
     cur = 1 - cur;
-    newWind();
+    newWind(); if (Math.abs(wind) >= 0.5) sfx.wind(wind);
     state = 'aim';
     beginTurn();
   }
 
   function finish(winner, mediated) {
-    state = 'over';
+    state = 'over'; whistleOff();
+    if (mediated) sfx.gavel(); else if (winner < 0) sfx.lose(); else if (mode === '2') sfx.win(); else if (isAi(winner)) sfx.lose(); else sfx.win();
     if (mediated) {
       result = { title: 'Valtakunnansovittelija puuttui peliin',
         sub: 'Sovintoehdotus: 3,1 % kahdessa erässä.',
@@ -248,10 +327,12 @@
           }
         }
       } else {
+        var ta = Math.floor(tk.angle / 3) + Math.floor(tk.power / 3) * 100;
         if (keys.left) tk.angle = Math.min(180, tk.angle + 40 * dt);
         if (keys.right) tk.angle = Math.max(0, tk.angle - 40 * dt);
         if (keys.up) tk.power = Math.min(100, tk.power + 30 * dt);
         if (keys.down) tk.power = Math.max(10, tk.power - 30 * dt);
+        if (Math.floor(tk.angle / 3) + Math.floor(tk.power / 3) * 100 !== ta) sfx.tick();
       }
     } else if (state === 'fly') {
       var reports = null, lastW = null, owner = proj.length ? proj[0].owner : cur;
@@ -261,7 +342,7 @@
         stepProjectile(p, dt);
         p.trail.push(p.x, p.y); if (p.trail.length > 80) p.trail.splice(0, 2);
         if (p.cluster && !p.split && p.vy > 0) {
-          p.split = true; p.done = true;
+          p.split = true; p.done = true; sfx.pop();
           for (var k = 0; k < p.cluster; k++) {
             proj.push({ x: p.x, y: p.y, vx: p.vx + (k - (p.cluster - 1) / 2) * 45, vy: p.vy, w: p.w, owner: p.owner, trail: [], age: 1 });
           }
@@ -275,12 +356,14 @@
           lastW = p.w; p.outside = h === 'out';
         }
       });
+      whistleUpdate(proj.filter(function (p) { return !p.done; })[0]);
       if (reports && reports.length) proj.reports = (proj.reports || []).concat(reports);
       if (proj.every(function (p) { return p.done; })) {
+        whistleOff();
         var all = proj.reports || [];
         var w = proj[0].w;
         if (!all.length && proj.every(function (p) { return p.outside; })) {
-          showToast('Ohi kartalta', 'Vaatimus lähti ulkomaille.', '#c9d3df'); state = 'settle'; aiTimer = 1.0;
+          sfx.miss(); showToast('Ohi kartalta', 'Vaatimus lähti ulkomaille.', '#c9d3df'); state = 'settle'; aiTimer = 1.0;
         } else endShot(all, w, owner);
       }
     } else if (state === 'settle') {
@@ -525,6 +608,9 @@
   var KEYMAP = { ArrowLeft: 'left', a: 'left', A: 'left', ArrowRight: 'right', d: 'right', D: 'right',
     ArrowUp: 'up', w: 'up', W: 'up', ArrowDown: 'down', s: 'down', S: 'down' };
   document.addEventListener('keydown', function (e) {
+    if ((e.key === 'm' || e.key === 'M') && !(e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA'))) {
+      setSound(!soundOn); if (state !== 'over') e.preventDefault(); return;
+    }
     if (state === 'select') {
       if (!selArmed && document.activeElement !== canvas) return;
       if (e.target && (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT' || e.target.tagName === 'BUTTON')) return;
@@ -534,7 +620,7 @@
       else if (e.key >= '1' && e.key <= '3') n = +e.key - 1;
       else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); newGame(); return; }
       else return;
-      e.preventDefault(); selIdx = n; say('Valittuna: ' + MODES[n].title + ', ' + MODES[n].sub + '.'); draw();
+      e.preventDefault(); if (n !== selIdx) sfx.move(); selIdx = n; say('Valittuna: ' + MODES[n].title + ', ' + MODES[n].sub + '.'); draw();
       return;
     }
     if (state !== 'aim' || isAi(cur)) return;
@@ -542,7 +628,7 @@
     if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); fire(); return; }
     if (e.key >= '1' && e.key <= '3') {
       var i = +e.key - 1, tk = tanks[cur];
-      if (tk.ammo[i] > 0) { tk.weapon = i; syncWeaponSelect(); }
+      if (tk.ammo[i] > 0 && tk.weapon !== i) { tk.weapon = i; syncWeaponSelect(); sfx.click(); }
       e.preventDefault(); return;
     }
     var k = KEYMAP[e.key]; if (!k) return;
@@ -558,10 +644,12 @@
   });
   weaponSel.addEventListener('change', function () {
     if (state !== 'aim' || isAi(cur)) return;
-    tanks[cur].weapon = +weaponSel.value; weaponSel.blur(); canvas.focus({ preventScroll: true });
+    tanks[cur].weapon = +weaponSel.value; sfx.click(); weaponSel.blur(); canvas.focus({ preventScroll: true });
   });
   fireBtn.addEventListener('click', function () { fire(); fireBtn.blur(); canvas.focus({ preventScroll: true }); });
+  if (soundBtn) soundBtn.addEventListener('click', function () { setSound(!soundOn); soundBtn.blur(); if (soundOn) sfx.click(); });
   startBtn.addEventListener('click', function () {
+    audio();
     if (state === 'select') newGame(); else { openSelect(); last = performance.now(); requestAnimationFrame(selectLoop); }
     startBtn.blur(); canvas.focus({ preventScroll: true });
   });
@@ -589,7 +677,7 @@
       set: function (o) { if ('wind' in o) wind = o.wind; if ('hp0' in o) tanks[0].hp = o.hp0; if ('hp1' in o) tanks[1].hp = o.hp1; if ('shots' in o) shots = o.shots; if ('toast' in o) toast = o.toast; },
       best: function () { var b = null, me = tanks[cur], foe = tanks[1 - cur]; for (var a = 5; a <= 175; a += 1) for (var p = 20; p <= 100; p += 1) { var l = simulateLanding(me, a, p); if (!l) continue; var e = Math.hypot(l.x - foe.x, l.y - foe.y); if (!b || e < b.err) b = { angle: a, power: p, err: e }; } return b; },
       proj: function () { return proj.filter(function (p) { return !p.done; }).map(function (p) { return { x: Math.round(p.x), y: Math.round(p.y) }; }); },
-      draw: function () { draw(); }, canvas: canvas,
+      draw: function () { draw(); }, canvas: canvas, sfx: sfx, sound: function () { return { on: soundOn, ctx: AC && AC.state, whistle: !!whistle }; },
       select: function (i) { selIdx = i; newGame(); }, mode: function () { return mode; }
     };
   }
@@ -599,5 +687,5 @@
   tanks = SIDES.map(function (s, i) { var x = i ? 570 : 70; return { side: s, x: x, y: tankY(x), hp: 100, angle: i ? 132 : 48, power: 62, weapon: 0, ammo: [] }; });
   cur = 0; shots = 0; wind = 0; proj = []; booms = []; debris = []; state = 'select';
   window.addEventListener('resize', resize);
-  resize(); hud(); last = performance.now(); requestAnimationFrame(selectLoop);
+  setSound(soundOn); resize(); hud(); last = performance.now(); requestAnimationFrame(selectLoop);
 })();

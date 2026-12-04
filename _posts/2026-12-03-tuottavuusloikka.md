@@ -24,6 +24,7 @@ Pelaat veronmaksajaa, joka matkaa salkku kädessä kohti eduskuntaa. Matkalla ke
   </div>
   <div class="vmi-side">
     <button type="button" class="fipo-btn fipo-start loikka-start">Aloita</button>
+    <button type="button" class="fipo-btn loikka-sound" aria-label="Ääni päälle tai pois" aria-pressed="true">🔊 Ääni</button>
     <table class="vmi-table vmi-stats">
       <tbody>
         <tr><th scope="row">Verotulot</th><td class="loikka-score">0 M€</td></tr>
@@ -47,7 +48,7 @@ Pelaat veronmaksajaa, joka matkaa salkku kädessä kohti eduskuntaa. Matkalla ke
       <button type="button" class="fipo-btn" data-hold="jump" aria-label="Hyppää">Hyppy</button>
       <button type="button" class="fipo-btn" data-hold="right" aria-label="Oikealle">→</button>
     </div>
-    <p class="vmi-keys">Nuolet tai A/D liikuttavat, välilyönti, W tai nuoli ylös hyppää. Pidä hyppyä pohjassa, niin loikka on pidempi. P pitää tauon.</p>
+    <p class="vmi-keys">Nuolet tai A/D liikuttavat, välilyönti, W tai nuoli ylös hyppää. Pidä hyppyä pohjassa, niin loikka on pidempi. P pitää tauon ja M vaihtaa äänen.</p>
   </div>
 </div>
 
