@@ -49,5 +49,6 @@
     {% elsif page.class == "page-template" %}
         {% include page-scripts.html %}
     {% endif %}
+{% if page.tags contains 'peli' %}<script src="{{ '/assets/js/pelit-mobiili.js' | relative_url }}"></script>{% endif %}
 </body>
 </html>
