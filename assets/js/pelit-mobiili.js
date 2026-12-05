@@ -96,7 +96,7 @@
     }
     if (X) {
       tool('↗', 'Avaa blogikirjoitus', function () { window.open(window.peliX.post, '_blank', 'noopener'); }, 'peli-exit');
-      if (root.requestFullscreen || root.webkitRequestFullscreen) tool('⛶', 'Koko näyttö', function () {
+      if (document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen) tool('⛶', 'Koko näyttö', function () {
         if (document.fullscreenElement || document.webkitFullscreenElement) leaveFs(); else goFull();
       });
     } else tool('✕', 'Poistu koko ruudun tilasta', exit, 'peli-exit');
@@ -112,6 +112,23 @@
       if (sound) new MutationObserver(function () { soundTool.textContent = sound.textContent.indexOf('🔇') >= 0 ? '🔇' : '🔊'; }).observe(sound, { childList: true, characterData: true, subtree: true, attributes: true });
     }
     root.appendChild(tools);
+    // the toolbar sits right beside the board (on phones in portrait it stays across the top)
+    var side = root.querySelector('.vmi-side, .fipo-side');
+    function placeTools() {
+      tools.classList.remove('placed'); tools.style.left = tools.style.top = '';
+      if (!on || (touch && cfg.orient === 'portrait')) return;
+      var r = canvas.getBoundingClientRect(), rr = root.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      var tw = tools.offsetWidth, th = tools.offsetHeight;
+      var lim = rr.right - 8;
+      if (side && getComputedStyle(side).display !== 'none') lim = Math.min(lim, side.getBoundingClientRect().left - 12);
+      var left = Math.min(r.right + 12, lim - tw) - rr.left;
+      var top = Math.max(8, Math.min(r.top - rr.top + (r.height - th) / 2, rr.height - th - 8));
+      tools.style.left = Math.round(left) + 'px'; tools.style.top = Math.round(top) + 'px';
+      tools.classList.add('placed');
+    }
+    window.addEventListener('resize', function () { if (on) requestAnimationFrame(placeTools); });
+    if (window.ResizeObserver) new ResizeObserver(function () { if (on) placeTools(); }).observe(canvas);
 
     // on the desktop the hint is the game's own keyboard help
     var keysEl = root.querySelector('.vmi-keys, .fipo-keys');
@@ -131,6 +148,8 @@
     function enter() {
       if (on) return;
       on = true;
+      // ask for full screen first, while the click still counts as a user gesture
+      if (!X) goFull();
       // lift the game out of the page so that no header or stacking context can cover it
       if (!holder) { holder = document.createComment('peli'); }
       root.parentNode.insertBefore(holder, root);
@@ -139,7 +158,6 @@
       host.appendChild(root);
       root.classList.add('peli-vaaka'); html.classList.add('peli-vaaka-on');
       savedScale = window.gameMaxScale; window.gameMaxScale = 8;
-      if (!X) goFull();
       emit(true);
       [60, 400, 900, 1500].forEach(function (ms) { setTimeout(relayout, ms); }); // full-screen animations take a moment
       if (touch || !X) { hint.classList.add('show'); clearTimeout(hintT); hintT = setTimeout(function () { hint.classList.remove('show'); }, 4500); }
@@ -147,10 +165,11 @@
       else setTimeout(function () { canvas.focus({ preventScroll: true }); }, 120);
     }
     function goFull() {
-      var req = root.requestFullscreen || root.webkitRequestFullscreen;
+      // the whole page goes full screen and the game covers it; a moved element can be refused
+      var el = document.documentElement, req = el.requestFullscreen || el.webkitRequestFullscreen;
       if (!req) return;
       try {
-        var p = req.call(root, { navigationUI: 'hide' });
+        var p = req.call(el, { navigationUI: 'hide' });
         if (p && p.then) p.then(lock, function () { /* CSS full screen stays */ });
         else lock();
       } catch (e) { /* CSS full screen stays */ }
