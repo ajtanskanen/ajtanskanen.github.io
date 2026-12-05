@@ -139,7 +139,7 @@
     if (window.MutationObserver) {
       if (start) new MutationObserver(function () { startPill.textContent = start.textContent; }).observe(start, { childList: true, characterData: true, subtree: true });
       if (sound) new MutationObserver(function () { soundTool.textContent = sound.textContent.indexOf('🔇') >= 0 ? '🔇' : '🔊'; }).observe(sound, { childList: true, characterData: true, subtree: true, attributes: true });
-      if (weapon) { syncWeapon(); new MutationObserver(function () { syncWeapon(); if (on) placeTools(); }).observe(weapon, { childList: true, attributes: true, attributeFilter: ['disabled'] }); }
+      if (weapon) { syncWeapon(); new MutationObserver(function () { syncWeapon(); if (on) placeTools(); }).observe(weapon, { childList: true, attributes: true, attributeFilter: ['disabled', 'data-side'] }); }
     }
     root.appendChild(corner);
     root.appendChild(tools);
@@ -152,7 +152,10 @@
       var rr = root.getBoundingClientRect(), cb = corner.getBoundingClientRect().bottom - rr.top + 8;
       if (weaponTool) {
         var cr = canvas.getBoundingClientRect();
-        weaponTool.style.left = Math.round(Math.max(0, cr.left - rr.left) + 12) + 'px'; // bottom left, clear of the key help
+        // bottom corner on the side of the player whose weapon it is (in two-player games it follows the turn)
+        var wl = Math.max(0, cr.left - rr.left) + 12;
+        if (weapon.getAttribute('data-side') === '1') wl = Math.min(cr.right, rr.right) - rr.left - weaponTool.offsetWidth - 12;
+        weaponTool.style.left = Math.round(wl) + 'px';
         weaponTool.style.top = Math.round(cr.bottom - rr.top - weaponTool.offsetHeight - 10) + 'px';
       }
       if (side && getComputedStyle(side).display !== 'none') {

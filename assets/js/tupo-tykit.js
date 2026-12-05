@@ -193,6 +193,8 @@
     });
     weaponSel.value = String(tk.weapon);
     weaponSel.disabled = isAi(cur) || state !== 'aim';
+    // the side whose turn it is (left 0, right 1), so the full-screen weapon button can sit by that tank
+    weaponSel.setAttribute('data-side', cur);
   }
 
   // ---------- firing ----------
