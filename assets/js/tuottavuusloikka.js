@@ -168,7 +168,7 @@
   }
 
   function finish(win) {
-    state = 'over'; if (win) sfx.win(); else sfx.lose();
+    state = 'over'; endT = performance.now(); if (win) sfx.win(); else sfx.lose();
     if (win) {
       score += lives * 100;
       result = { title: 'Budjetti hyväksytty!', sub: 'Verotuloja ' + score + ' M€. Tuottavuus loikkasi perille.' };
@@ -695,9 +695,10 @@
     startBtn.blur(); canvas.focus({ preventScroll: true });
   });
 
-  // In the embed, a tap on the board starts a new game
-  if (EMBED) canvas.addEventListener('pointerdown', function () {
-    if (state !== 'run' && state !== 'pause' && state !== 'dying') { start(); canvas.focus({ preventScroll: true }); }
+  // a tap on the board after the game has ended starts a new one (not right away, so the last tap of a game does not)
+  var endT = 0;
+  canvas.addEventListener('pointerdown', function () {
+    if (state !== 'run' && state !== 'pause' && state !== 'dying' && performance.now() - endT > 700) { start(); canvas.focus({ preventScroll: true }); }
   });
 
   // Test hook, only active with #loikka-debug in the URL

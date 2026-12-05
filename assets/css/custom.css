@@ -235,9 +235,16 @@ html .peli-vaaka .peli-tools.peli-over .peli-fire { font-size: 1.6rem; }
 .peli-tools select:empty { display: none; } /* TUPO weapons appear once the match starts */
 .peli-tools select { font-size: 1.05rem; -webkit-appearance: none; appearance: none; padding: 6px 0; text-align-last: center; }
 /* exit and sound in the top right corner */
-.peli-vaaka .peli-tools.peli-corner { top: max(8px, env(safe-area-inset-top)); transform: none; flex-direction: row; width: auto; }
+.peli-vaaka .peli-tools.peli-corner { top: max(8px, env(safe-area-inset-top)); transform: none; flex-direction: row-reverse; width: auto; } /* ✕ furthest in the corner */
 .peli-tools.peli-corner button { width: 54px; min-height: 50px; font-size: 2rem; }
 .peli-touch .peli-vaaka[data-orient="landscape"] .peli-tools.peli-corner { flex-direction: column; width: 90px; }
+.peli-weapon { display: none; }
+.peli-vaaka .peli-weapon { display: flex; flex-direction: column; align-items: center; position: absolute; z-index: 5; min-width: 150px; padding: 6px 16px; border: 2px solid rgba(255,255,255,0.7);
+  border-radius: 14px; background: rgba(15, 29, 43, 0.72); color: #fff; cursor: pointer; font: 700 1.6rem/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+.peli-vaaka .peli-weapon small { font-size: 1.1rem; font-weight: 600; opacity: 0.8; }
+.peli-vaaka .peli-weapon:hover:not(:disabled) { background: rgba(15, 29, 43, 0.88); }
+.peli-vaaka .peli-weapon:disabled { opacity: 0.45; cursor: default; }
+.peli-vaaka .peli-weapon[hidden] { display: none; }
 .peli-touch .peli-vaaka[data-orient="landscape"] .peli-tools.peli-corner button { width: 90px; }
 /* the other buttons above the score panel, as wide as it */
 html .peli-vaaka .peli-tools.peli-over { flex-direction: column; }

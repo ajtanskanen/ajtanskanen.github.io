@@ -363,7 +363,7 @@
   }
 
   function finish(won) {
-    state = 'over';
+    state = 'over'; endT = performance.now();
     var mins = Math.floor(elapsed / 60), secs = Math.floor(elapsed % 60);
     var time = mins + ' min ' + secs + ' s';
     if (won) {
@@ -604,6 +604,9 @@
     b.addEventListener('pointerup', off); b.addEventListener('pointerleave', off); b.addEventListener('pointercancel', off);
     b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
   });
+  // a tap on the board after the game has ended starts a new one (not right away, so the last tap of a game does not)
+  var endT = 0;
+  canvas.addEventListener('pointerdown', function () { if ((state === 'idle' || state === 'over') && performance.now() - endT > 700) startBtn.click(); });
   startBtn.addEventListener('click', function () {
     if (state === 'run' || state === 'pause') togglePause(); else newGame();
     startBtn.blur(); canvas.focus({ preventScroll: true });

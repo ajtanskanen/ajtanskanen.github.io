@@ -271,7 +271,7 @@
   }
 
   function finish(winner, mediated) {
-    state = 'over'; whistleOff();
+    state = 'over'; endT = performance.now(); whistleOff();
     if (mediated) sfx.gavel(); else if (winner < 0) sfx.lose(); else if (mode === '2') sfx.win(); else if (isAi(winner)) sfx.lose(); else sfx.win();
     if (mediated) {
       result = { title: 'Valtakunnansovittelija puuttui peliin',
@@ -663,6 +663,9 @@
     }
     selArmed = true;
   });
+  // a tap on the board after the game has ended starts a new one (not right away, so the last tap of a game does not)
+  var endT = 0;
+  canvas.addEventListener('pointerdown', function () { if (state === 'over' && performance.now() - endT > 700) startBtn.click(); });
 
   // Test hook, only active with #tupo-debug in the URL
   if (location.hash === '#tupo-debug') {

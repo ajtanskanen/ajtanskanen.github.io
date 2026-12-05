@@ -265,7 +265,7 @@
   }
 
   function finish(kind) {
-    state = 'over'; engineOff();
+    state = 'over'; endT = performance.now(); engineOff();
     if (kind === 'finish') {
       votes += Math.round(timeLeft * 20);
       result = votes >= threshold
@@ -740,6 +740,9 @@
   });
 
   if (soundBtn) soundBtn.addEventListener('click', function () { setSound(!soundOn); soundBtn.blur(); if (soundOn) sfx.ballot(); });
+  // a tap on the board after the game has ended starts a new one (not right away, so the last tap of a game does not)
+  var endT = 0;
+  canvas.addEventListener('pointerdown', function () { if ((state === 'idle' || state === 'over') && performance.now() - endT > 700) startBtn.click(); });
   startBtn.addEventListener('click', function () {
     audio();
     if (state === 'run' || state === 'pause') togglePause(); else if (state !== 'count') start();

@@ -327,13 +327,13 @@
     if (won && oppIdx < 2) { oppIdx++; startMatch(); return; }
     saveBest();
     if (won) {
-      setPhase('victory', 0);
+      setPhase('victory', 0); endT = performance.now();
       say(side().key === 'young'
         ? p1.def.name + ' voitti kaikki kolme. Seuraavana aamuna työeläkemaksu lähti taas palkasta, kuten kaikilta muiltakin. Huoltosuhde voitti, niin kuin aina. Pisteet ' + fmt(score) + '.'
         : p1.def.name + ' voitti kaikki kolme. Seuraavana kuussa eläke tuli tilille, nuorten maksamista maksuista. Huoltosuhde voitti, niin kuin aina. Pisteet ' + fmt(score) + '.');
       startBtn.textContent = 'Uusi peli';
     } else {
-      setPhase('over', 0);
+      setPhase('over', 0); endT = performance.now();
       say(p2.def.name + ' voitti. Jatka samasta ottelusta, mutta pisteet puolittuvat.');
       startBtn.textContent = 'Jatka';
     }
@@ -1173,6 +1173,9 @@
     b.addEventListener('pointerup', off); b.addEventListener('pointerleave', off); b.addEventListener('pointercancel', off);
     b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
   });
+  // a tap on the board after the game has ended starts a new one (not right away, so the last tap of a game does not)
+  var endT = 0;
+  canvas.addEventListener('pointerdown', function () { if (!paused && (phase === 'idle' || phase === 'over' || phase === 'victory') && performance.now() - endT > 700) startBtn.click(); });
   // tap a card on the select screens
   canvas.addEventListener('pointerdown', function (e) {
     if (phase !== 'select' || paused || selLock > 0) return;

@@ -681,7 +681,7 @@
   }
 
   function finish(won) {
-    state = 'over';
+    state = 'over'; endT = performance.now();
     var time = Math.floor(elapsed / 60) + ' min ' + Math.floor(elapsed % 60) + ' s';
     if (won) {
       if (deal) money += DEAL_BONUS;
@@ -961,6 +961,9 @@
     showToast(weapon === 'shotgun' ? 'Tyynyhaulikko' : 'Väriläiskäase', weapon === 'shotgun' ? shells + ' panosta jäljellä' : ammo + ' maalikuulaa', '#d6eaf8');
   }
   if (swapBtn) swapBtn.addEventListener('click', function (e) { e.preventDefault(); switchWeapon(null); swapBtn.blur(); });
+  // a tap on the board after the game has ended starts a new one (not right away, so the last tap of a game does not)
+  var endT = 0;
+  canvas.addEventListener('pointerdown', function () { if ((state === 'idle' || state === 'over') && performance.now() - endT > 700) startBtn.click(); });
   // mouse look: click the view to lock the pointer, click again to shoot, Esc to release
   canvas.addEventListener('mousedown', function () {
     if (state !== 'run') return;

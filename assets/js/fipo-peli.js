@@ -229,7 +229,7 @@
   function hideChoice() { if (choiceEl) choiceEl.hidden = true; }
 
   function finish(won) {
-    state = won ? 'won' : 'over';
+    state = won ? 'won' : 'over'; endT = performance.now();
     if (PRO && !won && (rules.fipo || rules.path)) state = 'choice';
     if (total > best) { best = total; try { localStorage.setItem(BEST_KEY, String(best)); } catch (e) {} }
     startBtn.textContent = state === 'choice' ? 'Yritä uudelleen' : 'Uusi peli';
@@ -396,6 +396,9 @@
     startBtn.blur(); canvas.focus({ preventScroll: true });
   });
 
+  // a tap on the board after the game has ended starts a new one (not right away, so the last tap of a game does not)
+  var endT = 0;
+  canvas.addEventListener('pointerdown', function () { if ((state === 'idle' || state === 'over' || state === 'won') && performance.now() - endT > 700) startBtn.click(); });
   // swipe/tap on the board
   var touch = null;
   canvas.addEventListener('touchstart', function (e) {

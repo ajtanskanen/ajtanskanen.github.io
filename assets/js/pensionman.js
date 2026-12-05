@@ -316,7 +316,7 @@
   }
 
   function gameOver() {
-    state = 'over';
+    state = 'over'; endT = performance.now();
     if (score > best) { best = score; try { localStorage.setItem(BEST_KEY, String(best)); } catch (e) { /* ignore */ } }
     say('Työura päättyi. Omaisuutta kertyi ' + fmt(score) + ' € ja eläketurvaa ' + fmt(pension) + ' €/kk. Eläkeikä on nyt ' + ageText(ageMonths) + '.');
     hud();
@@ -600,6 +600,9 @@
     touch0 = { x: t.clientX, y: t.clientY };
   }, { passive: false });
   canvas.addEventListener('touchend', function () { touch0 = null; });
+  // a tap on the board after the game has ended starts a new one (not right away, so the last tap of a game does not)
+  var endT = 0;
+  canvas.addEventListener('pointerdown', function () { if ((state === 'idle' || state === 'over') && performance.now() - endT > 700) startBtn.click(); });
   startBtn.addEventListener('click', function () { newGame(); startBtn.blur(); canvas.focus({ preventScroll: true }); });
 
   // Test hook, only active with #jahti-debug in the URL

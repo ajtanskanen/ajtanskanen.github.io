@@ -110,13 +110,36 @@
       fireTool.disabled = fire.disabled; // greyed out while the computer aims
       new MutationObserver(function () { fireTool.disabled = fire.disabled; }).observe(fire, { attributes: true, attributeFilter: ['disabled'] });
     }
-    var weapon = root.querySelector('.tupo-weapon');
-    if (weapon) tools.appendChild(weapon);
+    // TUPO weapon: one button over the board that steps to the next weapon with ammo left
+    var weapon = root.querySelector('.tupo-weapon'), weaponTool = null;
+    if (weapon) {
+      weaponTool = document.createElement('button'); weaponTool.type = 'button'; weaponTool.className = 'peli-weapon';
+      weaponTool.setAttribute('aria-label', 'Vaihda asetta');
+      weaponTool.addEventListener('click', function (e) {
+        e.preventDefault(); weaponTool.blur();
+        var o = weapon.options, n = o.length, i = weapon.selectedIndex;
+        if (weapon.disabled || !n) return;
+        for (var k = 1; k <= n; k++) {
+          var j = (i + k) % n;
+          if (!o[j].disabled) { if (j !== i) { weapon.selectedIndex = j; weapon.dispatchEvent(new Event('change', { bubbles: true })); } break; }
+        }
+        syncWeapon();
+      });
+      root.appendChild(weaponTool);
+    }
+    function syncWeapon() {
+      if (!weaponTool) return;
+      var o = weapon.options[weapon.selectedIndex];
+      weaponTool.hidden = !o;
+      weaponTool.disabled = weapon.disabled;
+      weaponTool.innerHTML = o ? '<span class="peli-weapon-name"></span><small>vaihda ⟳</small>' : '';
+      if (o) weaponTool.firstChild.textContent = o.textContent;
+    }
     // mirror the game's own start and sound buttons
     if (window.MutationObserver) {
       if (start) new MutationObserver(function () { startPill.textContent = start.textContent; }).observe(start, { childList: true, characterData: true, subtree: true });
       if (sound) new MutationObserver(function () { soundTool.textContent = sound.textContent.indexOf('🔇') >= 0 ? '🔇' : '🔊'; }).observe(sound, { childList: true, characterData: true, subtree: true, attributes: true });
-      if (weapon) new MutationObserver(function () { if (on) placeTools(); }).observe(weapon, { childList: true });
+      if (weapon) { syncWeapon(); new MutationObserver(function () { syncWeapon(); if (on) placeTools(); }).observe(weapon, { childList: true, attributes: true, attributeFilter: ['disabled'] }); }
     }
     root.appendChild(corner);
     root.appendChild(tools);
@@ -127,6 +150,11 @@
       if (side) side.style.top = side.style.transform = '';
       if (!on || (touch && cfg.orient === 'portrait')) return;
       var rr = root.getBoundingClientRect(), cb = corner.getBoundingClientRect().bottom - rr.top + 8;
+      if (weaponTool) {
+        var cr = canvas.getBoundingClientRect();
+        weaponTool.style.left = Math.round(Math.max(0, cr.left - rr.left) + 12) + 'px'; // bottom left, clear of the key help
+        weaponTool.style.top = Math.round(cr.bottom - rr.top - weaponTool.offsetHeight - 10) + 'px';
+      }
       if (side && getComputedStyle(side).display !== 'none') {
         var sr = side.getBoundingClientRect();
         tools.classList.add('placed', 'peli-over'); tools.style.width = sr.width + 'px';
@@ -300,7 +328,7 @@
     }
     function ours(e) {
       var tg = e.target;
-      if (!on || (tg.closest && tg.closest('.peli-tools, .peli-rotate, .fipo-choice'))) return false;
+      if (!on || (tg.closest && tg.closest('.peli-tools, .peli-weapon, .peli-rotate, .fipo-choice'))) return false;
       return true;
     }
     root.addEventListener('touchstart', function (e) {
@@ -315,7 +343,7 @@
     }, { passive: false });
     root.addEventListener('touchmove', function (e) {
       if (!on) return;
-      if (e.cancelable && !(e.target.closest && e.target.closest('.peli-tools'))) e.preventDefault();
+      if (e.cancelable && !(e.target.closest && e.target.closest('.peli-tools, .peli-weapon'))) e.preventDefault();
       Array.prototype.forEach.call(e.changedTouches, function (c) {
         var t = tracks[c.identifier]; if (!t) return;
         t.x = c.clientX; t.y = c.clientY; move(t);

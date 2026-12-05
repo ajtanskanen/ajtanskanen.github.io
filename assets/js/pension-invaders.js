@@ -181,7 +181,7 @@
   }
 
   function end(why) {
-    state = 'over'; endWhy = why || ''; startBtn.textContent = 'Uusi peli'; stopUfoSound();
+    state = 'over'; endT = performance.now(); endWhy = why || ''; startBtn.textContent = 'Uusi peli'; stopUfoSound();
     if (score > best) { best = score; try { localStorage.setItem('pinv-best', String(best)); } catch (e) {} }
     msg(why === 'invaded' ? 'Uhat ehtivät perille. Peli päättyi, pisteet ' + score + '.' : 'Eläkerahasto ehtyi. Peli päättyi, pisteet ' + score + '.');
     hud(); draw();
@@ -702,6 +702,9 @@
     b.addEventListener('pointerleave', off); b.addEventListener('pointercancel', off);
   });
 
+  // a tap on the board after the game has ended starts a new one (not right away, so the last tap of a game does not)
+  var endT = 0;
+  canvas.addEventListener('pointerdown', function () { if ((state === 'idle' || state === 'over') && performance.now() - endT > 700) startBtn.click(); });
   startBtn.addEventListener('click', function () {
     if (state === 'run' || state === 'pause') togglePause(); else start();
     startBtn.blur(); canvas.focus({ preventScroll: true });
