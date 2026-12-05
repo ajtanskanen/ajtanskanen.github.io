@@ -99,6 +99,9 @@
 .tupo-board-wrap { width: min(768px, calc(100vw - 32px)); }
 .tupo-game .vmi-side { width: 230px; }
 .tupo-game .vmi-pad { grid-template-columns: 1fr 1fr; }
+.miljoona-board-wrap { width: min(768px, calc(100vw - 32px)); }
+.miljoona-game .vmi-side { width: 230px; }
+.miljoona-game .vmi-pad { grid-template-columns: 1fr 1fr; }
 .tupo-game select { width: 100%; margin: 0 0 10px; padding: 6px 8px; border: 1px solid #c9d3df; border-radius: 6px; background: #fff; font: 500 1.4rem/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #15212a; }
 .tupo-game label { display: block; margin: 0 0 3px; font: 600 1.2rem/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #738a94; text-transform: uppercase; letter-spacing: 0.04em; }
 .tupo-fire { width: 100%; margin: 4px 0 10px; padding: 12px 0; font-size: 1.6rem; background: #c0392b; }

@@ -1,0 +1,27 @@
+<div id="elakemiljoona" class="vmi-game miljoona-game" markdown="0">
+  <div class="vmi-board-wrap miljoona-board-wrap">
+    <canvas class="vmi-board miljoona-board" tabindex="0" aria-label="Pelinäkymä: työeläkevisan kysymys ja neljä vastausvaihtoehtoa"></canvas>
+    <p class="vmi-msg miljoona-msg" role="status" aria-live="polite"></p>
+  </div>
+  <div class="vmi-side">
+    <button type="button" class="fipo-btn fipo-start miljoona-start">Aloita</button>
+    <button type="button" class="fipo-btn miljoona-sound" aria-label="Ääni päälle tai pois" aria-pressed="true">🔊 Ääni</button>
+    <table class="vmi-table vmi-stats">
+      <tbody>
+        <tr><th scope="row">Kysymys</th><td class="miljoona-q">–</td></tr>
+        <tr><th scope="row">Potti</th><td class="miljoona-pot">–</td></tr>
+        <tr><th scope="row">Turvataso</th><td class="miljoona-safe">–</td></tr>
+        <tr><th scope="row">Paras</th><td class="miljoona-best">–</td></tr>
+      </tbody>
+    </table>
+    <div class="vmi-pad">
+      <button type="button" class="fipo-btn" data-ans="0">A</button>
+      <button type="button" class="fipo-btn" data-ans="1">B</button>
+      <button type="button" class="fipo-btn" data-ans="2">C</button>
+      <button type="button" class="fipo-btn" data-ans="3">D</button>
+    </div>
+    <p class="vmi-keys">Valitse vastaus napauttamalla tai näppäimillä A–D ja lukitse se napauttamalla uudelleen tai Enterillä. I taittaa indeksin, K kysyy aktuaarilta, O tilaa eläkeotteen ja E jättää eläkkeelle. M vaihtaa äänen.</p>
+  </div>
+</div>
+
+<script src="/assets/js/elakemiljoona.js" defer></script>

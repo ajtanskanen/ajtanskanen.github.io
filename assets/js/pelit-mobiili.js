@@ -65,6 +65,7 @@
     elakelinna: { orient: 'landscape', gest: 'stick', hint: 'Vasen peukalo: vedä liikkuaksesi. Oikea peukalo: paina heittääksesi.' },
     elakelinna3d: { orient: 'landscape', gest: 'fps', hint: 'Vasen peukalo kävelee. Oikealla: vedä sivulle kääntyäksesi, napauta ampuaksesi.' },
     'pension-invaders': { orient: 'portrait', gest: 'shoot', hint: 'Kosketus ampuu. Vedä sivulle liikkuaksesi.' },
+    elakemiljoona: { orient: 'landscape', gest: 'own', hint: 'Napauta vastausta ja lukitse se napauttamalla uudelleen.' },
     'fipo-peli': { orient: 'portrait', gest: 'own', hint: 'Napauta kääntääksesi, pyyhkäise sivulle siirtääksesi, alas pudottaaksesi.' }
   };
   var cfg = FULL[root.id];
