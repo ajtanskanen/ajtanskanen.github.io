@@ -1,4 +1,4 @@
-/* Eläkemiljoona: a twelve-step quiz on Finnish earnings-related pensions.
+/* Eläkemiljoona: a fifteen-step quiz on Finnish earnings-related pensions.
    Each correct answer climbs the prize ladder. Two steps are safe levels, three lifelines help once each,
    and you may retire at any point with what you have. The last questions stump most actuaries. */
 (function () {
@@ -17,12 +17,12 @@
   var FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
 
   // ---------- the prize ladder ----------
-  var PRIZES = [100, 200, 500, 1000, 2000, 5000, 10000, 25000, 50000, 100000, 250000, 1000000];
-  var SAFE = { 3: 'Takuueläke', 7: 'Kertynyt eläke' }; // index of the step that is safe once answered
+  var PRIZES = [100, 200, 500, 1000, 2000, 3000, 5000, 10000, 20000, 50000, 75000, 100000, 250000, 500000, 1000000];
+  var SAFE = { 3: 'Takuueläke', 9: 'Kertynyt eläke' }; // index of the step that is safe once answered
   // how often the actuary's favourite is right, step by step
-  var ACTUARY = [0.95, 0.93, 0.9, 0.86, 0.82, 0.76, 0.7, 0.64, 0.58, 0.52, 0.47, 0.42];
+  var ACTUARY = [0.95, 0.94, 0.92, 0.89, 0.86, 0.82, 0.78, 0.73, 0.68, 0.63, 0.58, 0.53, 0.48, 0.44, 0.4];
 
-  // ---------- questions: three per step, the right answer is always c (shuffled when asked) ----------
+  // ---------- questions: three or four per step, easiest first; the answers are shuffled when asked ----------
   // a: answers, c: index of the right one, e: explanation shown after answering
   var Q = [
     [ // 1 – 100 €
@@ -80,7 +80,7 @@
         a: ['40 %', '50 %', '60 %', '80 %'], c: 2,
         e: 'Täysi työkyvyttömyyseläke edellyttää, että työkyky on alentunut vähintään kolme viidesosaa eli 60 prosenttia.' }
     ],
-    [ // 6 – 5 000 €
+    [ // 6 – 3 000 €
       { q: 'Mikä on ensimmäinen ikäluokka, jonka alin vanhuuseläkeikä sidotaan elinajanodotteeseen?',
         a: ['1955', '1962', '1965', '1970'], c: 2,
         e: 'Vuonna 1965 ja myöhemmin syntyneiden eläkeikä riippuu elinajanodotteen kehityksestä. Vuosina 1962–1964 syntyneillä alin vanhuuseläkeikä on 65 vuotta.' },
@@ -91,7 +91,7 @@
         a: ['5 vuotta', '10 vuotta tai kunnes nuorin lapsi täyttää 18', '15 vuotta', 'Koko loppuelämän'], c: 1,
         e: 'Vuoden 2022 perhe-eläkeuudistuksessa nuorempien leskien leskeneläke muuttui määräaikaiseksi. Sitä maksetaan 10 vuotta tai siihen asti, kun nuorin lapsi täyttää 18 vuotta, jos se on myöhemmin.' }
     ],
-    [ // 7 – 10 000 €
+    [ // 7 – 5 000 €
       { q: 'Ennen vuotta 2017 eläkettä karttui 63–67-vuotiaana ns. superkarttumalla. Kuinka paljon vuodessa?',
         a: ['1,9 %', '2,5 %', '3,5 %', '4,5 %'], c: 3,
         e: 'Vuosina 2005–2016 eläkettä karttui 63–67-vuotiaana 4,5 prosenttia vuosiansioista. Vuoden 2017 uudistus poisti superkarttuman.' },
@@ -102,7 +102,18 @@
         a: ['25 vuotta', '30 vuotta', '38 vuotta', '40 vuotta'], c: 2,
         e: 'Työuraeläke tuli vuoden 2017 uudistuksessa. Se edellyttää 63 vuoden ikää, 38 vuotta rasittavaa ja kuluttavaa työtä sekä heikentynyttä työkykyä.' }
     ],
-    [ // 8 – 25 000 € (safe)
+    [ // 8 – 10 000 €
+      { q: 'Minä vuonna takuueläke otettiin käyttöön?',
+        a: ['2005', '2008', '2011', '2017'], c: 2,
+        e: 'Takuueläke tuli voimaan maaliskuussa 2011. Se takaa vähimmäiseläkkeen niille, joiden muut eläkkeet jäävät pieniksi.' },
+      { q: 'Minkä etuuden osittainen varhennettu vanhuuseläke korvasi vuonna 2017?',
+        a: ['Yksilöllisen varhaiseläkkeen', 'Osa-aikaeläkkeen', 'Työttömyyseläkkeen', 'Kuntoutustuen'], c: 1,
+        e: 'Osa-aikaeläke poistui vuoden 2017 uudistuksessa, ja tilalle tuli osittainen varhennettu vanhuuseläke. Sitä voi saada ilman, että työaikaa lyhennetään.' },
+      { q: 'Kuinka paljon kansaneläke pienenee, kun työeläke ylittää tulorajan?',
+        a: ['25 senttiä euroa kohden', '50 senttiä euroa kohden', '75 senttiä euroa kohden', 'Euron euroa kohden'], c: 1,
+        e: 'Kansaneläke on työeläkevähenteinen: se pienenee 50 prosenttia siitä osasta työeläkettä, joka ylittää tulorajan. Riittävän suurella työeläkkeellä kansaneläkettä ei makseta.' }
+    ],
+    [ // 9 – 20 000 €
       { q: 'Minä vuonna elinaikakerrointa alettiin soveltaa alkaviin työeläkkeisiin?',
         a: ['2005', '2010', '2017', '2025'], c: 1,
         e: 'Elinaikakerroin päätettiin vuoden 2005 uudistuksessa, mutta sitä alettiin soveltaa vuonna 2010 alkaviin eläkkeisiin.' },
@@ -113,7 +124,18 @@
         a: ['1977', '1996', '2005', '2017'], c: 1,
         e: 'Taitettu indeksi, jossa palkkojen paino on 20 ja hintojen 80 prosenttia, on ollut käytössä vuodesta 1996.' }
     ],
-    [ // 9 – 50 000 €
+    [ // 10 – 50 000 € (safe)
+      { q: 'Vuosina 2005–2016 vanhuuseläkkeelle sai jäädä joustavasti minkä ikävälin aikana?',
+        a: ['62–65 vuotta', '63–68 vuotta', '63–70 vuotta', '65–68 vuotta'], c: 1,
+        e: 'Vuoden 2005 uudistus toi joustavan eläkeiän 63–68 vuotta. Vuoden 2017 uudistus korvasi sen ikäluokittain nousevalla alimmalla vanhuuseläkeiällä.' },
+      { q: 'Kuinka paljon varhennettu vanhuuseläke pieneni kuukautta kohden ennen vuotta 2017?',
+        a: ['0,4 %', '0,5 %', '0,6 %', '0,7 %'], c: 2,
+        e: 'Ennen vuotta 2017 vanhuuseläkkeen sai varhennettuna 62-vuotiaana, ja varhennusvähennys oli 0,6 prosenttia kuukaudessa. Nykyään osittaisessa varhentamisessa vähennys on 0,4 prosenttia.' },
+      { q: 'Ennen vuotta 2017 lykkäyskorotusta sai, kun vanhuuseläkkeen aloitusta lykkäsi minkä iän yli?',
+        a: ['63 vuoden', '65 vuoden', '67 vuoden', '68 vuoden'], c: 3,
+        e: 'Vuosina 2005–2016 lykkäyskorotus oli 0,4 prosenttia kuukaudessa, mutta vasta 68 vuoden iän jälkeen. Nykyään korotusta saa jo alimman vanhuuseläkeiän jälkeen.' }
+    ],
+    [ // 11 – 75 000 €
       { q: 'Kuinka suuri osa elinajanodotteen kasvusta siirtyy alimpaan vanhuuseläkeikään?',
         a: ['Yksi kolmasosa', 'Puolet', 'Kaksi kolmasosaa', 'Koko kasvu'], c: 2,
         e: 'Vuoden 2017 uudistuksessa tavoitteeksi otettiin, että työssäolon ja eläkkeelläolon suhde pysyy ennallaan. Siksi eläkeikä nousee noin kaksi kolmasosaa elinajanodotteen kasvusta.' },
@@ -124,7 +146,7 @@
         a: ['1,5 %', '1,7 %', '1,9 %', '2,0 %'], c: 1,
         e: 'Siirtymäkaudella 2017–2025 eläkettä karttui 53–62-vuotiaana 1,7 prosenttia vuosiansioista. Samaan aikaan näiden ikäisten työntekijän eläkemaksu oli korkeampi.' }
     ],
-    [ // 10 – 100 000 €
+    [ // 12 – 100 000 €
       { q: 'Vuosina 1996–2004 TEL-eläke laskettiin kunkin työsuhteen viimeisten vuosien ansioista. Kuinka monen vuoden?',
         a: ['2 vuoden', '4 vuoden', '10 vuoden', '15 vuoden'], c: 2,
         e: 'Vuonna 1996 eläkepalkan laskenta-aika piteni neljästä vuodesta kymmeneen. Vuodesta 2005 alkaen eläke on karttunut koko työuran ansioista.' },
@@ -133,9 +155,12 @@
         e: 'Vakuuttamisvelvollisuus ja karttuminen päättyvät 70-vuotiaana, kun syntymävuosi on 1962 tai myöhemmin. Vuosina 1958–1961 syntyneillä raja on 69 ja sitä ennen syntyneillä 68 vuotta.' },
       { q: 'Mikä oli TEL-eläkkeen enimmäismäärä eläkepalkasta ennen vuotta 2005?',
         a: ['50 %', '60 %', '66 %', '80 %'], c: 1,
-        e: 'TEL-eläke oli enintään 60 prosenttia eläkepalkasta. Vuoden 2005 uudistus poisti enimmäisrajan.' }
+        e: 'TEL-eläke oli enintään 60 prosenttia eläkepalkasta. Vuoden 2005 uudistus poisti enimmäisrajan.' },
+      { q: 'Kuinka paljon eläkettä karttui vuosiansioista 18–52-vuotiaana vuosina 2005–2016?',
+        a: ['1,0 %', '1,5 %', '1,7 %', '1,9 %'], c: 1,
+        e: 'Vuoden 2005 säännöillä karttuma oli 1,5 prosenttia 18–52-vuotiaana, 1,9 prosenttia 53–62-vuotiaana ja 4,5 prosenttia 63–67-vuotiaana.' }
     ],
-    [ // 11 – 250 000 €
+    [ // 13 – 250 000 €
       { q: 'Vanhempainpäivärahan ajalta karttuu eläkettä. Kuinka monesta prosentista etuuden perusteena olevaa tuloa?',
         a: ['65 %', '75 %', '100 %', '117 %'], c: 3,
         e: 'Vanhempainetuuksien ajalta eläkettä karttuu 1,5 prosenttia 117 prosentista sitä tuloa, jonka perusteella etuus on laskettu.' },
@@ -144,9 +169,23 @@
         e: 'Työntekijän eläkemaksu otettiin käyttöön vuonna 1993 laman aikaan. Sitä ennen maksun maksoi kokonaan työnantaja.' },
       { q: 'Kuinka suuri on yksityisen alan TyEL-maksu keskimäärin palkoista?',
         a: ['Noin 14 %', 'Noin 19 %', 'Noin 24 %', 'Noin 29 %'], c: 2,
-        e: 'Keskimääräinen TyEL-maksu on noin 24 prosenttia palkoista. Siitä työntekijä maksaa noin 7 prosenttia ja työnantaja loput.' }
+        e: 'Keskimääräinen TyEL-maksu on noin 24 prosenttia palkoista. Siitä työntekijä maksaa noin 7 prosenttia ja työnantaja loput.' },
+      { q: 'Mitä tarkoittaa tavoite-eläkeikä?',
+        a: ['Ikää, jolloin eläkettä alkaa karttua', 'Ikää, jossa lykkäyskorotus kumoaa elinaikakertoimen vaikutuksen', 'Ikää, jolloin eläkkeen karttuminen päättyy', 'Työuraeläkkeen alaikärajaa'], c: 1,
+        e: 'Tavoite-eläkeikä vahvistetaan jokaiselle ikäluokalle. Jos jatkaa töissä siihen asti, lykkäyskorotus kompensoi elinaikakertoimen pienentävän vaikutuksen.' }
     ],
-    [ // 12 – 1 000 000 €
+    [ // 14 – 500 000 €
+      { q: 'Vuosina 2005–2016 eläke karttui palkasta, josta oli ensin vähennetty mitä?',
+        a: ['Ennakonpidätys', 'Työntekijän työeläkemaksu', 'Työttömyysvakuutusmaksu', 'Sairausvakuutusmaksu'], c: 1,
+        e: 'Vuosina 2005–2016 karttumaan käytetty palkka oli palkka, josta oli vähennetty työntekijän työeläkemaksu. Vuoden 2017 uudistus poisti vähennyksen ja laski karttumaprosenttia vastaavasti.' },
+      { q: 'Kuka vastaa eläkkeistä, jos työeläkeyhtiö menee konkurssiin?',
+        a: ['Valtio', 'Eläketurvakeskus', 'Muut työeläkevakuuttajat yhdessä', 'Kela'], c: 2,
+        e: 'Työeläkevakuuttajilla on konkurssin varalta yhteisvastuu. Jos eläkeyhtiö menee konkurssiin, muut työeläkevakuuttajat vastaavat sen eläkkeistä yhdessä.' },
+      { q: 'Työkyvyttömyyseläkkeen tulevan ajan eläkkeessä käytetään keskimääräisiä ansioita kuinka monelta edelliseltä vuodelta?',
+        a: ['2 vuodelta', '3 vuodelta', '5 vuodelta', '10 vuodelta'], c: 2,
+        e: 'Tulevan ajan eläke lasketaan eläketapahtumaa edeltävän viiden kalenterivuoden ansioiden perusteella. Sen ajalta eläke karttuu alimpaan vanhuuseläkeikään asti.' }
+    ],
+    [ // 15 – 1 000 000 €
       { q: 'Mitä diskonttokorkoa elinaikakertoimen laskennassa käytetään?',
         a: ['0 %', '2 %', '3 %', '4 %'], c: 1,
         e: 'Elinaikakerroin lasketaan kahden prosentin korolla diskontaten. Laskenta perustuu viiden edellisen vuoden kuolevuuteen.' },
@@ -155,7 +194,10 @@
         e: 'TyEL-vastuuvelka lasketaan kolmen prosentin laskuperustekorolla. Sen päälle tulee sijoitustuottoihin sidottu vastuuvelan täydennys.' },
       { q: 'Mikä oli vuonna 1955 syntyneiden alin vanhuuseläkeikä?',
         a: ['63 vuotta', '63 vuotta 3 kuukautta', '63 vuotta 6 kuukautta', '64 vuotta'], c: 1,
-        e: 'Vuoden 2017 uudistuksessa eläkeikä alkoi nousta kolmella kuukaudella ikäluokkaa kohden. Vuonna 1955 syntyneillä se on 63 vuotta 3 kuukautta ja vuonna 1958 syntyneillä 64 vuotta.' }
+        e: 'Vuoden 2017 uudistuksessa eläkeikä alkoi nousta kolmella kuukaudella ikäluokkaa kohden. Vuonna 1955 syntyneillä se on 63 vuotta 3 kuukautta ja vuonna 1958 syntyneillä 64 vuotta.' },
+      { q: 'Kuinka monen vuoden kuolevuustietoihin elinaikakertoimen laskenta perustuu?',
+        a: ['1 vuoden', '3 vuoden', '5 vuoden', '10 vuoden'], c: 2,
+        e: 'Elinaikakerroin lasketaan viiden edellisen vuoden kuolevuustiedoista. Lyhyt jakso tasoittaa satunnaisvaihtelua mutta seuraa silti eliniän kehitystä.' }
     ]
   ];
 
@@ -201,7 +243,7 @@
   function banked() { return step > 0 ? PRIZES[step - 1] : 0; }
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
   function hud() {
-    if (qEl) qEl.textContent = state === 'idle' ? '–' : Math.min(step + 1, 12) + ' / 12';
+    if (qEl) qEl.textContent = state === 'idle' ? '–' : Math.min(step + 1, PRIZES.length) + ' / ' + PRIZES.length;
     if (potEl) potEl.textContent = state === 'idle' ? '–' : fmt(banked());
     if (safeEl) safeEl.textContent = state === 'idle' ? '–' : fmt(safePrize());
     if (bestEl) bestEl.textContent = best ? fmt(best) : '–';
@@ -219,7 +261,7 @@
   function ask() {
     var pool = Q[step], free = [];
     for (var i = 0; i < pool.length; i++) if (used[step].indexOf(i) < 0) free.push(i);
-    if (!free.length) { used[step] = []; free = [0, 1, 2]; }
+    if (!free.length) { used[step] = []; free = pool.map(function (x, i) { return i; }); }
     var k = free[Math.floor(Math.random() * free.length)];
     used[step].push(k);
     cur = pool[k]; order = shuffle([0, 1, 2, 3]);
@@ -350,11 +392,12 @@
     ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
     ctx.font = '800 17px ' + FONT;
     var s = Math.min(step, n - 1);
-    ctx.fillText('Kysymys ' + (s + 1) + '/12', x0, 24);
+    var lbl = 'Kysymys ' + (s + 1) + '/' + n, px = x0 + ctx.measureText(lbl).width + 12;
+    ctx.fillText(lbl, x0, 24);
     ctx.fillStyle = '#f2b134';
-    ctx.fillText(fmt(PRIZES[s]), x0 + 128, 24);
+    ctx.fillText(fmt(PRIZES[s]), px, 24);
     var pw = ctx.measureText(fmt(PRIZES[s])).width;
-    if (SAFE[s]) { ctx.fillStyle = '#c9d3df'; ctx.font = '600 11px ' + FONT; ctx.fillText('turvataso', x0 + 136 + pw, 24); }
+    if (SAFE[s]) { ctx.fillStyle = '#c9d3df'; ctx.font = '600 11px ' + FONT; ctx.fillText('turvataso', px + pw + 8, 24); }
   }
   function drawLifes() {
     LIFE.forEach(function (l, i) {
@@ -426,7 +469,7 @@
   function drawIdle() {
     ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
     ctx.fillStyle = '#f2b134'; ctx.font = '900 46px ' + FONT; ctx.fillText('Eläkemiljoona', W / 2, 108);
-    ctx.fillStyle = '#fff'; ctx.font = '600 17px ' + FONT; ctx.fillText('12 kysymystä työeläkkeistä. Viimeiset ovat vaikeita myös aktuaareille.', W / 2, 142);
+    ctx.fillStyle = '#fff'; ctx.font = '600 17px ' + FONT; ctx.fillText('15 kysymystä työeläkkeistä. Viimeiset ovat vaikeita myös aktuaareille.', W / 2, 142);
     var rows = [['Taita indeksi', 'poistaa kaksi väärää vastausta'], ['Kysy aktuaarilta', 'antaa arvion, joka epävarmistuu loppua kohti'],
       ['Pyydä eläkeote', 'vaihtaa kysymyksen toiseen samalta portaalta'], ['Jää eläkkeelle', 'lopettaa ja pitää kertyneen potin']];
     rows.forEach(function (r, i) {
@@ -435,7 +478,7 @@
       ctx.textAlign = 'left'; ctx.fillStyle = '#c9d3df'; ctx.font = '500 15px ' + FONT; ctx.fillText(r[1], 276, y);
     });
     ctx.textAlign = 'center'; ctx.fillStyle = '#c9d3df'; ctx.font = '500 14px ' + FONT;
-    ctx.fillText('Turvatasot: 1 000 € (takuueläke) ja 25 000 € (kertynyt eläke).', W / 2, 322);
+    ctx.fillText('Turvatasot: 1 000 € (takuueläke) ja 50 000 € (kertynyt eläke).', W / 2, 322);
     rr(W / 2 - 110, 340, 220, 44, 22); ctx.fillStyle = '#e64980'; ctx.fill();
     ctx.fillStyle = '#fff'; ctx.font = '800 17px ' + FONT; ctx.textBaseline = 'middle'; ctx.fillText('Aloita ▶', W / 2, 362);
   }
@@ -475,7 +518,10 @@
     requestAnimationFrame(loop);
   }
 
+  // #miljoona-kansi draws a 1600×900 cover picture of the million-euro question for the blog card
+  var COVER = location.hash === '#miljoona-kansi';
   function resize() {
+    if (COVER) { canvas.width = 1600; canvas.height = 900; ctx.setTransform(2.25, 0, 0, 2.25, 80, 0); draw(); return; }
     var avail = Math.max(240, Math.min(root.querySelector('.miljoona-board-wrap').clientWidth, W * (window.gameMaxScale || 1.2), ((window.gameViewportHeight || window.innerHeight) - 110) * W / H));
     var scale = avail / W, dpr = window.devicePixelRatio || 1;
     canvas.style.width = W * scale + 'px'; canvas.style.height = H * scale + 'px';
@@ -534,6 +580,13 @@
     };
   }
 
+  if (COVER) {
+    document.body.innerHTML = ''; document.body.style.cssText = 'margin:0;background:#0d1b29;overflow:hidden';
+    canvas.style.cssText = 'display:block;width:1600px;height:900px'; document.body.appendChild(canvas);
+    step = PRIZES.length - 1; lifes = [true, false, true]; used = Q.map(function () { return []; });
+    cur = Q[step][0]; order = [0, 1, 2, 3]; removed = [false, false, false, false]; sel = 2; state = 'ask';
+    odds = [14, 37, 38, 11]; // the actuary is torn, and the cover gives nothing away
+  }
   setSound(soundOn);
   hud();
   resize();
