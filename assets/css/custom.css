@@ -228,6 +228,10 @@ html .peli-vaaka .vmi-board-wrap, html .peli-vaaka .fipo-board-wrap {
 .peli-tools .peli-start { background: #e64980; font-size: 1.35rem; padding: 6px 4px; word-break: break-word; }
 .peli-tools .peli-start:hover { background: #f06595; }
 .peli-tools .peli-exit { background: rgba(255,255,255,0.22); }
+.peli-tools .peli-fire { background: #f59f00; font-size: 1.35rem; }
+.peli-tools .peli-fire:hover:not(:disabled) { background: #fab005; }
+.peli-tools button:disabled { opacity: 0.4; cursor: default; }
+html .peli-vaaka .peli-tools.peli-over .peli-fire { font-size: 1.6rem; }
 .peli-tools select:empty { display: none; } /* TUPO weapons appear once the match starts */
 .peli-tools select { font-size: 1.05rem; -webkit-appearance: none; appearance: none; padding: 6px 0; text-align-last: center; }
 /* exit and sound in the top right corner */

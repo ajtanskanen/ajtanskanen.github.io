@@ -104,6 +104,12 @@
     var startPill = start ? tool(start.textContent, 'Aloita', function () { start.click(); }, 'peli-start') : null;
     var swap = root.querySelector('.linna3d-swap');
     if (swap) tool('⇄', 'Vaihda asetta', function () { swap.click(); });
+    var fire = root.querySelector('.tupo-fire');
+    var fireTool = fire ? tool('Laukaise', 'Laukaise', function () { fire.click(); }, 'peli-fire') : null;
+    if (fire && window.MutationObserver) {
+      fireTool.disabled = fire.disabled; // greyed out while the computer aims
+      new MutationObserver(function () { fireTool.disabled = fire.disabled; }).observe(fire, { attributes: true, attributeFilter: ['disabled'] });
+    }
     var weapon = root.querySelector('.tupo-weapon');
     if (weapon) tools.appendChild(weapon);
     // mirror the game's own start and sound buttons
