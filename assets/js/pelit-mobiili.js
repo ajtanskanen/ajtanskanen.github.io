@@ -85,23 +85,23 @@
     wrap.appendChild(play);
     play.addEventListener('click', enter);
 
-    // toolbar shown in full screen
-    var tools = document.createElement('div');
-    tools.className = 'peli-tools';
-    function tool(txt, label, fn, cls) {
+    // toolbar shown in full screen: exit and sound in the corner, the rest by the score panel
+    var corner = document.createElement('div'); corner.className = 'peli-tools peli-corner';
+    var tools = document.createElement('div'); tools.className = 'peli-tools peli-main';
+    function tool(txt, label, fn, cls, box) {
       var b = document.createElement('button'); b.type = 'button'; b.textContent = txt; b.setAttribute('aria-label', label);
       if (cls) b.className = cls;
       b.addEventListener('click', function (e) { e.preventDefault(); fn(); b.blur(); });
-      tools.appendChild(b); return b;
+      (box || tools).appendChild(b); return b;
     }
     if (X) {
-      tool('↗', 'Avaa blogikirjoitus', function () { window.open(window.peliX.post, '_blank', 'noopener'); }, 'peli-exit');
+      tool('↗', 'Avaa blogikirjoitus', function () { window.open(window.peliX.post, '_blank', 'noopener'); }, 'peli-exit', corner);
       if (document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen) tool('⛶', 'Koko näyttö', function () {
         if (document.fullscreenElement || document.webkitFullscreenElement) leaveFs(); else goFull();
-      });
-    } else tool('✕', 'Poistu koko ruudun tilasta', exit, 'peli-exit');
+      }, null, corner);
+    } else tool('✕', 'Poistu koko ruudun tilasta', exit, 'peli-exit', corner);
+    var soundTool = sound ? tool(sound.textContent.indexOf('🔇') >= 0 ? '🔇' : '🔊', 'Ääni päälle tai pois', function () { sound.click(); }, null, corner) : null;
     var startPill = start ? tool(start.textContent, 'Aloita', function () { start.click(); }, 'peli-start') : null;
-    var soundTool = sound ? tool(sound.textContent.indexOf('🔇') >= 0 ? '🔇' : '🔊', 'Ääni päälle tai pois', function () { sound.click(); }) : null;
     var swap = root.querySelector('.linna3d-swap');
     if (swap) tool('⇄', 'Vaihda asetta', function () { swap.click(); });
     var weapon = root.querySelector('.tupo-weapon');
@@ -110,24 +110,36 @@
     if (window.MutationObserver) {
       if (start) new MutationObserver(function () { startPill.textContent = start.textContent; }).observe(start, { childList: true, characterData: true, subtree: true });
       if (sound) new MutationObserver(function () { soundTool.textContent = sound.textContent.indexOf('🔇') >= 0 ? '🔇' : '🔊'; }).observe(sound, { childList: true, characterData: true, subtree: true, attributes: true });
+      if (weapon) new MutationObserver(function () { if (on) placeTools(); }).observe(weapon, { childList: true });
     }
+    root.appendChild(corner);
     root.appendChild(tools);
-    // the toolbar sits right beside the board (on phones in portrait it stays across the top)
+    // the other buttons sit above the score panel, as wide as it; on phones (no panel) under the corner buttons
     var side = root.querySelector('.vmi-side, .fipo-side');
     function placeTools() {
-      tools.classList.remove('placed'); tools.style.left = tools.style.top = '';
+      tools.classList.remove('placed', 'peli-over'); tools.style.left = tools.style.top = tools.style.width = '';
+      if (side) side.style.top = side.style.transform = '';
       if (!on || (touch && cfg.orient === 'portrait')) return;
-      var r = canvas.getBoundingClientRect(), rr = root.getBoundingClientRect();
+      var rr = root.getBoundingClientRect(), cb = corner.getBoundingClientRect().bottom - rr.top + 8;
+      if (side && getComputedStyle(side).display !== 'none') {
+        var sr = side.getBoundingClientRect();
+        tools.classList.add('placed', 'peli-over'); tools.style.width = sr.width + 'px';
+        tools.style.left = Math.round(sr.left - rr.left) + 'px';
+        var th = tools.offsetHeight, gap = th ? 10 : 0, total = th + gap + sr.height;
+        var top = Math.max(cb, (rr.height - total) / 2);
+        tools.style.top = Math.round(top) + 'px';
+        side.style.transform = 'none'; side.style.top = Math.round(top + th + gap) + 'px';
+        return;
+      }
+      var r = canvas.getBoundingClientRect();
       if (!r.width || !r.height) return;
-      var tw = tools.offsetWidth, th = tools.offsetHeight;
-      var lim = rr.right - 8;
-      if (side && getComputedStyle(side).display !== 'none') lim = Math.min(lim, side.getBoundingClientRect().left - 12);
-      var left = Math.min(r.right + 12, lim - tw) - rr.left;
-      var top = Math.max(8, Math.min(r.top - rr.top + (r.height - th) / 2, rr.height - th - 8));
-      tools.style.left = Math.round(left) + 'px'; tools.style.top = Math.round(top) + 'px';
+      var tw = tools.offsetWidth, th2 = tools.offsetHeight;
+      var left = corner.getBoundingClientRect().right - tw - rr.left; // lined up under the corner buttons
+      var top2 = Math.max(cb, Math.min(r.top - rr.top + (r.height - th2) / 2, rr.height - th2 - 8));
+      tools.style.left = Math.round(left) + 'px'; tools.style.top = Math.round(top2) + 'px';
       tools.classList.add('placed');
     }
-    window.addEventListener('resize', function () { if (on) requestAnimationFrame(placeTools); });
+    window.addEventListener('resize', function () { if (on) { placeTools(); requestAnimationFrame(placeTools); } });
     if (window.ResizeObserver) new ResizeObserver(function () { if (on) placeTools(); }).observe(canvas);
 
     // on the desktop the hint is the game's own keyboard help
@@ -190,6 +202,7 @@
       try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) { /* ignore */ }
       var fs = document.fullscreenElement || document.webkitFullscreenElement;
       if (fs) { var ex = document.exitFullscreen || document.webkitExitFullscreen; try { var p = ex.call(document); if (p && p.catch) p.catch(function () {}); } catch (e) { /* ignore */ } }
+      placeTools();
       emit(false);
       setTimeout(relayout, 60); setTimeout(relayout, 400);
       setTimeout(function () { wrap.scrollIntoView({ block: 'center' }); }, 120);

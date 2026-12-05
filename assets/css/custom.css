@@ -228,8 +228,18 @@ html .peli-vaaka .vmi-board-wrap, html .peli-vaaka .fipo-board-wrap {
 .peli-tools .peli-start { background: #e64980; font-size: 1.35rem; padding: 6px 4px; word-break: break-word; }
 .peli-tools .peli-start:hover { background: #f06595; }
 .peli-tools .peli-exit { background: rgba(255,255,255,0.22); }
-.peli-tools select:empty { visibility: hidden; } /* TUPO weapons appear once the match starts */
+.peli-tools select:empty { display: none; } /* TUPO weapons appear once the match starts */
 .peli-tools select { font-size: 1.05rem; -webkit-appearance: none; appearance: none; padding: 6px 0; text-align-last: center; }
+/* exit and sound in the top right corner */
+.peli-vaaka .peli-tools.peli-corner { top: max(8px, env(safe-area-inset-top)); transform: none; flex-direction: row; width: auto; }
+.peli-tools.peli-corner button { width: 54px; min-height: 50px; font-size: 2rem; }
+.peli-touch .peli-vaaka[data-orient="landscape"] .peli-tools.peli-corner { flex-direction: column; width: 90px; }
+.peli-touch .peli-vaaka[data-orient="landscape"] .peli-tools.peli-corner button { width: 90px; }
+/* the other buttons above the score panel, as wide as it */
+html .peli-vaaka .peli-tools.peli-over { flex-direction: column; }
+html .peli-vaaka .peli-tools.peli-over > * { width: 100%; }
+html .peli-vaaka .peli-tools.peli-over .peli-start { font-size: 1.6rem; }
+html .peli-vaaka .peli-tools.peli-over select { font-size: 1.4rem; }
 .peli-vaaka .peli-hint { display: block; position: absolute; left: 50%; bottom: max(10px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 5;
   max-width: min(80%, 520px); padding: 8px 14px; border-radius: 12px; background: rgba(15, 29, 43, 0.85); color: #fff; text-align: center;
   font: 600 1.3rem/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; opacity: 0; transition: opacity 0.4s; pointer-events: none; }
@@ -241,19 +251,14 @@ html .peli-vaaka .vmi-board-wrap, html .peli-vaaka .fipo-board-wrap {
 @media (orientation: landscape) and (max-height: 560px) { .peli-touch .peli-vaaka[data-orient="portrait"] .peli-rotate { display: flex; } }
 /* portrait full screen: tools across the top, board below */
 html .peli-vaaka[data-orient="portrait"] .vmi-board-wrap, html .peli-vaaka[data-orient="portrait"] .fipo-board-wrap {
-  top: calc(54px + env(safe-area-inset-top)); right: env(safe-area-inset-right); bottom: env(safe-area-inset-bottom); }
-.peli-vaaka[data-orient="portrait"] .peli-tools { flex-direction: row; width: auto; top: max(6px, env(safe-area-inset-top)); transform: none; left: max(6px, env(safe-area-inset-left)); justify-content: flex-end; }
-.peli-vaaka[data-orient="portrait"] .peli-tools button, .peli-vaaka[data-orient="portrait"] .peli-tools select { width: auto; min-width: 44px; padding: 4px 10px; }
-.peli-vaaka[data-orient="portrait"] .peli-tools .peli-start { font-size: 1.3rem; }
-.peli-vaaka[data-orient="portrait"] .peli-tools .peli-exit { margin-right: auto; }
+  top: calc(66px + env(safe-area-inset-top)); right: env(safe-area-inset-right); bottom: env(safe-area-inset-bottom); }
+.peli-touch .peli-vaaka[data-orient="portrait"] .peli-tools.peli-main { flex-direction: row; width: auto; top: max(8px, env(safe-area-inset-top)); transform: none; left: max(8px, env(safe-area-inset-left)); right: auto; }
+.peli-touch .peli-vaaka[data-orient="portrait"] .peli-tools.peli-main > * { width: auto; min-width: 54px; min-height: 50px; padding: 4px 12px; }
+.peli-touch .peli-vaaka[data-orient="portrait"] .peli-tools .peli-start { font-size: 1.4rem; }
 .gfull-fs { display: none !important; } /* the play button on the board opens full screen instead */
 /* desktop full screen: the score panel stays beside the board */
-html.peli-mouse .peli-vaaka .vmi-board-wrap, html.peli-mouse .peli-vaaka .fipo-board-wrap { right: 394px; }
-html.peli-mouse .peli-vaaka[data-orient="portrait"] .vmi-board-wrap, html.peli-mouse .peli-vaaka[data-orient="portrait"] .fipo-board-wrap { top: 10px; right: 394px; }
+html.peli-mouse .peli-vaaka .vmi-board-wrap, html.peli-mouse .peli-vaaka .fipo-board-wrap { right: 290px; }
+html.peli-mouse .peli-vaaka[data-orient="portrait"] .vmi-board-wrap, html.peli-mouse .peli-vaaka[data-orient="portrait"] .fipo-board-wrap { top: 10px; right: 290px; }
 .peli-mouse .peli-vaaka .vmi-side, .peli-mouse .peli-vaaka .fipo-side { display: block !important; position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
   width: 250px !important; max-height: calc(100% - 24px); overflow: auto; margin: 0; padding: 14px 16px; border-radius: 12px; background: #fff; }
-.peli-mouse .peli-vaaka[data-orient="portrait"] .peli-tools { flex-direction: column; width: 90px; left: auto; right: 290px; top: 50%; transform: translateY(-50%); }
-.peli-mouse .peli-vaaka[data-orient="portrait"] .peli-tools button { width: 90px; padding: 6px 2px; }
-.peli-mouse .peli-vaaka .peli-tools:not(.placed) { right: 290px; }
-.peli-mouse .peli-vaaka[data-orient="portrait"] .peli-tools .peli-exit { margin-right: 0; }
 .peli-host { position: static; margin: 0; padding: 0; max-width: none; background: none; }
