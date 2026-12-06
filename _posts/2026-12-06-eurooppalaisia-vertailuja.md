@@ -1,6 +1,6 @@
 ---
 title: 'Eurooppalaisia vertailuja'
-date: 2026-12-06
+date: 2026-12-07
 permalink: /posts/2026/12/eurooppalaisia-vertailuja/
 image: /images/eurooppa/2026/kansikuva.png
 largeimage: /images/eurooppa/2026/kansikuva.png
