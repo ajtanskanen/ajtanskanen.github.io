@@ -4,7 +4,7 @@ date: 2026-12-06
 permalink: /posts/2026/12/eurooppalaisia-vertailuja/
 image: /images/eurooppa/2026/kansikuva.png
 largeimage: /images/eurooppa/2026/kansikuva.png
-summary: 'Blogi | Eläkeiät, julkinen velka, syntyvyys, vanhushuoltosuhde ja työttömyys Euroopan maissa 1960-luvulta tulevaisuuteen. Animoidut kartat näyttävät, miten Suomi sijoittuu muuhun Eurooppaan.'
+summary: 'Blogi | Eläkeiät, julkinen velka, syntyvyys, vanhushuoltosuhde ja työttömyys Euroopan maissa 1960-luvulta tulevaisuuteen. Animoidut kartat näyttävät, miten Suomi vertautuu muuhun Eurooppaan.'
 tags:
   - eläkeikä
   - julkinen velka
@@ -14,14 +14,15 @@ tags:
   - kansainvälinen vertailu
 ---
 
-Tässä kirjoituksessa verrataan Euroopan maita viidellä mittarilla, jotka liittyvät eläkejärjestelmän ja julkisen talouden kestävyyteen: eläkeikä, julkinen velka, syntyvyys, vanhushuoltosuhde ja työttömyys. Jokainen kuvio on animoitu kartta, jossa yksi kuva vastaa yhtä vuotta. Kartat alkavat 1960-luvulta ja jatkuvat ennusteina vuoteen 2030 tai 2050.
+Tässä kirjoituksessa verrataan Euroopan maita viidellä mittarilla, jotka liittyvät eläkejärjestelmän ja julkisen talouden kestävyyteen: eläkeikä, julkinen velka, syntyvyys, vanhushuoltosuhde ja työttömyys. 
+Vertailu tehdään animoiduilla kartoilla, jotka näyttävät mittareiden kehityksen vuosien kuluessa. Kartat alkavat 1960-luvulta ja jatkuvat ennusteina vuoteen 2030 tai 2050.
 
 Kartat on tehty samalla pohjalla, joten niitä on helppo verrata keskenään. Vihreä tarkoittaa kestävyyden kannalta suotuisaa tilannetta ja punainen epäsuotuisaa. Harmaa tarkoittaa, ettei maasta ole vertailukelpoista tietoa.
 
 1 Eläkeikä
 ===
 
-Eläkeikä on eläkejärjestelmän tärkein yksittäinen parametri. Se määrää, kuinka pitkään työuralla kerätään eläkettä ja kuinka pitkään sitä maksetaan. Kartoissa esitetään työeläkkeen alin ikä eli ikä, jolla ansiosidonnaisen vanhuuseläkkeen voi aikaisintaan saada ilman varhennusvähennystä. Kansaneläkkeiden ja takuueläkkeiden iät eivät ole mukana. Joustavan eläkeiän maissa, kuten Ruotsissa ja Norjassa, käytetään joustovälin alarajaa.
+Eläkeikä on eläkejärjestelmän tärkein yksittäinen parametri. Se määrää, kuinka pitkään työuralla kerätään eläkettä ja kuinka pitkään sitä maksetaan. Kartoissa esitetään työeläkkeen alin vanhuuseläkeikä, jossa ansiosidonnaisen vanhuuseläkkeen voi aikaisintaan saada ilman varhennusvähennystä. Kansaneläkkeiden ja takuueläkkeiden iät eivät ole mukana. Joustavan eläkeiän maissa, kuten Suomessa ja Norjassa, käytetään joustovälin alarajaa.
 
 ![Työeläkeikä, miehet](/images/eurooppa/2026/tyoelakeika_miehet_ennuste.gif)<br>
 _Kuvio 1. Miesten työeläkeikä Euroopan maissa 1962–2050._
@@ -35,11 +36,11 @@ Tulevaisuudessa erot kasvavat. Tanskassa, Italiassa, Kreikassa, Alankomaissa, Po
 ![Työeläkeikä, naiset](/images/eurooppa/2026/tyoelakeika_naiset_ennuste.gif)<br>
 _Kuvio 2. Naisten työeläkeikä Euroopan maissa 1962–2050._
 
-Naisten kartta kertoo eri tarinan. Monessa maassa naisten eläkeikä oli pitkään viisi vuotta miehiä alempi. Neuvostoliitossa ja Jugoslaviassa naiset pääsivät eläkkeelle 55-vuotiaina, Isossa-Britanniassa ja Itävallassa 60-vuotiaina. Suomessa, Ruotsissa, Norjassa ja Islannissa eläkeikä on ollut sama molemmille sukupuolille.
+Naisten kartta kertoo eri tarinan kuin miesten. Monessa maassa naisten eläkeikä oli pitkään viisi vuotta miehiä alempi. Neuvostoliitossa ja Jugoslaviassa naiset pääsivät eläkkeelle 55-vuotiaina, Isossa-Britanniassa ja Itävallassa 60-vuotiaina. Suomessa, Ruotsissa, Norjassa ja Islannissa eläkeikä on ollut sama molemmille sukupuolille. Tässäkin mielessä Pohjoismaat ovat olleet tasa-arvon mallimaita.
 
 Suurin muutos on ollut sukupuolten eläkeikien yhtenäistäminen. Iso-Britannia nosti naisten eläkeiän 60 vuodesta 66 vuoteen vuosina 2010–2020, Italia 60 vuodesta 67 vuoteen vuosina 2011–2019. Itävalta nostaa naisten eläkeikää vuoteen 2033 asti. Ero säilyy edelleen esimerkiksi Puolassa (naiset 60, miehet 65), Venäjällä, Valko-Venäjällä, Turkissa ja Georgiassa.
 
-Eläkeikien vertailussa on syytä muistaa, että maiden eläkejärjestelmät ovat erilaisia. Monessa maassa eläkkeelle pääsee alimmassa eläkeiässä vain pitkällä työuralla, ja varhaiseläkkeitä on laajasti käytössä. Osa 1990-luvun Itä-Euroopan nostojen ja Balkanin maiden ajoituksista on arvioita, koska tarkkoja lähteitä ei löytynyt.
+Eläkeikien vertailussa on syytä muistaa, että maiden eläkejärjestelmät ovat erilaisia. Monessa maassa eläkkeelle pääsee alimmassa eläkeiässä vain pitkällä työuralla, ja varhaiseläkkeitä on laajasti käytössä. 
 
 2 Julkinen velka
 ===
@@ -70,7 +71,7 @@ Vuonna 2023 syntyvyys oli kaikissa Euroopan maissa Kazakstania lukuun ottamatta 
 4 Vanhushuoltosuhde
 ===
 
-Vanhushuoltosuhde kertoo, kuinka monta 65 vuotta täyttänyttä on sataa työikäistä (15–64-vuotiasta) kohden. Se mittaa, kuinka paljon eläkeikäisiä kunkin työikäisen sukupolven pitää elättää. Vanhushuoltosuhde on syntyvyyden ja elinajan pitenemisen yhteisvaikutus, ja se on yksi tärkeimmistä syistä eläkeikien nostoihin.
+Vanhushuoltosuhde kertoo, kuinka monta 65 vuotta täyttänyttä on sataa työikäistä (15–64-vuotiasta) kohden. Se mittaa, kuinka paljon eläkeikäisiä kunkin työikäisen sukupolven pitää elättää. Vanhushuoltosuhde on syntyvyyden, nettomaahanmuuton ja elinajan pitenemisen yhteisvaikutus, ja sen kasvu on yksi tärkeimmistä syistä eläkeikien nostoihin.
 
 ![Vanhushuoltosuhde](/images/eurooppa/2026/vanhushuoltosuhde.gif)<br>
 _Kuvio 5. Vanhushuoltosuhde (65 vuotta täyttäneet sataa 15–64-vuotiasta kohden) Euroopan maissa 1962–2050. Vuodesta 2024 alkaen YK:n ennuste._
@@ -96,7 +97,7 @@ Eurokriisin aikana vuonna 2013 työttömyys oli Kreikassa ja Espanjassa yli 25 %
 
 Kartat kertovat saman tarinan eri näkökulmista. Syntyvyys on laskenut koko Euroopassa uusiutumistason alapuolelle, ja eliniät ovat pidentyneet. Tämän seurauksena vanhushuoltosuhde nousee, ja eläkejärjestelmät ovat reagoineet nostamalla eläkeikiä.
 
-Suomi on monessa suhteessa Euroopan kärjessä, mutta ei aina myönteisellä tavalla. Suomen väestö on Euroopan ikääntyneimpiä ja syntyvyys alhaisimpia. Velkasuhde on nousemassa Euroopan korkeimpien joukkoon, ja työttömyys on korkeaa. Toisaalta Suomen eläkeikä on sidottu elinajanodotteeseen, mikä hillitsee ikääntymisen vaikutusta eläkemenoihin.
+Suomi on monessa suhteessa Euroopan kärjessä, mutta ei aina myönteisellä tavalla. Suomen väestö on Euroopan ikääntyneimpiä ja syntyvyys alhaisimpia. Velkasuhde on nousemassa Euroopan korkeimpien joukkoon, ja työttömyys on korkeaa. Toisaalta Suomessa eläkeikä on sidottu elinajanodotteeseen, mikä pidentää työuria.
 
 Menetelmät ja lähteet
 ===
