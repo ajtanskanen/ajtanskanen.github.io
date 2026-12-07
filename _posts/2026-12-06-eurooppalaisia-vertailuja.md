@@ -105,7 +105,19 @@ Menetelmät ja lähteet
 
 Kartat on tehty Pythonilla (geopandas, matplotlib). Rajat ovat Natural Earth 1:50M -aineistosta. Arvot on esitetty nykyisten valtioiden rajojen mukaan myös historiallisina vuosina. Poikkeus on Saksa: vuosina 1962–1990 Itä-Saksa (DDR) näkyy omana alueenaan.
 
-- **Eläkeiät:** OECD, Chomik & Whitehouse (2010) vuosille 1958–2010. ETK:n eläkeikävertailu vuodelle 2026. Euroopan komission Ageing Report 2024 elinajanodotteeseen sidottujen maiden ennusteille ja ETK:n ennuste Suomen alimmasta vanhuuseläkeiästä. Itä-Euroopan ja entisen Neuvostoliiton maille OECD:n (2004, 2018) raportit, Rajevska (2019), Meduza, SSA:n Social Security Programs Throughout the World sekä kansalliset lähteet. Belgiassa ja Luxemburgissa käytetään lakisääteistä eläkeikää koko jaksolla, koska OECD:n luku on niissä pitkän työuran varhaiseläkkeen ikä. Tšekissä ja Slovakiassa käytetään lapsettoman henkilön eläkeikää. Turkissa eläkkeelle pääsi ennen vuoden 1999 uudistusta palvelusvuosien perusteella hyvin nuorena. Vuosina 1969–1998 kartta näyttää tämän järjestelmän alimman iän, joka oli miehillä 40 ja naisilla 38 vuotta, vuosina 1986–1991 kuitenkin miehillä 55 ja naisilla 50 vuotta. Vuodesta 1999 alkaen ikä on miehillä 60 ja naisilla 58 vuotta, ja se nousee 65 vuoteen vuosina 2036–2040 (miehet) ja 2036–2042 (naiset).
+- **Eläkeiät:** OECD, Chomik & Whitehouse (2010) vuosille 1958–2010. ETK:n eläkeikävertailu vuodelle 2026. Euroopan komission Ageing Report 2024 elinajanodotteeseen sidottujen maiden ennusteille ja ETK:n ennuste Suomen alimmasta vanhuuseläkeiästä. Itä-Euroopan ja entisen Neuvostoliiton maille OECD:n (2004, 2018) raportit, Rajevska (2019), Meduza, SSA:n Social Security Programs Throughout the World sekä kansalliset lähteet. Belgiassa ja Luxemburgissa käytetään lakisääteistä eläkeikää koko jaksolla, koska OECD:n luku on niissä pitkän työuran varhaiseläkkeen ikä. Tšekissä ja Slovakiassa käytetään lapsettoman henkilön eläkeikää.
 - **Julkinen velka ja työttömyys:** Global Macro Database (Müller, Xu, Lehbib & Chen 2025), joka yhdistää IMF:n, OECD:n, Eurostatin ja kansallisten tilastojen sarjat. Vuodet 2026–2030 ovat IMF:n World Economic Outlookin ennustetta.
 - **Syntyvyys ja vanhushuoltosuhde:** YK, World Population Prospects 2024, keskivaihtoehto. Arviot vuoteen 2023, ennuste vuodesta 2024.
 - **Itä-Saksa (DDR) 1962–1990:** Syntyvyys on Destatisin sarjasta. Vanhushuoltosuhde on laskettu DDR:n tilastollisen vuosikirjan (1990, s. 392) ikärakenteesta vuosilta 1960, 1971, 1981 ja 1989, ja välivuodet on interpoloitu.
+
+Liitteet
+===
+
+Kuvioiden tiedot Excel-tiedostoina. Kussakin tiedostossa on maat riveinä ja vuodet sarakkeina. Tietoja-välilehdellä on kuvaus ja lähteet.
+
+- [Miesten työeläkeikä 1958–2050 (Kuvio 1)](/files/eurooppa/2026/elakeika_miehet.xlsx)
+- [Naisten työeläkeikä 1958–2050 (Kuvio 2)](/files/eurooppa/2026/elakeika_naiset.xlsx)
+- [Julkinen velka, % BKT:sta, 1962–2030 (Kuvio 3)](/files/eurooppa/2026/julkinen_velka.xlsx)
+- [Kokonaishedelmällisyysluku 1962–2050 (Kuvio 4)](/files/eurooppa/2026/syntyvyys.xlsx)
+- [Vanhushuoltosuhde 1962–2050 (Kuvio 5)](/files/eurooppa/2026/vanhushuoltosuhde.xlsx)
+- [Työttömyysaste 1962–2030 (Kuvio 6)](/files/eurooppa/2026/tyottomyys.xlsx)
