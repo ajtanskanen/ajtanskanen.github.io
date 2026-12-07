@@ -1,58 +1,66 @@
 ---
-title: 'Eläkelinna: nuori etsii eläkeaarrettaan'
+title: 'Eläkelinna 3D: zombit tulevat silmille'
 date: 2026-12-03
-permalink: /posts/2026/12/elakelinna/
-image: /images/elakelinna/kansi.jpg
-largeimage: /images/elakelinna/kansi.jpg
-summary: 'Blogi | Nuori eläkkeen kartuttaja hiipii linnan läpi etsimään eläkeaarrettaan. Käytävillä laahustavat suurten ikäluokkien zombit, jotka haluavat hänen rahansa nykyisten eläkkeiden maksuun. Puolustukseksi on väriläiskäase.'
+permalink: /posts/2026/12/elakelinna-3d/
+image: /images/elakelinna-3d/kansi.jpg
+largeimage: /images/elakelinna-3d/kansi.jpg
+summary: 'Blogi | Eläkelinna kolmiulotteisena. Nuori eläkkeen kartuttaja kulkee linnan käytäviä väriläiskäase kädessä, ja suurten ikäluokkien zombit laahustavat suoraan kohti. Maaliläiskät jäävät seiniin, ja eläkeaarre odottaa aarrekammiossa.'
 tags:
   - peli
   - eläkkeet
   - sukupolvet
 ---
 
-Jossain vanhan linnan perällä on arkku, johon nuoren ihmisen eläke on talletettu. Sinne pitäisi päästä ja tuoda arkku ulos ennen kuin säästöt loppuvat. Matkaa vaikeuttaa se, että linnan käytävillä laahustaa suurten ikäluokkien zombeja. Ne mumisevat indeksistä ja huoltosuhteesta, ja niillä on tarkka käsitys siitä, mihin nuoren rahat kuuluu käyttää: tämän päivän eläkkeisiin.
+[Eläkelinna](/posts/2026/12/elakelinna/) sai jatko-osan, ja tällä kertaa linnaa katsotaan nuoren omin silmin. Käytävät ovat samat, samoin zombit, aarre ja väriläiskäase. Ero on siinä, että nyt suurten ikäluokkien zombi ei näy ylhäältä pienenä pisteenä. Se laahustaa suoraan kohti kädet ojossa ja mumisee indeksistä.
 
-Nuoren aseena on **väriläiskäase**. Kun maalikuula osuu, zombi istahtaa maalin peittämänä odottamaan kuivumista, ja sillä välin voi livahtaa ohi. Kuivuttuaan zombi nousee ja jatkaa laahustamista, koska zombit eivät koskaan jää eläkkeelle. Maalatun zombin taskuista voi löytää lisää kuulia tai rahaa.
+Peli on piirretty säteenheittotekniikalla. Se on sama vanha temppu, jolla 1990-luvun alun 3D-pelit saivat tavallisen tietokoneen näyttämään käytäviä: jokaista kuvan pystyriviä kohti lähetetään säde, ja seinä piirretään sitä korkeammaksi, mitä lähempänä se on. Grafiikka on tehty itse, ja jokaisella huoneella on omat seinänsä. Kirjastossa on kirjahyllyt, kassaholvissa teräslevyt ja aarrekammiossa kultatiilet.
 
-{% include pelit/elakelinna.html %}
+{% include pelit/elakelinna-3d.html %}
 
-## Linna
+## Mitä on uutta
 
-Linnassa on yhdeksän huonetta. Peli alkaa eteisestä vasemmasta alakulmasta, ja eläkeaarre on aarrekammiossa oikeassa yläkulmassa. Aarrekammion ovi on lukossa, ja sen avaamiseen tarvitaan kulkulupa. Kulkulupa on luonnollisesti kirjastossa, koska kukaan ei käy siellä.
+Tehtävä on sama kuin kaksiulotteisessa versiossa. Eläkeaarre on aarrekammiossa linnan oikeassa yläkulmassa. Aarrekammion ovi aukeaa kirjaston arkusta löytyvällä kulkuluvalla, ja aarre pitää tuoda ulos eteisen ovesta. Oikeassa alakulmassa oleva kartta näyttää, missä huoneessa olet ja mihin suuntaan katsot.
 
-| Huone | Mitä siellä on |
+3D:ssä zombien näkee vasta, kun ne tulevat kulman takaa. Huutomerkki zombin yllä tarkoittaa, että se on huomannut sinut. Maaliläiskät jäävät seiniin, joten niistä näkee, missä on jo käyty. Ne toimivat myös Hannun ja Kertun murusina, jos linnassa eksyy.
+
+| Zombi | Tapa |
 |---|---|
-| Eteinen | Uloskäynti. Sen läpi pääsee vasta, kun aarre on mukana. |
-| Kahvihuone | Kaksi eläkeläiszombia ja vähän pikkurahaa. |
-| Golfsimulaattori | Golfaajazombi liikkuu nopeasti ja perii enemmän. |
-| Suuri sali | Kaikkia zombityyppejä. |
-| Kassaholvi | Ovi aarrekammioon. |
-| Kirjasto | Kulkulupa. |
-| Aarrekammio | Eläkeaarre. |
+| Eläkeläiszombi | Laahustaa ja perii 40 euroa kohtaamisesta. |
+| Golfaajazombi | Nopea, tunnistaa lippalakista. Maali kuivuu siitä muita nopeammin. |
+| Sijoittajazombi | Pysyy etäällä ja lähettää 70 euron laskuja. Laskut lentävät kohti, joten väistä. |
 
-## Zombit
+Kun maalikuula osuu, zombi istahtaa lattialle odottamaan, että maali kuivuu. Istuvan zombin taskuista voi löytää kuulia tai rahaa. Jokainen uusi osuma pidentää kuivumisaikaa sekunnilla.
 
-**Eläkeläiszombi** laahustaa käytävillä kädet ojossa. Kun se huomaa nuoren, se mumisee jotain maksuista ja perii 40 euroa jokaisesta kohtaamisesta.
+## I ❤️ eläke -tyynyt
 
-**Golfaajazombi** liikkuu nopeasti, koska sillä on kiire seuraavalle reiälle vielä kuolemankin jälkeen. Se perii 60 euroa. Maali kuivuu siitä muita nopeammin, koska golfvaatteet on tehty tekniikkakankaasta.
+Linnan lattioilla lojuu Telan "I ❤️ eläke" -tyynyjä. Ne ovat pelin tehokkain ase, vaikka eivät näytä siltä. Kun tyynyn ottaa mukaan ja kävelee zombia kohti, zombi ei peri rahaa vaan saa tyynyn. Se halaa tyynyä, istahtaa ja nukahtaa 25 sekunniksi. Unissaan se mutisee jotain indeksistä ja mökistä.
 
-**Sijoittajazombi** ei juokse kenenkään perässä. Se pysyy etäällä ja lähettää laskuja, joista jokainen maksaa 70 euroa. Laskun aiheena voi olla esimerkiksi työeläkemaksu tai indeksikorotuksen rahoitusosuus.
+Tyynyjä on linnassa kuusi, eli yksi lähes joka huoneessa. Niitä kannattaa säästää sijoittajille ja golfaajille, koska maali kuivuu niistä nopeimmin. Tyyny ei kuivu koskaan.
 
-Jokaisella zombilla on näkökeila. Keltainen keila tarkoittaa, että zombi vaeltelee. Punainen tarkoittaa, että se on nähnyt sinut. Jos pääset näköpiiristä ja pysyt piilossa pari sekuntia, zombi unohtaa koko asian.
+Opetus on se, että sukupolvien välinen sopu ei synny maalikuulilla vaan pehmeillä arvoilla.
 
-Väriläiskät jäävät lattiaan ja seiniin. Linnan siivouskustannukset rahoitetaan tietenkin tulevilla eläkemaksuilla.
+Eteisen eteläseinä on Telan mediaseinä. Siinä lukee isolla "I ❤️ eläke", jotta kukaan ei unohda, mistä tässä on kyse.
 
-## Aarre
+## Tyynyhaulikko
 
-Kun eläkeaarre on vihdoin käsissä, arkusta paljastuu eläkeote. Sen mukaan eläkkeen maksu alkaa vuonna 2072. Aarre on silti tuotava ulos, koska muuten sekin menee nykyeläkkeisiin.
+Suuren salin lattialta löytyy tyynyhaulikko. Se ampuu jokaisella laukauksella viuhkan I ❤️ eläke -tyynyjä, ja jokainen osuma nukuttaa zombin saman tien. Panoksia on kahdeksan, joten haulikkoa kannattaa säästää pahimpiin paikkoihin. X vaihtaa väriläiskäaseen ja haulikon välillä.
+
+## Boss-taso: pääsihteeri
+
+Aarrekammiossa odottaa Pääsihteeri Martti, eläkeläisjärjestön jättikokoinen mutanttizombipääsihteeri. Hänellä on kolme silmää, rollaattori täynnä lausuntoja ja mielenosoituskyltti, jossa lukee "Aktiiviväestön ahneudelle on tehtävä loppu!". Aarretta ei saa, ennen kuin pääsihteeri nukkuu.
+
+Maalikuula vie pääsihteeriltä vähän voimia, haulikon tyyny enemmän ja kädestä annettu tyyny eniten. Kosketus maksaa 120 euroa, ja hän lähettää laskuja kolmen viuhkoina. Kun voimapalkki on tyhjä, pääsihteeri halaa jättityynyä ja nukahtaa. Rollaattorin korista löytyy 200 euroa.
+
+## Salainen eläkesopimus
+
+Arkiston perimmäisessä nurkassa on salainen eläkesopimus. Sen 1. pykälä sanoo, että eläkkeet maksetaan. 2. pykälä sanoo, ettei kukaan kysy, kuka maksaa. Jos sopimus on mukana, pääsihteeri järkyttyy ja menettää heti osan voimistaan. Kun tuot sopimuksen ulos, se vuotaa lehdistölle ja tuo 300 euroa lisää.
 
 <div class="vm-note" markdown="1">
 
 **Vakavasti puhuen**
 
-Peli liioittelee tahallaan. Suomen työeläkejärjestelmä on osittain rahastoiva: osa nykyisistä maksuista menee rahastoihin tulevia eläkkeitä varten, ja osa maksaa nykyisiä eläkkeitä. Myös suuret ikäluokat maksoivat aikanaan omien vanhempiensa eläkkeet. Sukupolvien välinen kysymys on todellinen, mutta sen ytimessä on huoltosuhde eikä kenenkään ahneus. Eikä kukaan ole zombi.
+Peli liioittelee tahallaan, ja 3D tekee siitä vain näyttävämpää. Suomen työeläkejärjestelmä on osittain rahastoiva, ja myös suuret ikäluokat maksoivat aikanaan omien vanhempiensa eläkkeet. Sukupolvien välinen kysymys on todellinen, mutta sen ytimessä on huoltosuhde eikä kenenkään ahneus. Eikä kukaan ole zombi. Pääsihteeri Martti ja hänen järjestönsä ovat keksittyjä, eivätkä ne viittaa mihinkään oikeaan järjestöön tai ihmiseen.
 
 </div>
 
-*Peli on tehty huumorimielessä. Se on oma pelinsä ylhäältä kuvattujen hiippailu- ja ammuskelupelien perinteessä, eikä se kopioi mitään olemassa olevaa peliä. Zombit ja nuori ovat keksittyjä hahmoja, eikä pelissä vuoda muuta kuin maalia.*
+*Peli on tehty huumorimielessä. Se on oma pelinsä vanhojen 3D-labyrinttipelien perinteessä, eikä se kopioi mitään olemassa olevaa peliä. Zombit ja nuori ovat keksittyjä hahmoja, eikä pelissä vuoda muuta kuin maalia.*
