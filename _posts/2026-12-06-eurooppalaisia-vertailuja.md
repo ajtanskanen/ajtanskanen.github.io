@@ -4,6 +4,7 @@ date: 2026-12-07
 permalink: /posts/2026/12/eurooppalaisia-vertailuja/
 image: /images/eurooppa/2026/kansikuva.png
 largeimage: /images/eurooppa/2026/kansikuva.png
+cover: /images/eurooppa/2026/kortti.jpg
 summary: 'Blogi | Eläkeiät, julkinen velka, syntyvyys, vanhushuoltosuhde ja työttömyys Euroopan maissa 1960-luvulta tulevaisuuteen. Animoidut kartat näyttävät, miten Suomi vertautuu muuhun Eurooppaan.'
 tags:
   - eläkeikä
