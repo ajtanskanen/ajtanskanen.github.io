@@ -910,7 +910,7 @@
     if (boss && boss.active && !boss.asleep && state !== 'idle') drawBossBar();
     if (hurtT > 0) { ctx.fillStyle = 'rgba(231,76,60,' + (hurtT * 0.5) + ')'; ctx.fillRect(0, 0, W, VIEW_H); }
     drawHud(); drawToast();
-    if (state === 'idle') banner('Eläkelinna 3D', 'Etsi eläkeaarre ja tuo se ulos. Zombeja vastaan auttaa maali.', '#f5b041', 'Paina Aloita');
+    if (state === 'idle') banner('Eläkelinna', 'Etsi eläkeaarre ja tuo se ulos. Zombeja vastaan auttaa maali.', '#f5b041', 'Paina Aloita');
     else if (state === 'pause') banner('Tauko', 'Zombit odottavat kärsivällisesti. Niillä on aikaa.', '#d6eaf8');
     else if (state === 'over' && result) banner(result.title, result.sub, result.color, best ? 'Ennätys ' + fmt(best) + ' €' : '');
   }

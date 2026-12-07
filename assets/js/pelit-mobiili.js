@@ -61,7 +61,6 @@
     vaalirata: { orient: 'landscape', gest: 'race', hint: 'Kosketus kaasuttaa. Paina vasenta tai oikeaa reunaa kääntyäksesi, vedä alas jarruttaaksesi.' },
     'tupo-tykit': { orient: 'landscape', gest: 'aim', noAutoStart: true, hint: 'Vedä sivulle kääntääksesi tykkiä, ylös tai alas säätääksesi voimaa. Napauta laukaistaksesi.' },
     tuottavuusloikka: { orient: 'landscape', gest: 'jump', hint: 'Vasen peukalo: vedä sivulle liikkuaksesi. Oikea peukalo: napauta hypätäksesi.' },
-    pensionfight: { orient: 'landscape', gest: 'fight', hint: 'Vasen puoli liikkuu, hyppää ja kyykistyy. Oikea: napauta lyö, sivulle potku, ylös erikois, alas super.' },
     elakelinna: { orient: 'landscape', gest: 'stick', hint: 'Vasen peukalo: vedä liikkuaksesi. Oikea peukalo: paina heittääksesi.' },
     elakelinna3d: { orient: 'landscape', gest: 'fps', hint: 'Vasen peukalo kävelee. Oikealla: vedä sivulle kääntyäksesi, napauta ampuaksesi.' },
     'pension-invaders': { orient: 'portrait', gest: 'shoot', hint: 'Kosketus ampuu. Vedä sivulle liikkuaksesi.' },

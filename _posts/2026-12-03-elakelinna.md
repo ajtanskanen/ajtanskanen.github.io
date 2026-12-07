@@ -1,27 +1,29 @@
 ---
-title: 'Eläkelinna 3D: zombit tulevat silmille'
+title: 'Eläkelinna: zombit tulevat silmille'
 date: 2026-12-03
-permalink: /posts/2026/12/elakelinna-3d/
+permalink: /posts/2026/12/elakelinna/
+redirect_from:
+  - /posts/2026/12/elakelinna-3d/
 image: /images/elakelinna/kansi.jpg
 largeimage: /images/elakelinna/kansi.jpg
-summary: 'Blogi | Eläkelinna kolmiulotteisena. Nuori eläkkeen kartuttaja kulkee linnan käytäviä väriläiskäase kädessä, ja suurten ikäluokkien zombit laahustavat suoraan kohti. Maaliläiskät jäävät seiniin, ja eläkeaarre odottaa aarrekammiossa.'
+summary: 'Blogi | Nuori eläkkeen kartuttaja kulkee linnan käytäviä väriläiskäase kädessä, ja suurten ikäluokkien zombit laahustavat suoraan kohti. Maaliläiskät jäävät seiniin, ja eläkeaarre odottaa aarrekammiossa.'
 tags:
   - peli
   - eläkkeet
   - sukupolvet
 ---
 
-[Eläkelinna](/posts/2026/12/elakelinna/) sai jatko-osan, ja tällä kertaa linnaa katsotaan nuoren omin silmin. Käytävät ovat samat, samoin zombit, aarre ja väriläiskäase. Ero on siinä, että nyt suurten ikäluokkien zombi ei näy ylhäältä pienenä pisteenä. Se laahustaa suoraan kohti kädet ojossa ja mumisee indeksistä.
+Eläkelinnassa linnaa katsotaan nuoren eläkkeen kartuttajan omin silmin. Nuori kulkee käytäviä väriläiskäase kädessä ja etsii eläkeaarretta. Suurten ikäluokkien zombit laahustavat suoraan kohti kädet ojossa ja mumisevat indeksistä.
 
 Peli on piirretty säteenheittotekniikalla. Se on sama vanha temppu, jolla 1990-luvun alun 3D-pelit saivat tavallisen tietokoneen näyttämään käytäviä: jokaista kuvan pystyriviä kohti lähetetään säde, ja seinä piirretään sitä korkeammaksi, mitä lähempänä se on. Grafiikka on tehty itse, ja jokaisella huoneella on omat seinänsä. Kirjastossa on kirjahyllyt, kassaholvissa teräslevyt ja aarrekammiossa kultatiilet.
 
 {% include pelit/elakelinna.html %}
 
-## Mitä on uutta
+## Näin pelataan
 
-Tehtävä on sama kuin kaksiulotteisessa versiossa. Eläkeaarre on aarrekammiossa linnan oikeassa yläkulmassa. Aarrekammion ovi aukeaa kirjaston arkusta löytyvällä kulkuluvalla, ja aarre pitää tuoda ulos eteisen ovesta. Oikeassa alakulmassa oleva kartta näyttää, missä huoneessa olet ja mihin suuntaan katsot.
+Eläkeaarre on aarrekammiossa linnan oikeassa yläkulmassa. Aarrekammion ovi aukeaa kirjaston arkusta löytyvällä kulkuluvalla, ja aarre pitää tuoda ulos eteisen ovesta. Oikeassa alakulmassa oleva kartta näyttää, missä huoneessa olet ja mihin suuntaan katsot.
 
-3D:ssä zombien näkee vasta, kun ne tulevat kulman takaa. Huutomerkki zombin yllä tarkoittaa, että se on huomannut sinut. Maaliläiskät jäävät seiniin, joten niistä näkee, missä on jo käyty. Ne toimivat myös Hannun ja Kertun murusina, jos linnassa eksyy.
+Zombit näkee vasta, kun ne tulevat kulman takaa. Huutomerkki zombin yllä tarkoittaa, että se on huomannut sinut. Maaliläiskät jäävät seiniin, joten niistä näkee, missä on jo käyty. Ne toimivat myös Hannun ja Kertun murusina, jos linnassa eksyy.
 
 | Zombi | Tapa |
 |---|---|
@@ -59,7 +61,7 @@ Arkiston perimmäisessä nurkassa on salainen eläkesopimus. Sen 1. pykälä san
 
 **Vakavasti puhuen**
 
-Peli liioittelee tahallaan, ja 3D tekee siitä vain näyttävämpää. Suomen työeläkejärjestelmä on osittain rahastoiva, ja myös suuret ikäluokat maksoivat aikanaan omien vanhempiensa eläkkeet. Sukupolvien välinen kysymys on todellinen, mutta sen ytimessä on huoltosuhde eikä kenenkään ahneus. Eikä kukaan ole zombi. Pääsihteeri Martti ja hänen järjestönsä ovat keksittyjä, eivätkä ne viittaa mihinkään oikeaan järjestöön tai ihmiseen.
+Peli liioittelee tahallaan. Suomen työeläkejärjestelmä on osittain rahastoiva, ja myös suuret ikäluokat maksoivat aikanaan omien vanhempiensa eläkkeet. Sukupolvien välinen kysymys on todellinen, mutta sen ytimessä on huoltosuhde eikä kenenkään ahneus. Eikä kukaan ole zombi. Pääsihteeri Martti ja hänen järjestönsä ovat keksittyjä, eivätkä ne viittaa mihinkään oikeaan järjestöön tai ihmiseen.
 
 </div>
 
