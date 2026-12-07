@@ -2,8 +2,8 @@
 title: 'Eläkelinna 3D: zombit tulevat silmille'
 date: 2026-12-03
 permalink: /posts/2026/12/elakelinna-3d/
-image: /images/elakelinna-3d/kansi.jpg
-largeimage: /images/elakelinna-3d/kansi.jpg
+image: /images/elakelinna/kansi.jpg
+largeimage: /images/elakelinna/kansi.jpg
 summary: 'Blogi | Eläkelinna kolmiulotteisena. Nuori eläkkeen kartuttaja kulkee linnan käytäviä väriläiskäase kädessä, ja suurten ikäluokkien zombit laahustavat suoraan kohti. Maaliläiskät jäävät seiniin, ja eläkeaarre odottaa aarrekammiossa.'
 tags:
   - peli
@@ -15,7 +15,7 @@ tags:
 
 Peli on piirretty säteenheittotekniikalla. Se on sama vanha temppu, jolla 1990-luvun alun 3D-pelit saivat tavallisen tietokoneen näyttämään käytäviä: jokaista kuvan pystyriviä kohti lähetetään säde, ja seinä piirretään sitä korkeammaksi, mitä lähempänä se on. Grafiikka on tehty itse, ja jokaisella huoneella on omat seinänsä. Kirjastossa on kirjahyllyt, kassaholvissa teräslevyt ja aarrekammiossa kultatiilet.
 
-{% include pelit/elakelinna-3d.html %}
+{% include pelit/elakelinna.html %}
 
 ## Mitä on uutta
 
