@@ -25,7 +25,7 @@ Kartat on tehty samalla pohjalla, joten niitä on helppo verrata keskenään. Vi
 
 Eläkeikä on eläkejärjestelmän tärkein yksittäinen parametri. Se määrää, kuinka pitkään työuralla kerätään eläkettä ja kuinka pitkään sitä maksetaan. Kartoissa esitetään työeläkkeen alin vanhuuseläkeikä, jossa ansiosidonnaisen vanhuuseläkkeen voi aikaisintaan saada ilman varhennusvähennystä. Kansaneläkkeiden ja takuueläkkeiden iät eivät ole mukana. Joustavan eläkeiän maissa, kuten Suomessa ja Norjassa, käytetään joustovälin alarajaa.
 
-![Työeläkeikä, miehet](/images/eurooppa/2026/tyoelakeika_miehet_ennuste.gif)<br>
+![Työeläkeikä, miehet](/images/eurooppa/2026/tyoelakeika_miehet_ennuste.gif)
 _Kuvio 1. Miesten työeläkeikä Euroopan maissa 1962–2050._
 
 Vielä 1960-luvulla miesten eläkeikä oli useimmissa maissa 60–65 vuotta. Ruotsissa, Norjassa, Islannissa ja Irlannissa se oli korkeampi, 67–70 vuotta. Neuvostoliitossa ja Jugoslaviassa miehet pääsivät eläkkeelle 60-vuotiaina. Eläkeiät pysyivät pitkään ennallaan, ja Etelä-Euroopassa ne jopa laskivat. Italiassa miesten eläkeikä oli 1980-luvulla 55 vuotta.
@@ -34,7 +34,7 @@ Käänne tapahtui 1990-luvulta alkaen, kun väestön ikääntyminen ja pidentyny
 
 Tulevaisuudessa erot kasvavat. Tanskassa, Italiassa, Kreikassa, Alankomaissa, Portugalissa, Virossa ja Suomessa eläkeikä on sidottu elinajanodotteeseen, ja niissä se nousee ennusteen mukaan noin 67–71 vuoteen. Suomessa alin vanhuuseläkeikä nousee ETK:n ennusteen mukaan noin 67 vuoteen 2050-luvulla. Venäjä nostaa miesten eläkeiän 65 vuoteen vuoteen 2028 mennessä. Ukrainassa ja Turkissa eläkeikä on yhä 60 vuotta.
 
-![Työeläkeikä, naiset](/images/eurooppa/2026/tyoelakeika_naiset_ennuste.gif)<br>
+![Työeläkeikä, naiset](/images/eurooppa/2026/tyoelakeika_naiset_ennuste.gif)
 _Kuvio 2. Naisten työeläkeikä Euroopan maissa 1962–2050._
 
 Naisten kartta kertoo eri tarinan kuin miesten. Monessa maassa naisten eläkeikä oli pitkään viisi vuotta miehiä alempi. Neuvostoliitossa ja Jugoslaviassa naiset pääsivät eläkkeelle 55-vuotiaina, Isossa-Britanniassa ja Itävallassa 60-vuotiaina. Suomessa, Ruotsissa, Norjassa ja Islannissa eläkeikä on ollut sama molemmille sukupuolille. Tässäkin mielessä Pohjoismaat ovat olleet tasa-arvon mallimaita.
@@ -48,7 +48,7 @@ Eläkeikien vertailussa on syytä muistaa, että maiden eläkejärjestelmät ova
 
 Lakisääteinen eläkeikä kertoo, milloin eläkkeelle voi jäädä. Efektiivinen eläkkeellesiirtymisikä kertoo, milloin ihmiset todella lähtevät työelämästä. OECD laskee sen 40 vuotta täyttäneiden työvoimaosuuksien muutoksista, joten väestön ikärakenne ei vaikuta lukuun. Maiden välisiä eroja kannattaa silti tulkita varoen, koska työvoimatutkimukset eivät ole kaikkialla täysin vertailukelpoisia.
 
-![Efektiivinen eläkkeellesiirtymisikä](/images/eurooppa/2026/efektiivinen_elakeika.png)<br>
+![Efektiivinen eläkkeellesiirtymisikä](/images/eurooppa/2026/efektiivinen_elakeika.png)
 _Kuvio 3. Efektiivinen eläkkeellesiirtymisikä: OECD-maiden keskiarvo 1970–2024 ja Euroopan maat vuonna 2024._
 
 Efektiivinen eläkkeellesiirtymisikä laski OECD-maissa pitkään. Vuonna 1970 miehet poistuivat työmarkkinoilta keskimäärin 66,3-vuotiaina ja naiset 64,9-vuotiaina. Vuonna 2000 luvut olivat enää 62,0 ja 59,7. Taustalla olivat muun muassa laajat varhaiseläkereitit. Sen jälkeen suunta on kääntynyt, ja vuonna 2024 miesten keskiarvo oli 64,7 ja naisten 63,6 vuotta. Naisten efektiivinen ikä on noussut pohjasta 3,9 vuotta ja miesten 2,7 vuotta.
@@ -62,7 +62,7 @@ Useimmissa maissa ihmiset lähtevät työelämästä ennen normaalia eläkeikä�
 
 Julkinen velka suhteessa bruttokansantuotteeseen kertoo, kuinka paljon velkaa valtiolla ja muulla julkisella sektorilla on suhteessa kansantalouden kokoon. Velkasuhde vaikuttaa siihen, kuinka paljon liikkumavaraa julkisella taloudella on, kun väestön ikääntyminen kasvattaa eläke-, terveys- ja hoivamenoja.
 
-![Julkinen velka](/images/eurooppa/2026/julkinen_velka.gif)<br>
+![Julkinen velka](/images/eurooppa/2026/julkinen_velka.gif)
 _Kuvio 4. Julkinen velka, % BKT:sta, Euroopan maissa 1962–2030. Vuodet 2026–2030 ovat IMF:n ennustetta._
 
 1960-luvulla velkasuhteet olivat useimmissa maissa matalia. Poikkeus oli Iso-Britannia, jonka velka oli toisen maailmansodan jäljiltä yli 100 % BKT:sta. Velkaantuminen kiihtyi 1970-luvun öljykriisien jälkeen, ja 1990-luvun alussa Belgian ja Italian velka ylitti 100 %.
@@ -76,7 +76,7 @@ IMF:n ennusteessa Suomen velkasuhde kasvaa noin 100 prosenttiin vuoteen 2030 men
 
 Kokonaishedelmällisyysluku kertoo, kuinka monta lasta nainen saisi elinaikanaan, jos syntyvyys pysyisi tarkasteluvuoden tasolla. Väestö uusiutuu ilman muuttoliikettä, kun luku on noin 2,1.
 
-![Kokonaishedelmällisyysluku](/images/eurooppa/2026/tfr.gif)<br>
+![Kokonaishedelmällisyysluku](/images/eurooppa/2026/tfr.gif)
 _Kuvio 5. Kokonaishedelmällisyysluku Euroopan maissa 1962–2050. Vuodesta 2024 alkaen YK:n ennuste (keskivaihtoehto)._
 
 1960-luvun alussa syntyvyys oli lähes kaikkialla Euroopassa uusiutumistason yläpuolella. Turkissa, Albaniassa, Kosovossa ja Azerbaidžanissa naiset saivat keskimäärin noin kuusi lasta. Syntyvyys laski Länsi-Euroopassa 1970-luvulla ja Etelä-Euroopassa 1980-luvulla. Itä-Euroopassa syntyvyys romahti 1990-luvulla sosialismin kaaduttua, ja vuonna 2000 Ukrainan, Tšekin ja Venäjän luvut olivat noin 1,1–1,2.
@@ -88,7 +88,7 @@ Vuonna 2023 syntyvyys oli kaikissa Euroopan maissa Kazakstania lukuun ottamatta 
 
 Vanhushuoltosuhde kertoo, kuinka monta 65 vuotta täyttänyttä on sataa työikäistä (15–64-vuotiasta) kohden. Se mittaa, kuinka paljon eläkeikäisiä kunkin työikäisen sukupolven pitää elättää. Vanhushuoltosuhde on syntyvyyden, nettomaahanmuuton ja elinajan pitenemisen yhteisvaikutus, ja sen kasvu on yksi tärkeimmistä syistä eläkeikien nostoihin.
 
-![Vanhushuoltosuhde](/images/eurooppa/2026/vanhushuoltosuhde.gif)<br>
+![Vanhushuoltosuhde](/images/eurooppa/2026/vanhushuoltosuhde.gif)
 _Kuvio 6. Vanhushuoltosuhde (65 vuotta täyttäneet sataa 15–64-vuotiasta kohden) Euroopan maissa 1962–2050. Vuodesta 2024 alkaen YK:n ennuste._
 
 Vuonna 1962 vanhushuoltosuhde oli Euroopassa keskimäärin 12. Kahdeksan työikäistä elätti siis yhtä eläkeikäistä. Vuonna 2023 mediaani oli 30, eli eläkeikäisiä oli yksi kolmea työikäistä kohden. Suomen vanhushuoltosuhde, 38, oli Euroopan korkein, koska suuret ikäluokat ovat jo eläkkeellä.
@@ -100,7 +100,7 @@ YK:n ennusteessa vanhushuoltosuhde nousee kaikkialla. Vuonna 2050 Italiassa, Esp
 
 Työttömyysaste kertoo, kuinka suuri osa työvoimasta on työttömänä. Se kuvaa työmarkkinoiden toimivuutta ja suhdanteita. Eläkejärjestelmän kannalta korkea työttömyys pienentää maksutuloja ja lyhentää työuria.
 
-![Työttömyysaste](/images/eurooppa/2026/tyottomyys.gif)<br>
+![Työttömyysaste](/images/eurooppa/2026/tyottomyys.gif)
 _Kuvio 7. Työttömyysaste Euroopan maissa 1962–2030. Vuodet 2026–2030 ovat IMF:n ennustetta._
 
 1960-luvulla ja 1970-luvun alussa työttömyys oli Länsi-Euroopassa poikkeuksellisen matalaa, useimmissa maissa alle 3 %. Öljykriisit nostivat työttömyyttä, ja 1980-luvulla Espanjassa ja Irlannissa työttömyysaste ylitti 15 %. Suomessa ja Ruotsissa 1990-luvun lama nosti työttömyyden lähes 17 ja 11 prosenttiin.
