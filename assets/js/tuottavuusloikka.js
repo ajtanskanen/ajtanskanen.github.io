@@ -1,5 +1,5 @@
 /* Tuottavuusloikka: a side-scrolling platformer. The taxpayer leaps over party turtles,
-   SY mushrooms and pits in public finances, while VM drops savings packages from its cloud. */
+   PeV mushrooms and pits in public finances, while VM drops savings packages from its cloud. */
 (function () {
   'use strict';
 
@@ -100,23 +100,23 @@
     function stack(c, h) { for (var i = 0; i < h; i++) set(c, 10 - i, STACK); }
     coins = []; enemies = []; springs = [];
     function coinRow(c0, c1, r) { for (var c = c0; c < c1; c++) coins.push({ x: c * T + T / 2, y: r * T + T / 2, taken: false }); }
-    function sy(c, row) { enemies.push(mk('sy', c, 'SY', row)); }
+    function pev(c, row) { enemies.push(mk('pev', c, 'PeV', row)); }
     function turtle(c, label) { enemies.push(mk('turtle', c, label)); }
     function spring(c) { springs.push({ x: c * T + 4, y: 11 * T - 18, w: 24, h: 18, squash: 0 }); }
 
     // 1: start
     coinRow(8, 13, 9);
     plat(16, 22, 8); set(17, 8, BOX); set(20, 8, BOX); coinRow(16, 22, 7);
-    sy(14);
+    pev(14);
     pit(28, 31); coinRow(28, 31, 8);
     stack(36, 2); turtle(40, 'KOK'); stack(46, 3);
     spring(51); coinRow(50, 55, 3);
     pit(56, 59); plat(55, 60, 8);
     // 2: mushrooms
-    sy(62); sy(66); plat(64, 70, 7); coinRow(64, 70, 6); sy(67, 7);
+    pev(62); pev(66); plat(64, 70, 7); coinRow(64, 70, 6); pev(67, 7);
     stack(72, 2); turtle(75, 'PS');
     set(78, 7, BOX); set(79, 7, BOX); set(80, 7, BOX);
-    turtle(84, 'SDP'); sy(88);
+    turtle(84, 'SDP'); pev(88);
     pit(92, 95); coinRow(92, 95, 8);
     turtle(98, 'KESK');
     // 3: VM's sky
@@ -124,10 +124,10 @@
     spring(115);
     turtle(118, 'VIHR'); stack(121, 3); turtle(125, 'VAS');
     pit(129, 132); coinRow(129, 132, 8);
-    plat(135, 140, 7); set(136, 7, BOX); set(138, 7, BOX); sy(138);
+    plat(135, 140, 7); set(136, 7, BOX); set(138, 7, BOX); pev(138);
     turtle(142, 'RKP'); stack(145, 3); turtle(148, 'KD');
     pit(151, 154); plat(150, 155, 8);
-    sy(157); spring(160); coinRow(159, 164, 2);
+    pev(157); spring(160); coinRow(159, 164, 2);
     turtle(165, 'LIIK');
     // 4: stairs to Arkadianmäki
     for (var i = 0; i < 6; i++) stack(170 + i, i + 1);
@@ -317,9 +317,9 @@
       var fromAbove = p.vy > 0 && p.y + p.h - e.y < 16;
       if (fromAbove) {
         p.vy = keys.jump ? -STOMP * 1.35 : -STOMP; p.y = e.y - p.h; sfx.stomp();
-        if (e.type === 'sy') {
+        if (e.type === 'pev') {
           e.state = 'flat'; e.dead = 0.5; addScore(20, e.x + e.w / 2, e.y);
-          once('sy', 'SY litistyi', 'Lausunto aiheesta julkaistaan huomenna.', '#e67e22');
+          once('pev', 'PeV litistyi', 'Uudistus palaa silti valmisteluun.', '#e67e22');
         } else if (e.state === 'walk') {
           e.state = 'shell'; e.vx = 0; e.y += e.h - 22; e.h = 22; addScore(30, e.x + e.w / 2, e.y);
           showToast(e.label + ' vetäytyi kuoreensa', 'Potkaise kuori liikkeelle.', '#3f8f5a');
@@ -331,7 +331,7 @@
         e.vx = (p.x + p.w / 2 < e.x + e.w / 2 ? 1 : -1) * 420; e.kickGrace = 0.3; sfx.kick();
         once('kick', 'Kuori liukuu', 'Puolue kaataa kaiken edestään, myös muut puolueet.', '#3f8f5a');
       } else if (!(e.state === 'shell' && e.kickGrace > 0)) {
-        if (e.type === 'sy') hurt('SY:n lausunto osui', 'Yrittäjien näkökulma unohtui.');
+        if (e.type === 'pev') hurt('PeV:n lausunto osui', 'Uudistus todettiin perustuslain vastaiseksi.');
         else hurt(e.label + ' törmäsi', 'Kompromissia ei syntynyt.');
       }
     });
@@ -492,7 +492,7 @@
     ctx.fillRect(x + 9, y + 13, 4, 1); ctx.fillRect(x + 15, y + 13, 4, 1);
     ctx.fillStyle = '#e67e22'; ctx.beginPath(); ctx.ellipse(x + 14, y + 12, 15, 12, 0, Math.PI, 0); ctx.fill();
     ctx.fillStyle = '#c4621a'; ctx.fillRect(x - 1, y + 11, 30, 2);
-    ctx.fillStyle = '#fff'; ctx.font = '800 10px ' + FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('SY', x + 14, y + 6);
+    ctx.fillStyle = '#fff'; ctx.font = '800 10px ' + FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('PeV', x + 14, y + 6);
     ctx.restore();
   }
 

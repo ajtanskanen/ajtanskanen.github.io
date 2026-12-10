@@ -4,7 +4,7 @@ date: 2026-12-03
 permalink: /posts/2026/12/tuottavuusloikka/
 image: /images/tuottavuusloikka/kansi.jpg
 largeimage: /images/tuottavuusloikka/kansi.jpg
-summary: 'Blogi | Suomessa on odotettu tuottavuusloikkaa vuosikymmeniä. Nyt sen voi tehdä itse: veronmaksaja hyppii puoluekilpikonnien, SY-sienten ja rahoitusvajeiden yli, ja pilven päältä VM pudottaa säästöpaketteja.'
+summary: 'Blogi | Suomessa on odotettu tuottavuusloikkaa vuosikymmeniä. Nyt sen voi tehdä itse: veronmaksaja hyppii puoluekilpikonnien, PeV-sienten ja rahoitusvajeiden yli, ja pilven päältä VM pudottaa säästöpaketteja.'
 tags:
   - peli
   - julkinen talous
@@ -35,7 +35,7 @@ Pelaat veronmaksajaa, joka matkaa salkku kädessä kohti eduskuntaa. Matkalla ke
       <thead><tr><th scope="col">Teko</th><th scope="col">Verotulot</th></tr></thead>
       <tbody>
         <tr><td>€-kolikko tai €-laatikko</td><td>10 M€</td></tr>
-        <tr><td>SY-sieni litistetty</td><td>20 M€</td></tr>
+        <tr><td>PeV-sieni litistetty</td><td>20 M€</td></tr>
         <tr><td>Puolue kuoreensa</td><td>30 M€</td></tr>
         <tr><td>Kuori kaataa toisen</td><td>50 M€</td></tr>
         <tr><td>VM:n pilvi hajotettu</td><td>500 M€</td></tr>
@@ -58,7 +58,7 @@ Pelaat veronmaksajaa, joka matkaa salkku kädessä kohti eduskuntaa. Matkalla ke
 
 **Puoluekilpikonnat** kävelevät edestakaisin omalla tontillaan ja kääntyvät ympäri heti, kun reuna tulee vastaan. Kuoressa lukee puolueen lyhenne: KOK, SDP, PS, KESK, VIHR, VAS, RKP, KD ja LIIK. Kun puoluetta painaa ylhäältä, se vetäytyy kuoreensa. Kuoren voi potkaista liikkeelle, ja silloin se kaataa kaiken edestään, myös muut puolueet. Ilmiö tunnetaan hallitusneuvotteluista.
 
-**SY-sienet** nousevat maasta jokaisen uudistuksen jälkeen. Ne litistyvät helposti, mutta lausunto aiheesta julkaistaan silti seuraavana päivänä.
+**PeV-sienet** nousevat maasta jokaisen uudistuksen jälkeen. Ne litistyvät helposti, mutta lausunto annetaan silti, ja uudistus palaa valmisteluun.
 
 **Ponnahduslauta** on ainoa tunnettu tapa saada aikaan loikka. Sen avulla veronmaksaja nousee hetkeksi pilviin asti. Talouspolitiikassa samaa virkaa ovat toimittaneet milloin rakenneuudistukset, milloin vientikysyntä, mutta yleensä ne ovat olleet tilapäisiä.
 
