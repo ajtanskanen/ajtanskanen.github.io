@@ -26,6 +26,7 @@
   var SHOW_KMH = 140, START_TIME = 30;
   var HIT_VOTES = 150, CAR_VOTES = 50, BALLOT_VOTES = 100;
   var PLAYER_HALF = 0.11;
+  var BOOST_TIME = 2.6, BOOST_MAX = 1.45;   // a social media storm or a scandal post: any publicity is good publicity
 
   var STAGES = [
     { name: 'Kotikunnan tori', len: 700, bonus: 0, curve: 2, hill: 12, density: 0.5, cars: 3,
@@ -44,9 +45,9 @@
   var OBSTACLES = [
     ['Toimittaja', '”Vastaatteko kyllä vai ei?” Vastasit molempia.', '?', '#c0392b', 0],
     ['Vaalikone', 'Kysymys 17: jokseenkin samaa vai jokseenkin eri mieltä?', '✎', '#8e44ad', 0],
-    ['Kohupäivitys', 'Yksi viesti kello kaksi yöllä. Kolme viikkoa selittelyä.', '#', '#2f6fd6', 0],
+    ['Kohupäivitys', 'Kello kaksi yöllä kirjoitettu viesti. Nyt sinut tuntevat kaikki.', '#', '#2f6fd6', 0, true],
     ['Gallup-romahdus', 'Kannatus laski virhemarginaalin verran. Otsikoissa: romahdus.', '↘', '#e67e22', 1],
-    ['Somemyrsky', 'Kommenttikenttä syttyi. Kukaan ei lukenut tekstiä.', '☁', '#596275', 1],
+    ['Somemyrsky', 'Kommenttikenttä syttyi, ja myötätuuli puhaltaa.', '☁', '#596275', 1, true],
     ['Sähkön hinta', 'Pakkasyön pörssihinta yllätti kaikki paitsi meteorologit.', '⚡', '#d4a20a', 1],
     ['Leikkauslista', 'Joku kysyi, mistä sinä leikkaisit. Hiljaisuus.', '✂', '#d35400', 2],
     ['Poliittinen lakko', 'Tie on suljettu mielenilmauksen ajaksi.', '!', '#b03a2e', 2],
@@ -56,7 +57,7 @@
     ['Työttömyysluvut', 'Tilastokeskus julkaisi uudet luvut. Ne eivät ole hyviä.', '%', '#6c7a89', 3],
     ['Kansaneläkkeen pohjaosa', 'Poistettiin 1996. Joku muisti sen juuri ennen vaaleja.', '¤', '#5d6d7e', 3],
     ['Vaalirahailmoitus', 'Unohtunut lahjoitus löytyi juuri ennen vaaleja.', '€', '#1e8449', 4]
-  ].map(function (o) { return { name: o[0], line: o[1], icon: o[2], color: o[3], first: o[4] }; });
+  ].map(function (o) { return { name: o[0], line: o[1], icon: o[2], color: o[3], first: o[4], boost: !!o[5] }; });
 
   var RIVAL_COLORS = ['#b03a2e', '#1e8449', '#7d3c98', '#ca6f1e', '#2e4053', '#a04000'];
   var POSTER_COLORS = ['#e74c3c', '#2e86c1', '#27ae60', '#f1c40f', '#8e44ad', '#e67e22', '#16a085'];
@@ -143,6 +144,7 @@
     },
     reserve: function () { tone(523, 0.2, 'triangle', 0.05); tone(587, 0.2, 'triangle', 0.05, null, 0.22); tone(523, 0.5, 'triangle', 0.05, null, 0.44); },
     late: function () { [[311, 0.3], [294, 0.3], [277, 0.3], [262, 0.9]].forEach(function (n, i) { tone(n[0], n[1], 'sawtooth', 0.05, i === 3 ? 200 : n[0] * 0.97, i * 0.32); }); },
+    boost: function () { noise(0.6, 0.35, 3000); tone(220, 0.55, 'sawtooth', 0.05, 880); tone(330, 0.5, 'square', 0.03, 1320, 0.05); },
     pause: function () { tone(784, 0.08, 'triangle', 0.05); tone(523, 0.1, 'triangle', 0.05, null, 0.08); }
   };
   function setSound(on) {
@@ -237,7 +239,7 @@
   }
 
   // ---------- state ----------
-  var position, speed, playerX, steer, votes, timeLeft, stage, state, keys = {}, last, skyOff, toast, shake, countdown, cars, result, best = 0, t = 0, invuln;
+  var position, speed, playerX, steer, votes, timeLeft, stage, state, keys = {}, last, skyOff, toast, shake, countdown, cars, result, best = 0, t = 0, invuln, boost = 0;
   try { best = parseInt(localStorage.getItem('rata-best') || '0', 10) || 0; } catch (e) {}
 
   function findSeg(z) { return segments[clamp(Math.floor(z / SEG), 0, segments.length - 1)]; }
@@ -245,7 +247,7 @@
   function reset() {
     buildTrack();
     position = 0; speed = 0; playerX = 0; steer = 0; votes = 0; timeLeft = START_TIME; stage = 0;
-    skyOff = 0; toast = null; shake = 0; invuln = 0; result = null;
+    skyOff = 0; toast = null; shake = 0; invuln = 0; result = null; boost = 0;
     cars = carsInit.map(function (c) { return { z: c.z, offset: c.offset, speed: c.speed, color: c.color, w: c.w, cool: 0 }; });
   }
 
@@ -292,7 +294,9 @@
     if (keys.gas) speed += ACCEL * dt; else if (keys.brake) speed += BRAKE * dt; else speed += DECEL * dt;
     if (Math.abs(playerX) > 1 && speed > OFF_LIMIT) speed += OFF_DECEL * dt;
     playerX = clamp(playerX, -2.2, 2.2);
-    speed = clamp(speed, 0, MAX_SPEED);
+    if (boost > 0) { boost = Math.max(0, boost - dt); speed += ACCEL * 1.5 * dt; speed = clamp(speed, 0, MAX_SPEED * BOOST_MAX); }
+    else if (speed > MAX_SPEED) speed = Math.max(MAX_SPEED, speed - MAX_SPEED * 0.4 * dt);   // the buzz fades gradually
+    else speed = clamp(speed, 0, MAX_SPEED);
     skyOff += pSeg.curve * pct * dt * 0.02;
     invuln = Math.max(0, invuln - dt);
     shake = Math.max(0, shake - dt);
@@ -304,7 +308,11 @@
       segments[i].sprites.forEach(function (s) {
         if (s.hit) return;
         if (s.kind === 'ballot' && Math.abs(playerX - s.offset) < 0.2) { s.hit = true; votes += BALLOT_VOTES; sfx.ballot(); }
-        else if (s.kind === 'obs' && invuln <= 0 && Math.abs(playerX - s.offset) < s.w / 2 / ROAD_W * 0.85 + PLAYER_HALF) {
+        else if (s.kind === 'obs' && s.o.boost && Math.abs(playerX - s.offset) < s.w / 2 / ROAD_W * 0.85 + PLAYER_HALF) {
+          s.hit = true; sfx.boost(); boost = BOOST_TIME; speed = Math.max(speed, MAX_SPEED * 1.15); shake = 0.15;
+          showToast(s.o.name + ' – buusti', s.o.line, s.o.color);
+        }
+        else if (s.kind === 'obs' && !s.o.boost && invuln <= 0 && Math.abs(playerX - s.offset) < s.w / 2 / ROAD_W * 0.85 + PLAYER_HALF) {
           s.hit = true; sfx.hit(); speed *= 0.4; votes = Math.max(0, votes - HIT_VOTES); shake = 0.35; invuln = 0.5;
           showToast(s.o.name, s.o.line + ' −' + HIT_VOTES + ' ääntä', s.o.color);
         }
@@ -424,8 +432,14 @@
     ctx.fillStyle = '#3d3d3d';
     ctx.fillRect(bx + bw * 0.15, by + bh, bw * 0.06, h - bh); ctx.fillRect(bx + bw * 0.79, by + bh, bw * 0.06, h - bh);
     rr(bx, by, bw, bh, Math.max(2, bw * 0.05)); ctx.fillStyle = o.color; ctx.fill();
-    ctx.lineWidth = Math.max(1, bw * 0.02); ctx.strokeStyle = '#fff'; ctx.stroke();
+    ctx.lineWidth = Math.max(1, bw * (o.boost ? 0.045 : 0.02)); ctx.strokeStyle = o.boost ? '#f2b134' : '#fff'; ctx.stroke();
     if (bw < 22) return;
+    if (o.boost && !s.hit) {
+      var tw = bw * 0.5, th = bh * 0.22;
+      rr(x - tw / 2, by - th * 0.6, tw, th, th * 0.3); ctx.fillStyle = '#f2b134'; ctx.fill();
+      ctx.fillStyle = '#0d1b2a'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = '800 ' + (th * 0.7) + 'px ' + FONT; ctx.fillText('BUUSTI ▲', x, by - th * 0.1);
+    }
     ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     var iconSize = bh * 0.42;
     ctx.font = '700 ' + iconSize + 'px ' + FONT;
@@ -586,6 +600,15 @@
     ctx.translate(W / 2 + steer * 3, 0);
     ctx.rotate(steer * 0.02);
     drawVan(0, H - 10 + bounce, 128, '#24577a', 'EHDOKAS', keys.brake && state === 'run');
+    if (boost > 0 && state !== 'idle') {
+      var fl = 14 + Math.random() * 12;
+      [-40, 40].forEach(function (ex) {
+        ctx.fillStyle = 'rgba(255,140,0,0.85)';
+        ctx.beginPath(); ctx.moveTo(ex - 11, H - 26 + bounce); ctx.lineTo(ex + 11, H - 26 + bounce); ctx.lineTo(ex, H - 26 + bounce + fl); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = 'rgba(255,230,120,0.95)';
+        ctx.beginPath(); ctx.moveTo(ex - 4, H - 26 + bounce); ctx.lineTo(ex + 4, H - 26 + bounce); ctx.lineTo(ex, H - 26 + bounce + fl * 0.55); ctx.closePath(); ctx.fill();
+      });
+    }
     ctx.restore();
   }
 
@@ -610,6 +633,10 @@
     ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.font = '800 16px ' + FONT;
     ctx.fillText(Math.round(speed / MAX_SPEED * SHOW_KMH), 20, H - 25);
     ctx.fillStyle = '#9fb2c6'; ctx.font = '600 11px ' + FONT; ctx.fillText('km/h', 58, H - 24);
+    if (boost > 0) {
+      ctx.fillStyle = '#f2b134'; rr(108, H - 40, 70, 30, 6); ctx.fill();
+      ctx.fillStyle = '#0d1b2a'; ctx.font = '800 13px ' + FONT; ctx.textAlign = 'center'; ctx.fillText('BUUSTI', 143, H - 25);
+    }
     if (toast) {
       ctx.globalAlpha = clamp(toast.t / 0.4, 0, 1);
       ctx.font = '700 15px ' + FONT;
@@ -668,6 +695,14 @@
       if (cs) cs.forEach(function (c) { drawCar(seg, c, seg.clip); });
     }
     if (st === STAGES[STAGES.length - 1]) { ctx.fillStyle = 'rgba(10,15,45,0.22)'; ctx.fillRect(0, 0, W, H); }
+    if (boost > 0) {
+      ctx.strokeStyle = 'rgba(255,255,255,' + (0.25 + 0.35 * Math.min(1, boost)) + ')'; ctx.lineWidth = 2;
+      for (var q = 0; q < 14; q++) {
+        var ang = (q * 2.399 + t * 3) % (Math.PI * 2), r0 = 120 + ((t * 900 + q * 61) % 220);
+        ctx.beginPath(); ctx.moveTo(W / 2 + Math.cos(ang) * r0, H / 2 + Math.sin(ang) * r0 * 0.6);
+        ctx.lineTo(W / 2 + Math.cos(ang) * (r0 + 40), H / 2 + Math.sin(ang) * (r0 + 40) * 0.6); ctx.stroke();
+      }
+    }
     drawPlayer();
     ctx.restore();
     drawHud();
@@ -755,7 +790,7 @@
       info: function () {
         return { state: state, stage: stage, position: Math.round(position), finishZ: finishZ, speed: Math.round(speed),
           playerX: +playerX.toFixed(2), votes: votes, timeLeft: +timeLeft.toFixed(1), threshold: threshold, ballots: ballotsTotal,
-          segments: segments.length, toast: toast && toast.title, result: result };
+          segments: segments.length, toast: toast && toast.title, result: result, boost: +boost.toFixed(2) };
       },
       jump: function (si, extra) { position = stageStarts[si] * SEG + (extra || 0) * SEG; speed = MAX_SPEED; },
       toEnd: function () { position = finishZ - PLAYER_Z - SEG * 30; speed = MAX_SPEED; },

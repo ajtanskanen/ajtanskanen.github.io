@@ -13,7 +13,7 @@ tags:
 
 Eduskuntavaalit pidetään huhtikuussa 2027. Ehdokkaalle matka eduskuntaan on kilpa-ajo: aikaa on vähän, ääniä tarvitaan paljon, ja joka mutkan takana odottaa jokin, mistä pitäisi olla jotain mieltä.
 
-Tässä pelissä ajat ehdokkaan vaalibussia kotikunnan torilta Eduskuntatalolle. Matkalla on viisi etappia. Jokaisesta etapista saa lisää kampanja-aikaa, ja tieltä kerätään ääniä. Esteisiin törmääminen hidastaa ja maksaa ääniä. Jos ehdit maaliin ja ääniä on yli läpimenorajan, pääset eduskuntaan.
+Tässä pelissä ajat ehdokkaan vaalibussia kotikunnan torilta Eduskuntatalolle. Matkalla on viisi etappia. Jokaisesta etapista saa lisää kampanja-aikaa, ja tieltä kerätään ääniä. Esteisiin törmääminen hidastaa ja maksaa ääniä. Kohupäivitys ja somemyrsky ovat poikkeuksia: niistä bussi saa buustin. Jos ehdit maaliin ja ääniä on yli läpimenorajan, pääset eduskuntaan.
 
 {% include pelit/vaalirata.html %}
 
@@ -31,11 +31,11 @@ Tässä pelissä ajat ehdokkaan vaalibussia kotikunnan torilta Eduskuntatalolle.
 
 **Vaalikone** on kuin kyselylomake, jonka joku suunnitteli kostoksi. ”Jokseenkin samaa mieltä” on vastaus, joka sopii kaikkeen ja ei mihinkään.
 
-**Kohupäivitys** syntyy kello kaksi yöllä. Selittelyyn menee kolme viikkoa, ja jokainen selitys synnyttää uuden päivityksen.
+**Kohupäivitys** syntyy kello kaksi yöllä. Selittelyyn menee kolme viikkoa, ja jokainen selitys synnyttää uuden päivityksen. Huomiota se silti tuo, joten pelissä kohupäivitys on buusti: siihen kannattaa ajaa, ja bussi kiihtyy hetkeksi yli huippunopeuden.
 
 **Gallup-romahdus** tarkoittaa, että kannatus muuttui virhemarginaalin verran. Otsikoissa sana on silti romahdus.
 
-**Somemyrsky** on sää, joka syntyy kommenttikentässä. Tekstiä ei lukenut kukaan, otsikon luki jokainen.
+**Somemyrsky** on sää, joka syntyy kommenttikentässä. Tekstiä ei lukenut kukaan, otsikon luki jokainen. Myrsky on kuitenkin myötätuulta, ja sekin antaa bussille buustin. Buustikyltit tunnistaa kultaisesta kehyksestä.
 
 **Sähkön hinta** on kampanja-aiheena kuin pakkasyö: aina yllättävä, vaikka sääennuste kertoi siitä viikkoa etukäteen.
 
@@ -59,7 +59,7 @@ Tässä pelissä ajat ehdokkaan vaalibussia kotikunnan torilta Eduskuntatalolle.
 
 ## Äänet ja läpimenoraja
 
-Tiellä olevat äänestyslipukkeet tuovat sata ääntä kukin. Törmäys esteeseen vie 150 ääntä ja kilpailijaan 50. Maaliin ehtiessä jäljellä oleva kampanja-aika muuttuu ääniksi. Läpimenorajan ylittäminen vaatii, että keräät reilusti yli puolet tarjolla olevista äänistä.
+Tiellä olevat äänestyslipukkeet tuovat sata ääntä kukin. Törmäys esteeseen vie 150 ääntä ja kilpailijaan 50. Buustit eivät vie ääniä, mutta suurella nopeudella mutkissa ja kilpailijoiden välissä on vaikeampi pysyä tiellä. Maaliin ehtiessä jäljellä oleva kampanja-aika muuttuu ääniksi. Läpimenorajan ylittäminen vaatii, että keräät reilusti yli puolet tarjolla olevista äänistä.
 
 Oikeissa vaaleissa läpimenoraja riippuu vaalipiiristä, puolueen kokonaisäänimäärästä ja d'Hondtin menetelmästä. Pelissä raja on yksinkertaisempi, mutta yhtä armoton.
 
