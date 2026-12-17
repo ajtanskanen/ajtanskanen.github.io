@@ -441,14 +441,14 @@
       var s0 = snake, p0 = prev; snake = demo; prev = demo; dir = 'right';
       drawSnake(); snake = s0; prev = p0;
       BENEFITS.forEach(function (b, j) { drawItem({ x: 3 + j * 3, y: 4, b: b, t: 1 }); });
-      banner('Eläkemato', 'Kuinka suureksi eläkemato voi kasvaa ilman,', '#845ef7', 'että se kasvaa julkisesta taloudesta ulos?', 'Paina Aloita tai välilyöntiä');
+      banner('Eläkemato', 'Kuinka suureksi eläkemato voi kasvaa ilman,', '#845ef7', 'että se kasvaa julkisesta taloudesta ulos?', window.peliX ? 'Napauta aloittaaksesi' : 'Paina Aloita tai välilyöntiä');
       return;
     }
     items.forEach(drawItem); drawSpecial(); drawSnake(); drawEffects(); drawToast();
     if (state === 'paused') banner('Tauko', 'Jatka painamalla P tai välilyöntiä');
     if (state === 'over' && dieT > 0.5) {
       var t = reason === 'capacity' ? 'Kasvoi julkisesta taloudesta ulos!' : reason === 'self' ? 'Mato söi häntänsä!' : 'Budjettikehys vastassa!';
-      banner(t, 'Suurin koko ' + maxLen + ' palaa' + (newBest ? ' – uusi ennätys!' : ', ennätys ' + best), '#e64980', 'Eläkemenot ' + fmt(cost, 1) + ' mrd €, kantokyky ' + capacity + ' palaa', 'Uusi peli: välilyönti tai Aloita');
+      banner(t, 'Suurin koko ' + maxLen + ' palaa' + (newBest ? ' – uusi ennätys!' : ', ennätys ' + best), '#e64980', 'Eläkemenot ' + fmt(cost, 1) + ' mrd €, kantokyky ' + capacity + ' palaa', window.peliX ? 'Uusi peli: napauta' : 'Uusi peli: välilyönti tai Aloita');
     }
   }
 

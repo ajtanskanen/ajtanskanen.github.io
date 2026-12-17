@@ -582,7 +582,7 @@
       var ip = toScreen(MID * T + T / 2, rowY(BOTTOM) + T / 2);
       drawPensioner(ip[0], ip[1] - 4, 'down', 0);
       drawHud();
-      banner('Tien yli', 'Vie eläkeläinen apteekkiin ja takaisin kotiin.', '#e64980', 'Varo indeksileikkausta, eläkeiän nostoa ja sopeutusta.', LAND ? 'Napauta ruutua aloittaaksesi' : 'Paina Aloita tai välilyöntiä');
+      banner('Tien yli', 'Vie eläkeläinen apteekkiin ja takaisin kotiin.', '#e64980', 'Varo indeksileikkausta, eläkeiän nostoa ja sopeutusta.', LAND || window.peliX ? 'Napauta ruutua aloittaaksesi' : 'Paina Aloita tai välilyöntiä');
       return;
     }
     if (state === 'dying' || (state === 'over' && killer)) {
@@ -601,7 +601,7 @@
     if (state === 'paused') banner('Tauko', 'Liikenne odottaa. Harvinaista.', '#845ef7', null, LAND ? 'Jatka napauttamalla ruutua' : 'Jatka painamalla P tai välilyöntiä');
     if (state === 'over' && overT > 0.6) {
       banner('Matka päättyi', 'Ylityksiä ' + crossings + ' – vuosi ' + year, '#e64980',
-        'Pisteet ' + fmt(score) + (newBest ? ' – uusi ennätys!' : best ? ', ennätys ' + fmt(best) : ''), LAND ? 'Uusi peli: napauta ruutua' : 'Uusi peli: välilyönti tai Aloita');
+        'Pisteet ' + fmt(score) + (newBest ? ' – uusi ennätys!' : best ? ', ennätys ' + fmt(best) : ''), LAND || window.peliX ? 'Uusi peli: napauta ruutua' : 'Uusi peli: välilyönti tai Aloita');
     }
   }
 

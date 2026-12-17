@@ -27,6 +27,10 @@
 <link rel="stylesheet" href="{{ '/assets/css/custom.css' | relative_url }}">
 <style>
   html, body { margin: 0; height: 100%; background: #0f1d2b; overflow: hidden; overscroll-behavior: none; }
+  /* nothing beside the board, neither buttons nor the score panel: every game starts with a tap on the board */
+  html.peli-x-page .peli-tools, html.peli-x-page .peli-vaaka .vmi-side, html.peli-x-page .peli-vaaka .fipo-side { display: none !important; }
+  html.peli-x-page .peli-vaaka .vmi-board-wrap, html.peli-x-page .peli-vaaka .fipo-board-wrap {
+    top: env(safe-area-inset-top) !important; right: env(safe-area-inset-right) !important; bottom: env(safe-area-inset-bottom) !important; }
 </style>
 <script>
   // pelit-mobiili.js opens the game straight into its full-window view on every device

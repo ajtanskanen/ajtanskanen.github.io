@@ -552,7 +552,7 @@
       placeActors(); ghosts.forEach(drawGhost); drawPlayer();
     }
     drawToast();
-    if (state === 'idle') banner('Pensionman', 'Paina Aloita tai välilyöntiä');
+    if (state === 'idle') banner('Pensionman', window.peliX ? 'Napauta aloittaaksesi' : 'Paina Aloita tai välilyöntiä');
     else if (state === 'ready') banner(level === 1 && score === 0 ? 'Työura alkaa!' : 'Valmiina!', 'Eläkeikä ' + ageText(ageMonths));
     else if (state === 'clear') banner('Taso läpi!', 'Elinajanodote nousi: eläkeikä +2 kk', '#80ffdb');
     else if (state === 'over') banner('Työura päättyi', 'Omaisuus ' + fmt(score) + ' €, eläketurva ' + fmt(pension) + ' €/kk', '#ff8fab');

@@ -326,7 +326,7 @@
     }
 
     var msg = null, sub = null;
-    if (state === 'idle') { msg = PRO ? 'FIPO-palikat Pro' : 'FIPO-palikat'; sub = PRO ? 'Taso: mahdoton. Paina Aloita.' : 'Sopeuta 11 mrd €. Paina Aloita.'; }
+    if (state === 'idle') { msg = PRO ? 'FIPO-palikat Pro' : 'FIPO-palikat'; sub = (PRO ? 'Taso: mahdoton. ' : 'Sopeuta 11 mrd €. ') + (window.peliX ? 'Napauta aloittaaksesi.' : 'Paina Aloita.'); }
     else if (state === 'choice') { msg = 'Alijäämämenettely!'; sub = 'Sopeutit ' + fmt(total) + '. Mitä säädetään?'; }
     else if (PRO && state === 'over') { msg = 'Ei enää säädettävää'; sub = 'Sopeutit ' + fmt(total) + '. Nyt soittaa luottoluokittaja.'; }
     else if (PRO && state === 'won') {

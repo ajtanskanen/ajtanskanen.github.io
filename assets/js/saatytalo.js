@@ -41,7 +41,8 @@
 
   // ---------- the negotiation tables ----------
   // e: effect on the 2028 balance in million euros (+ strengthens), rough estimates
-  // p: how the parties feel, -2 … +2; d: the party that demands it; real: what the finance ministry accepts
+  // p: how the parties feel, -2 … +2; d: the party that demands it
+  // real: what counts on the net expenditure path when it differs from e; n: a note on how the path counts it
   var TABLES = [
     { name: 'Verotus', m: [
       { id: 'alv', t: 'Arvonlisäveron yleistä kantaa nostetaan prosenttiyksiköllä', e: 900, p: 'KOK-1 PS-2 SDP-1 KESK-1 VAS-2 KD-1 LIIK-1' },
@@ -56,12 +57,13 @@
       { id: 'asumistuki', t: 'Yleistä asumistukea leikataan', e: 200, p: 'KOK+1 PS+1 SDP-2 VAS-2 VIHR-2' },
       { id: 'ansiosid', t: 'Ansiosidonnaista työttömyysturvaa porrastetaan jyrkemmin', e: 150, p: 'KOK+2 LIIK+1 SDP-2 VAS-2 PS-1' },
       { id: 'lapsilisa', t: 'Lapsilisiä korotetaan', e: -150, p: 'KD+2 SDP+1 VAS+1 PS+1 KESK+1 KOK-1', d: 'KD' },
-      { id: 'perusturva', t: 'Perusturvaa korotetaan', e: -250, p: 'VAS+2 SDP+1 VIHR+1 KOK-2 LIIK-2', d: 'VAS' }
+      { id: 'perusturva', t: 'Perusturvaa korotetaan', e: -250, p: 'VAS+2 SDP+1 VIHR+1 KOK-2 LIIK-2', d: 'VAS' },
+      { id: 'tyelkanava', t: 'Työeläkemaksua alennetaan ja sama summa kerätään valtiolle verona', e: 800, real: 0, off: 'varojen kanavointi eläkelaitoksilta valtiolle', n: 'Rahat siirtyvät julkisen sektorin sisällä eläkelaitoksilta valtiolle. Julkiset nettomenot eivät muutu, joten vaikutus on nolla.', p: 'KOK+1 PS+1 KESK+1 KD+1 LIIK+1 SDP-1 VAS-1' }
     ] },
     { name: 'Sote ja hyvinvointialueet', m: [
-      { id: 'hva', t: 'Hyvinvointialueiden rahoitusta leikataan', e: 400, p: 'KOK+1 PS+1 SDP-2 VAS-2 KESK-1 VIHR-1 KD-1' },
-      { id: 'asiakasmaksu', t: 'Sote-palvelujen asiakasmaksuja korotetaan', e: 100, p: 'KOK+1 VAS-2 SDP-1 KD-1' },
-      { id: 'sairaala', t: 'Päivystävien sairaaloiden verkkoa karsitaan', e: 150, p: 'KOK+1 LIIK+1 KESK-2 PS-1 RKP-1' },
+      { id: 'hva', t: 'Hyvinvointialueiden rahoitusta leikataan', e: 400, n: 'Kelpaa vain, jos alueet todella leikkaavat menojaan. Valtion siirto alueille ei itsessään muuta julkisia nettomenoja.', p: 'KOK+1 PS+1 SDP-2 VAS-2 KESK-1 VIHR-1 KD-1' },
+      { id: 'asiakasmaksu', t: 'Sote-palvelujen asiakasmaksuja korotetaan', e: 100, n: 'Maksut eivät ole veroja, joten niiden kohtelu nettomenoissa on tulkinnanvarainen.', p: 'KOK+1 VAS-2 SDP-1 KD-1' },
+      { id: 'sairaala', t: 'Päivystävien sairaaloiden verkkoa karsitaan', e: 150, n: 'Kelpaa, jos säästö ehtii toteutua vuoteen 2028 mennessä.', p: 'KOK+1 LIIK+1 KESK-2 PS-1 RKP-1' },
       { id: 'kela', t: 'Yksityislääkärikäyntien Kela-korvausta korotetaan', e: -100, p: 'KOK+2 KD+1 PS+1 SDP-2 VAS-2 VIHR-1' },
       { id: 'jonot', t: 'Terveyskeskusten hoitojonot puretaan lisärahalla', e: -300, p: 'SDP+2 VAS+1 KESK+1 KOK-1', d: 'SDP' }
     ] },
@@ -74,8 +76,8 @@
     ] },
     { name: 'Elinkeinot, ilmasto ja alueet', m: [
       { id: 'yritystuet', t: 'Yritystukia karsitaan', e: 300, p: 'VIHR+2 VAS+1 SDP+1 KOK+1 KESK-1' },
-      { id: 'ilmastotuet', t: 'Ilmastotoimien tukia karsitaan', e: 150, p: 'PS+2 KOK+1 VIHR-2 VAS-1 SDP-1' },
-      { id: 'maatalous', t: 'Maataloustukien kansallista osuutta leikataan', e: 100, p: 'KOK+1 LIIK+1 KESK-2 PS-1 KD-1 RKP-1' },
+      { id: 'ilmastotuet', t: 'Kansallisia ilmastotoimien tukia karsitaan', e: 150, n: 'Vain kansallisesti rahoitetut tuet kelpaavat. EU:n rahoittamat menot eivät kuulu nettomenoihin.', p: 'PS+2 KOK+1 VIHR-2 VAS-1 SDP-1' },
+      { id: 'maatalous', t: 'Kansallisia maataloustukia leikataan', e: 100, n: 'EU-tukien kansallista vastinrahoitusta ei lasketa nettomenoihin, joten säästö koskee vain puhtaasti kansallisia tukia.', p: 'KOK+1 LIIK+1 KESK-2 PS-1 KD-1 RKP-1' },
       { id: 'raide', t: 'Ilmastoinvestointeja ja raideliikennettä lisätään', e: -250, p: 'VIHR+2 SDP+1 VAS+1 PS-2 KESK-1', d: 'VIHR' },
       { id: 'tiet', t: 'Alemman tieverkon korjausvelkaa puretaan', e: -150, p: 'KESK+2 PS+1 KD+1 VIHR-1', d: 'KESK' }
     ] },
@@ -83,10 +85,10 @@
       { id: 'tuottavuus', t: 'Valtionhallinnon tuottavuusohjelma', e: 200, p: 'KOK+1 LIIK+1' },
       { id: 'kehy', t: 'Kehitysyhteistyötä leikataan', e: 150, p: 'PS+2 KOK+1 VIHR-2 VAS-2 SDP-1 KD-1 RKP-1' },
       { id: 'elakevero', t: 'Eläketulon veronkevennykset perutaan', e: 200, p: 'VIHR+1 KESK-2 PS-1 KD-1 SDP-1' },
-      { id: 'elakeindeksi', t: 'Eläkkeiden indeksikorotusta leikataan', e: 400, p: 'KOK+1 LIIK+1 PS-2 KESK-2 KD-2 SDP-2 VAS-2 RKP-1' },
-      { id: 'yeltyel', t: 'Yrittäjien eläkevakuutus (YEL) yhdistetään työntekijöiden TyEL:iin', e: 600, p: 'SDP+1 VAS+1 VIHR+1 KOK-1 KESK-1 LIIK-2' },
-      { id: 'puolustus', t: 'Puolustusmenoja lisätään kohti kolmea prosenttia', e: -300, p: 'KOK+2 PS+2 KD+1 RKP+1 VAS-2 VIHR-1' },
-      { id: 'dynaamiset', t: 'Työllisyystoimien dynaamiset vaikutukset lasketaan mukaan', e: 500, real: 100, p: 'KOK+1 PS+1 SDP+1 KESK+1 RKP+1 KD+1 LIIK+1' }
+      { id: 'elakeindeksi', t: 'Eläkkeiden indeksikorotusta leikataan', e: 400, n: 'Työeläkelaitokset kuuluvat julkisyhteisöihin, joten eläkemenojen leikkaus pienentää julkisia nettomenoja.', p: 'KOK+1 LIIK+1 PS-2 KESK-2 KD-2 SDP-2 VAS-2 RKP-1' },
+      { id: 'yeltyel', t: 'Yrittäjien eläkevakuutus (YEL) yhdistetään työntekijöiden TyEL:iin', e: 300, n: 'Kelpaa, kun yrittäjien eläkemaksut nousevat. Valtion YEL-osuuden siirto eläkelaitoksille ei pienennä julkisia nettomenoja.', p: 'SDP+1 VAS+1 VIHR+1 KOK-1 KESK-1 LIIK-2' },
+      { id: 'puolustus', off: 'puolustusmenot (poikkeuslauseke)', t: 'Puolustusmenoja lisätään kohti kolmea prosenttia', e: -300, real: 0, n: 'EU:n kansallinen poikkeuslauseke sallii puolustusmenojen lisäyksen 2025–2028, joten sitä ei lasketa nettomenopolussa.', p: 'KOK+2 PS+2 KD+1 RKP+1 VAS-2 VIHR-1' },
+      { id: 'dynaamiset', off: 'dynaamiset vaikutukset', t: 'Työllisyystoimien dynaamiset vaikutukset lasketaan mukaan', e: 500, real: 0, n: 'Nettomenopolussa lasketaan vain harkinnanvaraiset meno- ja tulopäätökset. Dynaamisia vaikutuksia ei hyväksytä.', p: 'KOK+1 PS+1 SDP+1 KESK+1 RKP+1 KD+1 LIIK+1' }
     ] }
   ];
   var M = {};
@@ -195,9 +197,10 @@
 
   // ---------- negotiating ----------
   function members() { return gov().filter(function (k) { return left.indexOf(k) < 0; }); }
-  function total(sel, real) {
+  function path(m) { return m.real !== undefined ? m.real : m.e; } // what counts on the net expenditure path
+  function total(sel, real) { // real: count as the net expenditure path does, else as the table promises
     var s = 0;
-    Object.keys(sel).forEach(function (id) { if (sel[id]) s += real && M[id].real !== undefined ? M[id].real : M[id].e; });
+    Object.keys(sel).forEach(function (id) { if (sel[id]) s += real ? path(M[id]) : M[id].e; });
     return s;
   }
   function both() { var o = {}, k; for (k in chosen) o[k] = chosen[k]; for (k in pending) o[k] = pending[k]; return o; }
@@ -220,7 +223,7 @@
       sfx.tick();
       var likes = members().filter(function (k) { return (m.pref[k] || 0) > 0; }), hates = members().filter(function (k) { return (m.pref[k] || 0) < 0; });
       say((likes.length ? 'Kannattaa: ' + likes.map(abbr).join(', ') + '. ' : '') + (hates.length ? 'Vastustaa: ' + hates.map(abbr).join(', ') + '.' : '') +
-        (m.real !== undefined ? ' VM ei ole vielä arvioinut tätä.' : ''));
+        (m.n ? ' Nettomenopolku: ' + m.n : ''));
     } else sfx.untick();
     hud();
   }
@@ -263,18 +266,18 @@
     return '”' + a + ' Suomi”';
   }
   function finish(why) {
-    var mem = members(), s = cseats(mem), real = total(chosen, true), claimed = total(chosen, false);
+    var mem = members(), s = cseats(mem), real = total(chosen, true), claimed = Object.keys(chosen).reduce(function (a, id) { return a + M[id].e; }, 0);
     var minSat = Math.min.apply(null, mem.map(function (k) { return sat[k]; }));
     var avg = mem.reduce(function (a, k) { return a + sat[k]; }, 0) / mem.length;
     var ok = !why && s >= 101 && real >= TARGET;
     var reason = why === 'enemmisto' ? 'enemmisto' : s < 101 ? 'enemmisto' : real < TARGET ? 'vm' : null;
     var months = ok ? Math.max(3, Math.min(48, Math.round(48 - Math.max(0, 45 - minSat) * 1.2 - Math.max(0, 110 - s) * 0.6 - Math.max(0, mem.length - 4) * 2))) : 0;
     result = { ok: ok, reason: reason, seats: s, real: real, claimed: claimed, minSat: minSat, avg: avg, months: months, name: programName(chosen),
-      n: Object.keys(chosen).length, dyn: !!chosen.dynaamiset, mem: mem };
+      n: Object.keys(chosen).length, off: Object.keys(chosen).filter(function (id) { return M[id].real !== undefined; }), mem: mem };
     if (ok) { sfx.win(); if (months > best) { best = months; try { localStorage.setItem('saatytalo-best', String(best)); } catch (e) { /* ignore */ } } }
     else sfx.lose();
     say(ok ? 'Hallitusohjelma ' + result.name + ' allekirjoitettiin. Arvio hallituksen kestosta: ' + months + ' kk.'
-      : reason === 'vm' ? 'Valtiovarainministeriö ei hyväksy ohjelmaa: nettomenopolku edellyttää 3 mrd €, mutta sopeutusta on vain ' + mrd(real) + '.'
+      : reason === 'vm' ? 'Euroopan komissio hylkää ohjelman: nettomenopolku edellyttää 3 mrd €, mutta sopeutusta on vain ' + mrd(real) + '.'
         : 'Neuvottelut kariutuivat, koska enemmistö hajosi.');
     go('tulos');
   }
@@ -458,7 +461,7 @@
       text(lbl, r.x + r.w - 10, r.y + r.h / 2 + 5, 14, '800', m.e > 0 ? '#5fd3c6' : '#ff8fa3', 'right');
       text(String(i + 1), r.x + r.w - 10, r.y + 11, 8, '600', 'rgba(255,255,255,0.35)', 'right');
     });
-    if (tb.m.some(function (m) { return m.real !== undefined; })) text('* VM:n arvio voi poiketa', 20, 360, 10, '500', '#9fb3c8');
+    if (tb.m.some(function (m) { return m.real !== undefined; })) text('* ei lasketa nettomenopolussa', 20, 360, 10, '500', '#9fb3c8');
     // satisfaction
     text('Tyytyväisyys', mx, 66, 11, '700', '#9fb3c8');
     text('★ pääministeri', mx + mw, 66, 9, '600', '#9fb3c8', 'right');
@@ -491,12 +494,12 @@
   function drawTulos() {
     var r = result;
     ctx.textAlign = 'center';
-    fitText(r.ok ? 'Hallitusohjelma allekirjoitettu' : r.reason === 'vm' ? 'VM palautti ohjelman' : 'Neuvottelut kariutuivat', 40, 14, 560, 40, 28, '900', r.ok ? '#f2b134' : '#ff6b8b');
+    fitText(r.ok ? 'Hallitusohjelma allekirjoitettu' : r.reason === 'vm' ? 'EU hylkäsi ohjelman' : 'Neuvottelut kariutuivat', 40, 14, 560, 40, 28, '900', r.ok ? '#f2b134' : '#ff6b8b');
     fitText(r.ok ? r.name : r.reason === 'vm' ? 'Nettomenopolku edellyttää 3 mrd euron leikkausta vuodelle 2028.' : 'Hallituspohjalla ei ole enää enemmistöä.', 40, 52, 560, 24, 17, '700', '#fff');
     var y = 96;
-    text('VM:n laskelma 2028', 60, y, 13, '700', '#9fb3c8');
+    text('Nettomenopolku 2028', 60, y, 13, '700', '#9fb3c8');
     text(mrd(r.real) + ' / 3,0 mrd €', 580, y, 15, '800', r.real >= TARGET ? '#5fd3c6' : '#ff6b8b', 'right');
-    if (r.dyn) fitText('Dynaamisista vaikutuksista VM hyväksyi 100 M€ luvatusta 500 M€:sta.', 60, y + 6, 520, 18, 11, '500', '#f2b134', 'left');
+    if (r.off.length) fitText('Ei laskettu: ' + r.off.map(function (id) { return M[id].off; }).join(', ') + '.', 60, y + 6, 520, 18, 11, '500', '#f2b134', 'left');
     text('Paikat', 60, y + 40, 13, '700', '#9fb3c8');
     text(r.seats + ' / 200', 580, y + 40, 15, '800', r.seats >= 101 ? '#5fd3c6' : '#ff6b8b', 'right');
     text('Hallituspuolueet', 60, y + 68, 13, '700', '#9fb3c8');
@@ -514,12 +517,34 @@
       fitText(r.months >= 48 ? 'Kaikki puolueet saivat ohjelmaan jotain, mitä voivat esitellä kentälle.'
         : 'Tyytymättömin puolue (' + Math.round(r.minSat) + '/100) alkaa etsiä ulospääsyä heti ensimmäisessä kehysriihessä.', 60, 262, 520, 40, 13, '500', '#c9d3df');
     } else {
-      fitText(r.reason === 'vm' ? 'Lisää sopeutusta löytyy veroista, sosiaaliturvasta ja hyvinvointialueilta, mutta joku suuttuu aina. Muista, että VM ei laske dynaamisia vaikutuksia täysimääräisinä.'
-        : 'Pidä tyytyväisyys yli punaisen viivan: anna jokaiselle jotain, mistä se pitää, ja ota mukaan puolueiden kärkivaatimukset.', 60, 210, 520, 80, 14, '500', '#c9d3df');
+      fitText(r.reason === 'vm' ? 'Lisää sopeutusta löytyy veroista, sosiaaliturvasta ja hyvinvointialueilta, mutta joku suuttuu aina. Dynaamisia vaikutuksia, puolustusmenoja eikä rahojen siirtelyä julkisen sektorin sisällä lasketa nettomenopolussa.'
+        : 'Pidä tyytyväisyys yli punaisen viivan: anna jokaiselle jotain, mistä se pitää, ja ota mukaan puolueiden kärkivaatimukset.', 60, 210, r.reason === 'vm' ? 400 : 520, 80, 14, '500', '#c9d3df');
     }
-    if (best) text('Pisin hallitus: ' + best + ' kk', W / 2, 322, 12, '600', '#9fe3da', 'center');
+    if (best) text('Pisin hallitus: ' + best + ' kk', r.reason === 'vm' ? 260 : W / 2, 322, 12, '600', '#9fe3da', 'center');
     button(BACK, '◀ Neuvottele uudelleen', 'rgba(255,255,255,0.12)', '#fff', 13);
     button(NEXT, 'Alusta ▶', '#e64980', '#fff', 15);
+    if (r.ok && r.real >= TARGET) drawEuStamp(r, since(phaseAt), true);
+    else if (r.reason === 'vm') drawEuStamp(r, since(phaseAt), false);
+  }
+  // the Commission's verdict lands on top of the result once the 3 bn is there
+  function drawEuStamp(r, t, pass) {
+    var a = Math.min(1, Math.max(0, (t - 0.9) / 0.25)); if (a <= 0) return;
+    var sc = 0.8 * (1 + 0.6 * (1 - a)), cx = 540, cy = 284, w = 210, h = 98;
+    ctx.save(); ctx.globalAlpha = a; ctx.translate(cx, cy); ctx.rotate(-0.16); ctx.scale(sc, sc);
+    ctx.fillStyle = 'rgba(0,51,153,0.88)'; rr(-w / 2, -h / 2, w, h, 10); ctx.fill();
+    ctx.lineWidth = 3; ctx.strokeStyle = pass ? '#ffcc00' : '#ff4d6d'; rr(-w / 2 + 4, -h / 2 + 4, w - 8, h - 8, 8); ctx.stroke();
+    ctx.fillStyle = '#ffcc00';
+    for (var i = 0; i < 12; i++) { var an = i / 12 * Math.PI * 2; star(-w / 2 + 34 + Math.cos(an) * 20, Math.sin(an) * 20, 3.2); }
+    text('EUROOPAN KOMISSIO', 26, -h / 2 + 24, 12, '900', '#ffcc00', 'center');
+    text('NETTOMENOPOLKU', 26, -6, 17, '900', '#fff', 'center');
+    text(pass ? '✓ NOUDATETTU' : '✗ HYLÄTTY', 26, 16, 17, '900', pass ? '#fff' : '#ff8fa3', 'center');
+    text(pass ? 'Sopeutus 2028: ' + mrd(r.real) : 'Vajetta ' + mrd(TARGET - r.real), 26, h / 2 - 16, 11, '700', '#ffcc00', 'center');
+    ctx.restore();
+  }
+  function star(x, y, r) {
+    ctx.beginPath();
+    for (var i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, rad = i % 2 ? r * 0.45 : r; ctx.lineTo(x + Math.cos(a) * rad, y + Math.sin(a) * rad); }
+    ctx.closePath(); ctx.fill();
   }
   function draw() {
     ctx.save();

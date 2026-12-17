@@ -669,7 +669,7 @@
       text(r[1], 150, y + 10, 15, '#fdfefe', 'left', 700);
       text(r[2], 270, y + 10, 13, '#8fa3b8', 'left', 500);
     });
-    if (Math.floor(t * 2) % 2 === 0 || state !== 'idle') text('Paina Aloita', W / 2, 420, 16, '#f4d03f', 'center', 700);
+    if (Math.floor(t * 2) % 2 === 0 || state !== 'idle') text(window.peliX ? 'Napauta aloittaaksesi' : 'Paina Aloita', W / 2, 420, 16, '#f4d03f', 'center', 700);
     if (!sacks) makeSacks();
     sacks.forEach(drawSack);
     drawCannon(W / 2 - 17, PLAYER_Y, 1, true);

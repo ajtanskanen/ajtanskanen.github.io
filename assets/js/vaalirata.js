@@ -706,7 +706,7 @@
     drawPlayer();
     ctx.restore();
     drawHud();
-    if (state === 'idle') overlay('Vaalirata', 'Tie eduskuntaan. Paina Aloita.', 'Läpimenoraja ' + fmt(threshold) + ' ääntä');
+    if (state === 'idle') overlay('Vaalirata', 'Tie eduskuntaan. ' + (window.peliX ? 'Napauta aloittaaksesi.' : 'Paina Aloita.'), 'Läpimenoraja ' + fmt(threshold) + ' ääntä');
     else if (state === 'count') overlay(countdown > 0 ? String(Math.ceil(countdown)) : 'Matkaan!', 'Vaalipäivään on ' + STAGES.length + ' etappia.');
     else if (state === 'pause') overlay('Tauko', 'Kampanjapäällikkö soittaa. Jatka napista tai P:llä.');
     else if (state === 'over' && result) overlay(result.title, result.sub, 'Ennätys ' + fmt(best) + ' ääntä');
