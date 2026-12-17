@@ -1,0 +1,33 @@
+<div id="hallituspalikat" class="vmi-game hallitus-game" markdown="0">
+  <div class="vmi-board-wrap hallitus-board-wrap">
+    <canvas class="vmi-board hallitus-board" tabindex="0" aria-label="Pelinäkymä: neuvottelupöytä, jolle eduskuntapuolueiden palikat sovitetaan yhteen hallitukseksi"></canvas>
+    <p class="vmi-msg hallitus-msg" role="status" aria-live="polite"></p>
+  </div>
+  <div class="vmi-side">
+    <button type="button" class="fipo-btn hallitus-sound" aria-label="Ääni päälle tai pois" aria-pressed="true">🔊 Ääni</button>
+    <table class="vmi-table vmi-stats">
+      <tbody>
+        <tr><th scope="row">Paikat</th><td class="hallitus-seats">0 / 200</td></tr>
+        <tr><th scope="row">Kitka</th><td class="hallitus-kitka">–</td></tr>
+        <tr><th scope="row">Pääministeri</th><td class="hallitus-pm">–</td></tr>
+        <tr><th scope="row">Pisin kausi</th><td class="hallitus-best">–</td></tr>
+      </tbody>
+    </table>
+    <ol class="hallitus-tasks">
+      <li data-task="enem">Enemmistöhallitus</li>
+      <li data-task="kausi">Koko vaalikausi</li>
+      <li data-task="tasan">Tasan 101 paikkaa, kestää 2 vuotta</li>
+      <li data-task="eikok">Koko kausi ilman kokoomusta</li>
+      <li data-task="viisi">Viisi puoluetta, kestää 40 kk</li>
+      <li data-task="eikahta">Enemmistö ilman KOK:ta ja PS:ää</li>
+      <li data-task="kaikki">Yhtenäisyyshallitus</li>
+    </ol>
+    <div class="vmi-pad">
+      <button type="button" class="fipo-btn" data-act="form">Muodosta</button>
+      <button type="button" class="fipo-btn" data-act="clear">Tyhjennä</button>
+    </div>
+    <p class="vmi-keys">Napauta puoluetta tai paina sen numeroa (1–0), niin se tulee pöytään. Vedä palikoita järjestääksesi ne, tai siirrä valittua nuolinäppäimillä. Enter muodostaa hallituksen, ja askelpalautin tyhjentää pöydän. M vaihtaa äänen.</p>
+  </div>
+</div>
+
+<script src="/assets/js/hallituspalikat.js" defer></script>

@@ -102,6 +102,16 @@
 .miljoona-board-wrap { width: min(768px, calc(100vw - 32px)); }
 .miljoona-game .vmi-side { width: 230px; }
 .miljoona-game .vmi-pad { grid-template-columns: 1fr 1fr; }
+/* Hallituspalikat: coalition puzzle with a 640x400 board */
+.hallitus-board-wrap { width: min(768px, calc(100vw - 32px)); }
+.hallitus-game .vmi-side { width: 230px; }
+.hallitus-game .vmi-pad { grid-template-columns: 1fr 1fr; }
+.hallitus-game .vmi-pad .fipo-btn { font-size: 1.4rem; }
+.post-full-content .hallitus-tasks { margin: 0 0 1em; padding: 0; list-style: none; font-size: 1.3rem; line-height: 1.4; color: #5b6b7d; }
+.post-full-content .hallitus-tasks li { margin: 0 0 4px; padding-left: 22px; position: relative; }
+.post-full-content .hallitus-tasks li::before { content: '○'; position: absolute; left: 2px; color: #9aa9b6; }
+.post-full-content .hallitus-tasks li.done { color: #15212a; font-weight: 600; }
+.post-full-content .hallitus-tasks li.done::before { content: '✓'; color: #1e9e8f; font-weight: 800; }
 .tupo-game select { width: 100%; margin: 0 0 10px; padding: 6px 8px; border: 1px solid #c9d3df; border-radius: 6px; background: #fff; font: 500 1.4rem/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #15212a; }
 .tupo-game label { display: block; margin: 0 0 3px; font: 600 1.2rem/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #738a94; text-transform: uppercase; letter-spacing: 0.04em; }
 .tupo-fire { width: 100%; margin: 4px 0 10px; padding: 12px 0; font-size: 1.6rem; background: #c0392b; }
