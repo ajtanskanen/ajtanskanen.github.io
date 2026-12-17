@@ -575,7 +575,8 @@
     var k = e.key;
     if (k === 'm' || k === 'M') { setSound(!soundOn); return; }
     if (k === 'Enter' || k === ' ') { if (phase !== 'pm') { e.preventDefault(); next(); } return; }
-    if (k === 'Backspace' || k === 'Escape') { if (phase !== 'neuvottelu') { e.preventDefault(); back(); } return; }
+    // Esc is left to the full-screen layer, which returns to the blog
+    if (k === 'Backspace') { if (phase !== 'neuvottelu') { e.preventDefault(); back(); } return; }
     var n = '1234567890'.indexOf(k); if (n < 0) return;
     if (phase === 'pm' && n < 3) { e.preventDefault(); choosePM(byseats()[n]); }
     else if (phase === 'kokoonpano') { var o = byseats().filter(function (q) { return q !== pm; }); if (o[n]) { e.preventDefault(); invite(o[n]); } }
