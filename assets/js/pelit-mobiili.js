@@ -66,6 +66,7 @@
     'pension-invaders': { orient: 'portrait', gest: 'shoot', hint: 'Kosketus ampuu. Vedä sivulle liikkuaksesi.' },
     elakemiljoona: { orient: 'landscape', gest: 'own', hint: 'Napauta vastausta ja lukitse se napauttamalla uudelleen.' },
     hallituspalikat: { orient: 'landscape', gest: 'own', hint: 'Napauta puoluetta lisätäksesi sen pöytään. Vedä palikoita järjestääksesi ne.' },
+    saatytalo: { orient: 'landscape', gest: 'own', hint: 'Napauta puolueita ja toimia. Oikean alakulman painike vie eteenpäin.' },
     'fipo-peli': { orient: 'portrait', gest: 'own', hint: 'Napauta kääntääksesi, pyyhkäise sivulle siirtääksesi, alas pudottaaksesi.' }
   };
   var cfg = FULL[root.id];
