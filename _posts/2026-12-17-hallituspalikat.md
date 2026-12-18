@@ -4,7 +4,7 @@ date: 2026-12-17
 permalink: /posts/2026/12/hallituspalikat/
 image: /images/hallituspalikat/kansi.jpg
 largeimage: /images/hallituspalikat/kansi.jpg
-summary: 'Blogi | Kokeile, millainen hallitus syntyisi nykyisestä eduskunnasta. Puolueet ovat palikoita, joiden reunoissa on lovet talouden, arvojen ja ilmaston kohdalla. Mitä kauempana kannat ovat toisistaan, sitä huonommin palikat sopivat yhteen ja sitä nopeammin hallitus kaatuu.'
+summary: 'Blogi | Kokeile, millainen hallitus syntyisi, jos vaalit pidettäisiin nyt. Puolueet ovat palikoita, joiden reunoissa on lovet talouden, arvojen, maahanmuuton ja ilmaston kohdalla. Mitä kauempana kannat ovat toisistaan, sitä huonommin palikat sopivat yhteen ja sitä nopeammin hallitus kaatuu.'
 tags:
   - peli
   - politiikka
@@ -13,7 +13,7 @@ tags:
 
 Hallitusneuvottelut ovat palapeli. Paikkoja pitää olla vähintään 101, mutta pelkkä enemmistö ei riitä. Puolueiden pitää myös mahtua samaan hallitusohjelmaan, ja jokaisella on omat kulmansa, joita ei voi hioa pois ennen vaaleja annettuja lupauksia rikkomatta.
 
-Tässä pelissä palapelin voi koota itse. Jokainen eduskuntapuolue on palikka, jonka leveys vastaa sen paikkamäärää vuoden 2023 vaaleissa. Palikoiden reunoissa on kolme lovea: talous, arvot ja ilmasto. Loven syvyys kertoo, missä puolue kysymyksessä on. Kun kaksi puoluetta ajattelee samoin, lovet loksahtavat kohdalleen. Kun kannat ovat kaukana toisistaan, palikat jäävät irti ja saumoista lentää kipinöitä.
+Tässä pelissä palapelin voi koota itse. Jokainen eduskuntapuolue on palikka, jonka leveys vastaa sen arvioitua paikkamäärää uusimman kannatusmittauksen mukaan. Mittaus on HS-gallup, joka julkaistiin 16.12.2026. Palikoiden reunoissa on neljä lovea: talous, arvot, maahanmuutto ja ilmasto. Loven syvyys kertoo, missä puolue kysymyksessä on. Kun kaksi puoluetta ajattelee samoin, lovet loksahtavat kohdalleen. Kun kannat ovat kaukana toisistaan, palikat jäävät irti ja saumoista lentää kipinöitä.
 
 {% include pelit/hallituspalikat.html %}
 
@@ -33,9 +33,9 @@ Kun pöytä on valmis, paina **Muodosta hallitus**. Peli kertoo, mikä hallituks
 
 ## Kokeiltavaa
 
-Kokoomus ja perussuomalaiset sopivat talouden kohdalla aika hyvin yhteen, mutta 94 paikkaa ei riitä enemmistöön. Mitkä pienet puolueet saavat sinimustan hallituksen kasaan, ja mihin kohtaan pöytää ne kannattaa istuttaa?
+Kokoomus ja perussuomalaiset sopivat talouden kohdalla aika hyvin yhteen, mutta gallupin mukaan niillä olisi yhteensä vain 73 paikkaa. Mitkä pienet puolueet saavat sinimustan hallituksen kasaan, ja mihin kohtaan pöytää ne kannattaa istuttaa?
 
-SDP, RKP ja vihreät ovat lähellä toisiaan, mutta niillä on yhteensä vain 65 paikkaa. Kuinka monta puoluetta punavihreään hallitukseen tarvitaan, ja mitä se tekee kitkalle?
+SDP, RKP ja vihreät ovat lähellä toisiaan, mutta niilläkin olisi vain 74 paikkaa. Kuinka monta puoluetta punavihreään hallitukseen tarvitaan, ja mitä se tekee kitkalle?
 
 Pelissä on seitsemän tehtävää. Helpoin on mikä tahansa enemmistöhallitus. Vaikein on viiden puolueen hallitus, joka kestää vähintään 40 kuukautta. Se onnistuu vain oikealla istumajärjestyksellä.
 
@@ -43,7 +43,7 @@ Pelissä on seitsemän tehtävää. Helpoin on mikä tahansa enemmistöhallitus.
 
 **Vakavasti puhuen**
 
-Puolueiden kannat ovat kirjoittajan karkeita arvioita asteikolla 0–10, eivätkä ne perustu mihinkään viralliseen mittaukseen. Oikeassa politiikassa kysymyksiä on enemmän kuin kolme, ja puolueiden sisälläkin on erilaisia näkemyksiä. Hallitusten kestoon vaikuttavat myös henkilökemiat, talouden suhdanteet ja sattuma, joita mikään kaava ei ennusta. Pelin tarkoitus on näyttää, miksi hallituksen kokoaminen on vaikeaa, ei ennustaa seuraavaa hallitusta.
+Puolueiden kannat ovat kirjoittajan karkeita arvioita asteikolla 0–10, eivätkä ne perustu mihinkään viralliseen mittaukseen. Paikkamäärät ovat arvio. Ne on laskettu HS-gallupin (Verian, 16.11.–12.12.2026, 3 345 vastaajaa) kannatusluvuista painottamalla jokaista puoluetta sillä, montako paikkaa se sai kannatusprosenttia kohden vuoden 2023 vaaleissa. Painotus jäljittelee vaalipiirijakoa, joka suosii suuria puolueita. Manner-Suomen 199 paikan lisäksi Ahvenanmaalla on yksi paikka. Oikeassa politiikassa kysymyksiä on enemmän kuin neljä, ja puolueiden sisälläkin on erilaisia näkemyksiä. Hallitusten kestoon vaikuttavat myös henkilökemiat, talouden suhdanteet ja sattuma, joita mikään kaava ei ennusta. Pelin tarkoitus on näyttää, miksi hallituksen kokoaminen on vaikeaa, ei ennustaa seuraavaa hallitusta.
 
 </div>
 

@@ -17,41 +17,44 @@
   var taskEls = root.querySelectorAll('.hallitus-tasks li');
   var FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
 
-  // ---------- parties: seats in the 2023 election and rough stances, 0–10 on each issue ----------
+  // ---------- parties: seats projected from the HS poll (Verian, 16 Dec 2026) and rough stances, 0–10 on each issue ----------
+  // seats: poll shares weighted by each party's seats per vote share in the 2023 election, 199 mainland seats + Åland
   // v[0] economy: 0 more public spending … 10 deep cuts
-  // v[1] values: 0 liberal and open … 10 conservative and strict on immigration
-  // v[2] climate: 0 ambitious … 10 the brake
+  // v[1] values: 0 liberal … 10 conservative
+  // v[2] immigration: 0 open … 10 strict
+  // v[3] climate: 0 ambitious … 10 the brake
   var P = {
-    KOK: { name: 'Kokoomus', s: 48, v: [8, 4, 5], c: '#1b5e9c', t: '#fff' },
-    PS: { name: 'Perussuomalaiset', s: 46, v: [6, 9, 9], c: '#f2c94c', t: '#15212a' },
-    SDP: { name: 'SDP', s: 43, v: [3, 3, 4], c: '#e11931', t: '#fff' },
-    KESK: { name: 'Keskusta', s: 23, v: [5, 6, 7], c: '#0b8a3e', t: '#fff' },
-    VIHR: { name: 'Vihreät', s: 13, v: [3, 1, 0], c: '#6abf2e', t: '#15212a' },
-    VAS: { name: 'Vasemmistoliitto', s: 11, v: [0, 2, 2], c: '#a3195b', t: '#fff' },
-    RKP: { name: 'RKP', s: 9, v: [6, 2, 3], c: '#f6e3a1', t: '#15212a' },
-    KD: { name: 'KD', s: 5, v: [6, 9, 6], c: '#2c3e94', t: '#fff' },
-    LIIK: { name: 'Liike Nyt', s: 1, v: [7, 5, 6], c: '#7b3fa0', t: '#fff', short: 'LN' },
-    AHV: { name: 'Ahvenanmaa', s: 1, v: [5, 4, 5], c: '#3aa0d8', t: '#fff', short: 'ÅL' }
+    KOK: { name: 'Kokoomus', s: 36, v: [8, 5, 6, 5], c: '#1b5e9c', t: '#fff' },
+    PS: { name: 'Perussuomalaiset', s: 37, v: [6, 8, 10, 9], c: '#f2c94c', t: '#15212a' },
+    SDP: { name: 'SDP', s: 49, v: [3, 3, 4, 4], c: '#e11931', t: '#fff' },
+    KESK: { name: 'Keskusta', s: 29, v: [5, 7, 6, 7], c: '#0b8a3e', t: '#fff' },
+    VIHR: { name: 'Vihreät', s: 16, v: [3, 1, 1, 0], c: '#6abf2e', t: '#15212a' },
+    VAS: { name: 'Vasemmistoliitto', s: 19, v: [0, 2, 2, 2], c: '#a3195b', t: '#fff' },
+    RKP: { name: 'RKP', s: 9, v: [6, 2, 3, 3], c: '#f6e3a1', t: '#15212a' },
+    KD: { name: 'KD', s: 3, v: [6, 10, 7, 6], c: '#2c3e94', t: '#fff' },
+    LIIK: { name: 'Liike Nyt', s: 1, v: [7, 5, 6, 6], c: '#7b3fa0', t: '#fff', short: 'LN' },
+    AHV: { name: 'Ahvenanmaa', s: 1, v: [5, 4, 4, 5], c: '#3aa0d8', t: '#fff', short: 'ÅL' }
   };
   var ORDER = ['KOK', 'PS', 'SDP', 'KESK', 'VIHR', 'VAS', 'RKP', 'KD', 'LIIK', 'AHV'];
   // parties that said before the election they would not govern together
   var RED = [['PS', 'VIHR'], ['PS', 'VAS']];
-  var ISSUES = ['Talous', 'Arvot', 'Ilmasto'];
+  var ISSUES = ['Talous', 'Arvot', 'Maahanmuutto', 'Ilmasto'], NI = ISSUES.length;
   function abbr(k) { return P[k].short || k; }
 
   // ---------- the rules: friction and how long the government lasts ----------
   function gap(a, b, r) { return Math.abs(P[a].v[r] - P[b].v[r]); }
-  function dist(a, b) { return gap(a, b, 0) + gap(a, b, 1) + gap(a, b, 2); }
+  // scaled to three issues' worth, so the friction limits stay as they were
+  function dist(a, b) { var d = 0; for (var r = 0; r < NI; r++) d += gap(a, b, r); return d * 3 / NI; }
   function isRed(a, b) { return RED.some(function (p) { return (p[0] === a && p[1] === b) || (p[0] === b && p[1] === a); }); }
   function seatsOf(arr) { return arr.reduce(function (s, k) { return s + P[k].s; }, 0); }
   // Neighbours at the table matter most, but everyone has to sign the programme
   function judge(arr) {
-    var adj = 0, all = 0, reds = [], joints = [], issue = [0, 0, 0];
+    var adj = 0, all = 0, reds = [], joints = [], issue = [0, 0, 0, 0];
     for (var i = 0; i < arr.length; i++) {
-      if (i < arr.length - 1) { var j = dist(arr[i], arr[i + 1]); joints.push(j); adj += j; }
+      if (i < arr.length - 1) { var j = dist(arr[i], arr[i + 1]); joints.push(Math.round(j)); adj += j; }
       for (var k = i + 1; k < arr.length; k++) {
         all += dist(arr[i], arr[k]);
-        for (var r = 0; r < 3; r++) issue[r] += gap(arr[i], arr[k], r);
+        for (var r = 0; r < NI; r++) issue[r] += gap(arr[i], arr[k], r);
         if (isRed(arr[i], arr[k])) reds.push([arr[i], arr[k]]);
       }
     }
@@ -89,6 +92,7 @@
     if (j.n >= 7) return 'Hallitus kaatui, koska kaikkia puheenjohtajia ei saatu samaan palaveriin yhtä aikaa.';
     var r = j.issue.indexOf(Math.max.apply(null, j.issue));
     return ['Hallitus kaatui kehysriiheen. Kukaan ei suostunut leikkaamaan omista menoistaan.',
+      'Hallitus kaatui arvokysymykseen. Omantunnonvapaus ei riittänyt kaikille.',
       'Hallitus kaatui maahanmuuttolinjauksiin. Kirjauksista sovittiin, tulkinnoista ei.',
       'Hallitus kaatui hiilinieluihin. Metsä oli liian iso kysymys.'][r];
   }
@@ -96,12 +100,13 @@
   function pickFrom(a) { return a[seed % a.length]; }
   var PROGRAM = [
     ['Elvytystä ja uusia veroja', 'Maltillista elvytystä', 'Kehyksistä pidetään kiinni', 'Sopeutusta miljardeittain', 'Leikkauslista on pitkä'],
-    ['Avoin ja liberaali linja', 'Liberaali mutta varovainen', 'Kompromissi kaikesta', 'Tiukennuksia', 'Kiristyksiä joka linjalle'],
+    ['Liberaali linja kaikessa', 'Liberaali mutta varovainen', 'Kompromissi kaikesta', 'Perinteiset arvot korostuvat', 'Konservatiivinen käänne'],
+    ['Maahanmuuttoa lisätään', 'Työperäistä maahanmuuttoa lisätään', 'Nykylinja jatkuu', 'Tiukennuksia', 'Kiristyksiä joka linjalle'],
     ['Hiilineutraalius aikaistuu', 'Ilmastotavoitteet pitävät', 'Tavoitteet tarkistetaan', 'Nielut selvitetään myöhemmin', 'Ilmastolaki avataan']
   ];
   function program(arr) {
     var s = seatsOf(arr);
-    return [0, 1, 2].map(function (r) {
+    return ISSUES.map(function (_, r) {
       var m = arr.reduce(function (a, k) { return a + P[k].v[r] * P[k].s; }, 0) / s;
       return ISSUES[r] + ': ' + PROGRAM[r][Math.min(4, Math.floor(m / 2.01))].toLowerCase();
     });
@@ -162,14 +167,14 @@
   function say(s) { flash = s; flashT = performance.now(); if (msgEl) msgEl.textContent = s; }
 
   // ---------- table layout ----------
-  var S = 4.6, MINW = 34, TX0 = 20, TW = 600, TY = 72, PH = 120, ROW = PH / 3;
+  var S = 4.6, MINW = 34, TX0 = 20, TW = 600, TY = 72, PH = 120, ROW = PH / NI;
   function knob(k, r) { return 3 + P[k].v[r] * 1.7; }
   function layout() {
     var n = table.length; if (!n) return;
     var ws = table.map(function (k) { return Math.max(MINW, P[k].s * S); }), offs = [], extra = 0;
     for (var i = 0; i < n - 1; i++) {
       var o = 0;
-      for (var r = 0; r < 3; r++) o = Math.max(o, knob(table[i], r) - knob(table[i + 1], r));
+      for (var r = 0; r < NI; r++) o = Math.max(o, knob(table[i], r) - knob(table[i + 1], r));
       offs.push(o + 2); extra += o + 2;
     }
     var lastK = Math.max(knob(table[n - 1], 0), knob(table[n - 1], 1), knob(table[n - 1], 2));
@@ -300,12 +305,12 @@
   // a piece: sockets cut into the left edge, knobs on the right, one per issue row
   function piecePath(k, x, y, w) {
     ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + w, y);
-    for (var r = 0; r < 3; r++) {
+    for (var r = 0; r < NI; r++) {
       var ty = y + r * ROW + ROW / 2 - 10, d = knob(k, r);
       ctx.lineTo(x + w, ty); ctx.lineTo(x + w + d, ty + 3); ctx.lineTo(x + w + d, ty + 17); ctx.lineTo(x + w, ty + 20);
     }
     ctx.lineTo(x + w, y + PH); ctx.lineTo(x, y + PH);
-    for (r = 2; r >= 0; r--) {
+    for (r = NI - 1; r >= 0; r--) {
       ty = y + r * ROW + ROW / 2 - 10; d = knob(k, r);
       ctx.lineTo(x, ty + 20); ctx.lineTo(x + d, ty + 17); ctx.lineTo(x + d, ty + 3); ctx.lineTo(x, ty);
     }
@@ -316,7 +321,7 @@
     ctx.strokeStyle = 'rgba(95, 211, 198, 0.25)'; ctx.lineWidth = 1.5; ctx.stroke();
     // issue rows
     ctx.font = '600 9px ' + FONT; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-    for (var r = 0; r < 3; r++) {
+    for (var r = 0; r < NI; r++) {
       var yy = TY + r * ROW + ROW / 2;
       ctx.fillStyle = 'rgba(255,255,255,0.04)'; ctx.fillRect(14, yy - 10, 612, 20);
       // the row names only show while the pieces leave room for them
@@ -344,7 +349,7 @@
     // joints: cracks where the notches do not meet, a score above each
     for (var i = 0; i < table.length - 1; i++) {
       var a = table[i], b = table[i + 1], ga = geo[a], gb = geo[b], score = j.joints[i];
-      for (r = 0; r < 3; r++) {
+      for (r = 0; r < NI; r++) {
         var x0 = ga.x + ga.w + knob(a, r), x1 = gb.x + knob(b, r), ty = ga.y + r * ROW + ROW / 2 - 10;
         if (x1 - x0 > 1.5 && Math.abs(ga.y - TY) < 2 && Math.abs(gb.y - TY) < 2) {
           var flick = 0.55 + 0.45 * Math.sin(t * 12 + i * 3 + r);
@@ -418,10 +423,10 @@
     ctx.fillText(j.months >= 48 ? 'Koko vaalikausi, 48 kk' : 'Kesti ' + j.months + ' kk / 48', W / 2, 148);
     fitText(v.head, 64, 158, 512, 48, 16, '600', '#e8eef4');
     ctx.font = '700 12px ' + FONT; ctx.fillStyle = '#5fd3c6'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-    ctx.fillText('HALLITUSOHJELMA', 80, 228);
-    v.prog.forEach(function (l, i) { ctx.font = '500 14px ' + FONT; ctx.fillStyle = '#e8eef4'; ctx.fillText(l, 80, 250 + i * 22); });
+    ctx.fillText('HALLITUSOHJELMA', 80, 224);
+    v.prog.forEach(function (l, i) { ctx.font = '500 14px ' + FONT; ctx.fillStyle = '#e8eef4'; ctx.fillText(l, 80, 244 + i * 20); });
     if (v.news.length) {
-      fitText('Tehtävä suoritettu: ' + v.news.join(', ') + ' ✓', 64, 312, 512, 22, 14, '700', '#f2b134');
+      fitText('Tehtävä suoritettu: ' + v.news.join(', ') + ' ✓', 64, 318, 512, 22, 14, '700', '#f2b134');
     }
     if (since(v.at) > 1.2) { ctx.font = '600 12px ' + FONT; ctx.fillStyle = '#c9d3df'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText('Napauta jatkaaksesi neuvotteluja', W / 2, 360); }
     ctx.globalAlpha = 1;
