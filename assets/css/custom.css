@@ -103,9 +103,9 @@
 .miljoona-game .vmi-side { width: 230px; }
 .miljoona-game .vmi-pad { grid-template-columns: 1fr 1fr; }
 /* Aikamatka miljoonaan: topic quiz with a 640x400 board */
-.aikamatka-board-wrap { width: min(768px, calc(100vw - 32px)); }
-.aikamatka-game .vmi-side { width: 230px; }
-.aikamatka-game .vmi-pad { grid-template-columns: 1fr 1fr; }
+.aikamatka-board-wrap, .ratikka-board-wrap { width: min(768px, calc(100vw - 32px)); }
+.aikamatka-game .vmi-side, .ratikka-game .vmi-side { width: 230px; }
+.aikamatka-game .vmi-pad, .ratikka-game .vmi-pad { grid-template-columns: 1fr 1fr; }
 /* Hallituspalikat: coalition puzzle with a 640x400 board */
 .hallitus-board-wrap { width: min(768px, calc(100vw - 32px)); }
 .hallitus-game .vmi-side { width: 230px; }

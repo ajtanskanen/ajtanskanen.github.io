@@ -1,0 +1,29 @@
+<div id="ratikka" class="vmi-game ratikka-game" markdown="0">
+  <div class="vmi-board-wrap ratikka-board-wrap">
+    <canvas class="vmi-board ratikka-board" tabindex="0" aria-label="Pelinäkymä: aiheen valinta, visakysymys ja neljä vastausvaihtoehtoa"></canvas>
+    <p class="vmi-msg ratikka-msg" role="status" aria-live="polite"></p>
+  </div>
+  <div class="vmi-side">
+    <button type="button" class="fipo-btn fipo-start ratikka-start">Valitse aihe</button>
+    <button type="button" class="fipo-btn ratikka-sound" aria-label="Ääni päälle tai pois" aria-pressed="true">🔊 Ääni</button>
+    <table class="vmi-table vmi-stats">
+      <tbody>
+        <tr><th scope="row">Aihe</th><td class="ratikka-topic">–</td></tr>
+        <tr><th scope="row">Pysäkki</th><td class="ratikka-q">–</td></tr>
+        <tr><th scope="row">Potti</th><td class="ratikka-pot">–</td></tr>
+        <tr><th scope="row">Varma taso</th><td class="ratikka-safe">–</td></tr>
+        <tr><th scope="row">Paras</th><td class="ratikka-best">–</td></tr>
+      </tbody>
+    </table>
+    <div class="vmi-pad">
+      <button type="button" class="fipo-btn" data-ans="0">A</button>
+      <button type="button" class="fipo-btn" data-ans="1">B</button>
+      <button type="button" class="fipo-btn" data-ans="2">C</button>
+      <button type="button" class="fipo-btn" data-ans="3">D</button>
+    </div>
+    <p class="vmi-keys">Valitse kaupunginosa näppäimillä 1–7, numero 8 arpoo sen. Vastaa näppäimillä A–D ja lukitse Enterillä. K karsii kaksi väärää, N kysyy naapurilta, V käyttää vaihtolipun ja L lopettaa. M vaihtaa äänen.</p>
+  </div>
+</div>
+
+<script src="/assets/js/ratikka-kysymykset.js" defer></script>
+<script src="/assets/js/ratikka.js" defer></script>

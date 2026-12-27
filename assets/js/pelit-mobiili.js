@@ -65,6 +65,7 @@
     elakelinna3d: { orient: 'landscape', gest: 'fps', hint: 'Vasen peukalo kävelee. Oikealla: vedä sivulle kääntyäksesi, napauta ampuaksesi.' },
     'pension-invaders': { orient: 'portrait', gest: 'shoot', hint: 'Kosketus ampuu. Vedä sivulle liikkuaksesi.' },
     aikamatka: { orient: 'landscape', gest: 'own', noAutoStart: true, hint: 'Valitse aihe. Napauta vastausta ja lukitse se napauttamalla uudelleen.' },
+    ratikka: { orient: 'landscape', gest: 'own', noAutoStart: true, hint: 'Valitse kaupunginosa. Napauta vastausta ja lukitse se napauttamalla uudelleen.' },
     elakemiljoona: { orient: 'landscape', gest: 'own', hint: 'Napauta vastausta ja lukitse se napauttamalla uudelleen.' },
     hallituspalikat: { orient: 'landscape', gest: 'own', hint: 'Napauta puoluetta lisätäksesi sen pöytään. Vedä palikoita järjestääksesi ne.' },
     saatytalo: { orient: 'landscape', gest: 'own', hint: 'Napauta puolueita ja toimia. Oikean alakulman painike vie eteenpäin.' },

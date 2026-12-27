@@ -295,8 +295,8 @@ window.AIKAMATKA = [
     "Mitä Vantaa menetti vuoden 2009 aluesiirrossa?|Meriyhteytensä|Lentokentän|Oman käräjäoikeuden|Kehä III:n|Porvarinlahden ranta siirtyi Helsingille.",
     // 3
     "Mihin kaupunkiin Vantaan Västerkullan kiila liitettiin 2009?|Helsinkiin|Sipooseen|Keravalle|Espooseen|Samalla Helsinkiin liitettiin osa Sipoota.",
-    "Minä vuonna Acehin rauhasta neuvoteltiin Vantaalla?|2005|2003|2007|2008|Sopimus allekirjoitettiin elokuussa 2005 Helsingissä.",
-    "Missä vantaalaisessa kartanossa Acehin neuvottelut käytiin?|Königstedtissä|Backaksessa|Håkansbölessä|Westerkullassa|Königstedtin kartano on valtioneuvoston edustustila.",
+    "Montako raidetta pääradalla on ollut Keravalle asti vuodesta 2004?|Neljä|Kolme|Kaksi|Viisi|Lähijunat saivat omat raiteensa.",
+    "Mikä uusi maksuton palvelu tuli lentoasemalle marraskuussa 2008?|WLAN-verkko|Pysäköinti|Bussikuljetus|Sauna|Verkko avattiin 25.11.2008.",
     "Mihin allianssiin Blue1 kuului?|Star Allianceen|Oneworldiin|SkyTeamiin|Ei mihinkään|Yhtiö kuului SAS-konserniin.",
     "Kuka oli Vantaan kaupunginjohtaja vuosina 2003–2011?|Juhani Paajanen|Kari Nenonen|Pirjo Ala-Kapee|Lauri Lairala|Paajanen oli taustaltaan sosialidemokraatti.",
     "Mikä ketju pyörittää Flamingon elokuvateatteria?|Finnkino|Bio Rex|Kinopalatsi Oy|Savon Kinot|Flamingossa on kuusi elokuvasalia.",
@@ -338,7 +338,7 @@ window.AIKAMATKA = [
     "Mikä kaukolentojen ostosalue avattiin lentoasemalle 2004?|Avenue|Gate|Plaza|Boulevard|Samana vuonna laajennettiin ulkomaanterminaalia.",
     "Minkä tyyppisiä uusia junia alettiin 2002 käyttää osassa M-junan vuoroja?|Sm4|Sm5|Sm3|Sm1|Sm4 oli ensimmäinen matalalattiainen lähijuna.",
     // 7
-    "Montako raidetta pääradalla on ollut Keravalle asti vuodesta 2004?|Neljä|Kolme|Kaksi|Viisi|Lähijunat saivat omat raiteensa.",
+    "Missä vantaalaisessa kartanossa Acehin neuvottelut käytiin?|Königstedtissä|Backaksessa|Håkansbölessä|Westerkullassa|Königstedtin kartano on valtioneuvoston edustustila.",
     "Minkä maan arkkitehtitoimisto voitti Kartanonkosken kilpailun?|Ruotsin|Tanskan|Norjan|Islannin|Voittaja oli Djurgårdsstadens Arkitekter.",
     "Mikä oli Kartanonkosken arkkitehtikilpailun voittaneen ehdotuksen nimi?|Arbores|Hortus|Silva|Flora|Suunnittelijat olivat Erika Wörman ja Johan Nicklasson.",
     "Kuka pop-rocktähti kuvattiin Ankkarockin ankkahahmona 2003?|Ville Valo|Lauri Ylönen|Toni Wirtanen|Jouni Hynynen|Ankaksi piirrettiin joka vuosi yksi esiintyjä.",
@@ -354,7 +354,7 @@ window.AIKAMATKA = [
     "Minä vuonna Vantaan Energia-areena valmistui?|2006|2001|2003|2009|Halli sijaitsee Myyrmäessä.",
     "Mikä lehti valitsi Helsinki-Vantaan maailman parhaaksi lentoasemaksi 2009?|Monocle|Time|Forbes|The Economist|Samana vuonna Skytrax kiitti matkatavaroiden käsittelyä.",
     "Mille yhtiölle Finnair ulkoisti laukkupalvelut loppuvuonna 2009?|Baronalle|ISS:lle|Servisairille|Itellalle|Ulkoistus johti neljän päivän lakkoon.",
-    "Mikä uusi maksuton palvelu tuli lentoasemalle marraskuussa 2008?|WLAN-verkko|Pysäköinti|Bussikuljetus|Sauna|Verkko avattiin 25.11.2008.",
+    "Minä vuonna Acehin rauhasta neuvoteltiin Vantaalla?|2005|2003|2007|2008|Sopimus allekirjoitettiin elokuussa 2005 Helsingissä.",
     "Minkä mukaan lentoaseman terminaalit jaettiin elokuusta 2009 alkaen?|Lentoyhtiön|Lennon määrämaan|Lipun hinnan|Koneen koon|Aiemmin jako oli kotimaa ja ulkomaat.",
     "Minä vuonna Kehäradan rakennustyöt alkoivat?|2009|2005|2007|2011|Peruskivi muurattiin maaliskuussa 2009.",
     "Millä alueella Kehäradan asemakaava kumottiin 2009 meluselvityksen vuoksi?|Leinelä–Ruskeasanta|Kivistö–Vehkala|Martinlaakso|Louhela|Päätöksen teki Helsingin hallinto-oikeus.",
