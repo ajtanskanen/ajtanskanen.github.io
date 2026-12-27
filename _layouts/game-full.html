@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ page.title }} – peli</title>
-<link rel="canonical" href="{{ site.url }}{{ page.post }}">
+<link rel="canonical" href="{{ site.url }}{{ page.post | uri_escape }}">
 <meta name="description" content="{{ page.description }}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{{ page.title }}">
 <meta property="og:description" content="{{ page.description }}">
 <meta property="og:image" content="{{ site.url }}{{ page.image }}">
-<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url | uri_escape }}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{{ site.url }}{{ page.image }}">
 <link rel="stylesheet" href="{{ '/assets/built/screen.css' | relative_url }}">

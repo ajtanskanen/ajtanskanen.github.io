@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>{{ page.title }} – peli</title>
-<link rel="canonical" href="{{ site.url }}{{ page.post }}">
+<link rel="canonical" href="{{ site.url }}{{ page.post | uri_escape }}">
 <meta name="description" content="{{ page.description }}">
 <!-- X player card: the game plays inside the feed where X shows player cards -->
 <meta name="twitter:card" content="player">
@@ -13,7 +13,7 @@
 <meta name="twitter:description" content="{{ page.description }}">
 <meta name="twitter:image" content="{{ site.url }}{{ page.image }}">
 <meta name="twitter:image:alt" content="{{ page.image_alt | default: page.title }}">
-<meta name="twitter:player" content="{{ site.url }}{{ page.url }}">
+<meta name="twitter:player" content="{{ site.url }}{{ page.url | uri_escape }}">
 {% if page.orient == 'portrait' %}<meta name="twitter:player:width" content="360">
 <meta name="twitter:player:height" content="640">{% else %}<meta name="twitter:player:width" content="640">
 <meta name="twitter:player:height" content="400">{% endif %}
@@ -21,7 +21,7 @@
 <meta property="og:title" content="{{ page.title }}">
 <meta property="og:description" content="{{ page.description }} Peli toimii suoraan selaimessa.">
 <meta property="og:image" content="{{ site.url }}{{ page.image }}">
-<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url | uri_escape }}">
 <link rel="stylesheet" href="{{ '/assets/built/screen.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/built/screen.edited.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/custom.css' | relative_url }}">

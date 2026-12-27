@@ -54,6 +54,7 @@
   window.addEventListener('orientationchange', function () { setTimeout(relayout, 250); });
 
   // ---------------- full-screen games ----------------
+  // bare: the game has its own menus on the board, so a phone shows no start button, score panel or hint
   var FULL = {
     tienylitys: { orient: 'landscape', gest: 'swipe', hint: 'Pyyhkäise tai napauta eläkeläisen viereen.' },
     elakemato: { orient: 'landscape', gest: 'swipe', hint: 'Pyyhkäise kääntääksesi matoa.' },
@@ -64,8 +65,8 @@
     elakelinna: { orient: 'landscape', gest: 'stick', hint: 'Vasen peukalo: vedä liikkuaksesi. Oikea peukalo: paina heittääksesi.' },
     elakelinna3d: { orient: 'landscape', gest: 'fps', hint: 'Vasen peukalo kävelee. Oikealla: vedä sivulle kääntyäksesi, napauta ampuaksesi.' },
     'pension-invaders': { orient: 'portrait', gest: 'shoot', hint: 'Kosketus ampuu. Vedä sivulle liikkuaksesi.' },
-    aikamatka: { orient: 'landscape', gest: 'own', noAutoStart: true, hint: 'Valitse aihe. Napauta vastausta ja lukitse se napauttamalla uudelleen.' },
-    ratikka: { orient: 'landscape', gest: 'own', noAutoStart: true, hint: 'Valitse kaupunginosa. Napauta vastausta ja lukitse se napauttamalla uudelleen.' },
+    aikamatka: { orient: 'landscape', gest: 'own', noAutoStart: true, bare: true },
+    ratikka: { orient: 'landscape', gest: 'own', noAutoStart: true, bare: true },
     elakemiljoona: { orient: 'landscape', gest: 'own', hint: 'Napauta vastausta ja lukitse se napauttamalla uudelleen.' },
     hallituspalikat: { orient: 'landscape', gest: 'own', hint: 'Napauta puoluetta lisätäksesi sen pöytään. Vedä palikoita järjestääksesi ne.' },
     saatytalo: { orient: 'landscape', gest: 'own', hint: 'Napauta puolueita ja toimia. Oikean alakulman painike vie eteenpäin.' },
@@ -77,15 +78,23 @@
 
   function setupFull() {
     root.classList.add('peli-fullgame');
+    if (cfg.bare) root.classList.add('peli-bare');
     root.setAttribute('data-orient', cfg.orient);
     var on = false, savedScale, holder = null, host = null;
 
     // play button over the board
     var play = document.createElement('button');
     play.type = 'button'; play.className = 'peli-play';
-    play.setAttribute('aria-label', 'Pelaa koko ruudulla');
-    play.innerHTML = '<span class="peli-play-pill"><span class="peli-play-icon">▶</span><span>Pelaa koko ruudulla</span>' +
-      (touch ? '<small>' + (cfg.orient === 'landscape' ? 'Käännä puhelin vaaka-asentoon' : 'Pidä puhelin pystyssä') + '</small>' : '') + '</span>';
+    // a game with a language choice carries it in its lang attribute
+    function sv() { return root.getAttribute('lang') === 'sv'; }
+    function playText() {
+      var txt = sv() ? 'Spela på hela skärmen' : 'Pelaa koko ruudulla';
+      play.setAttribute('aria-label', txt);
+      play.innerHTML = '<span class="peli-play-pill"><span class="peli-play-icon">▶</span><span>' + txt + '</span>' +
+        (touch ? '<small>' + turnText('Pidä puhelin pystyssä') + '</small>' : '') + '</span>';
+    }
+    function turnText(portrait) { return cfg.orient !== 'landscape' ? portrait : sv() ? 'Vänd telefonen på sidan' : 'Käännä puhelin vaaka-asentoon'; }
+    playText();
     wrap.appendChild(play);
     play.addEventListener('click', enter);
 
@@ -186,11 +195,17 @@
     // on the desktop the hint is the game's own keyboard help
     var keysEl = root.querySelector('.vmi-keys, .fipo-keys');
     var hint = document.createElement('div'); hint.className = 'peli-hint';
-    hint.textContent = touch ? cfg.hint : (keysEl ? keysEl.textContent.replace(/\s*Kosketus[^.]*\.?/g, '').trim() + ' Esc palaa blogiin.' : 'Esc palaa blogiin.');
+    function hintText() {
+      var esc = sv() ? 'Esc går tillbaka till bloggen.' : 'Esc palaa blogiin.';
+      hint.textContent = touch ? cfg.hint || '' : (keysEl ? keysEl.textContent.replace(/\s*Kosketus[^.]*\.?/g, '').trim() + ' ' + esc : esc);
+    }
+    hintText();
     root.appendChild(hint);
     var rotate = document.createElement('div'); rotate.className = 'peli-rotate';
-    rotate.innerHTML = '<span>📱↻</span>' + (cfg.orient === 'landscape' ? 'Käännä puhelin vaaka-asentoon' : 'Käännä puhelin pystyasentoon');
+    function rotateText() { rotate.innerHTML = '<span>📱↻</span>' + turnText('Käännä puhelin pystyasentoon'); }
+    rotateText();
     root.appendChild(rotate);
+    root.addEventListener('peli-kieli', function () { playText(); hintText(); rotateText(); });
 
     Object.defineProperty(window, 'gameViewportHeight', { configurable: true, get: function () {
       if (on) return Math.max(160, wrap.clientHeight - othersH() - 6) + 110;
@@ -213,7 +228,7 @@
       savedScale = window.gameMaxScale; window.gameMaxScale = 8;
       emit(true);
       [60, 400, 900, 1500].forEach(function (ms) { setTimeout(relayout, ms); }); // full-screen animations take a moment
-      if (touch || !X) { hint.classList.add('show'); clearTimeout(hintT); hintT = setTimeout(function () { hint.classList.remove('show'); }, 4500); }
+      if (touch ? !cfg.bare : !X) { hint.classList.add('show'); clearTimeout(hintT); hintT = setTimeout(function () { hint.classList.remove('show'); }, 4500); }
       if (!X && start && !cfg.noAutoStart) setTimeout(function () { start.click(); canvas.focus({ preventScroll: true }); }, 120);
       else setTimeout(function () { canvas.focus({ preventScroll: true }); }, 120);
     }

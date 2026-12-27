@@ -273,6 +273,12 @@ html .peli-vaaka .peli-tools.peli-over select { font-size: 1.4rem; }
 .peli-rotate span { font-size: 4.5rem; }
 @media (orientation: portrait) { .peli-touch .peli-vaaka[data-orient="landscape"] .peli-rotate { display: flex; } }
 @media (orientation: landscape) and (max-height: 560px) { .peli-touch .peli-vaaka[data-orient="portrait"] .peli-rotate { display: flex; } }
+/* quizzes on phones: no start button or score panel, only small exit and sound buttons beside the board */
+.peli-touch .peli-bare .vmi-side, .peli-touch .peli-bare .peli-tools.peli-main { display: none !important; }
+html.peli-touch .peli-vaaka.peli-bare[data-orient="landscape"] .vmi-board-wrap { right: calc(56px + env(safe-area-inset-right)); }
+html.peli-touch .peli-vaaka.peli-bare[data-orient="landscape"] .peli-tools.peli-corner { width: 44px; right: max(6px, env(safe-area-inset-right)); }
+html.peli-touch .peli-vaaka.peli-bare[data-orient="landscape"] .peli-tools.peli-corner button { width: 44px; min-height: 44px; font-size: 1.7rem; }
+@media (max-width: 760px) { .peli-bare .vmi-side { display: none !important; } }
 /* portrait full screen: tools across the top, board below */
 html .peli-vaaka[data-orient="portrait"] .vmi-board-wrap, html .peli-vaaka[data-orient="portrait"] .fipo-board-wrap {
   top: calc(66px + env(safe-area-inset-top)); right: env(safe-area-inset-right); bottom: env(safe-area-inset-bottom); }
@@ -286,3 +292,5 @@ html.peli-mouse .peli-vaaka[data-orient="portrait"] .vmi-board-wrap, html.peli-m
 .peli-mouse .peli-vaaka .vmi-side, .peli-mouse .peli-vaaka .fipo-side { display: block !important; position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
   width: 250px !important; max-height: calc(100% - 24px); overflow: auto; margin: 0; padding: 14px 16px; border-radius: 12px; background: #fff; }
 .peli-host { position: static; margin: 0; padding: 0; max-width: none; background: none; }
+/* the theme's tilted paper shadows would make the page wider than a phone screen */
+.gfull-main:before, .gfull-main:after, .peli-host:before, .peli-host:after, .peli-x-page .post-full-content:before, .peli-x-page .post-full-content:after { display: none !important; }

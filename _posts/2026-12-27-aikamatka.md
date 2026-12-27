@@ -11,7 +11,7 @@ tags:
 
 Kuinka hyvin tunnet Helsingin 1950-luvulla? Entä Tampereen 1980-luvulla? Tässä visassa valitaan ensin paikka ja vuosikymmen, ja sitten vastataan kahteentoista kysymykseen. Ensimmäinen on sadan euron arvoinen, viimeinen miljoonan.
 
-Joka aiheesta on 120 kysymystä, yhteensä siis 840. Ne on järjestetty helpoista vaikeisiin, ja peli arpoo kullekin portaalle yhden kymmenestä. Alkupäässä pärjää yleistiedolla. Loppupäässä auttaa, jos on ollut paikalla.
+Joka aiheesta on 120 kysymystä, yhteensä siis 840. Ne on järjestetty helpoista vaikeisiin, ja peli arpoo kullekin portaalle yhden kymmenestä. Alkupäässä pärjää yleistiedolla. Loppupäässä auttaa, jos on ollut paikalla. Visan voi pelata suomeksi tai ruotsiksi, *också på svenska*. Kielen voi vaihtaa alkuvalikossa tai S-näppäimellä.
 
 {% include pelit/aikamatka.html %}
 

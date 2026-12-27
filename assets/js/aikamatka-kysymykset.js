@@ -930,7 +930,7 @@ window.AIKAMATKA = [
     "Kuinka monta pistettä Käärijä sai yleisöltä finaalissa 2023?|376|243|340|439|Ammattiraadit antoivat Käärijälle 150 pistettä.",
     // 12
     "Kuka oli Suomen Nato-lähettiläs, joka jätti jäsenhakemuksen 18.5.2022?|Klaus Korhonen|Mikko Hautala|Piritta Asunmaa|Jarmo Viinanen|Hakemuksen vastaanotti Jens Stoltenberg.",
-    "Kenen kappale Looking Back valittiin peruttuihin Euroviisuihin 2020?|Aksel Kankaanrannan|Erika Vikmanin|Tika Liljan|Sansan|Vikman jäi Cicciolinalla toiseksi.",
+    "Kenen kappale Looking Back valittiin peruttuihin Euroviisuihin 2020?|Aksel Kankaanrannan|Erika Vikmanin|Tikan|Sansan|Vikman jäi Cicciolinalla toiseksi.",
     "Mikä oli Turkin parlamentin äänestystulos Suomen Nato-jäsenyydestä?|276–0|182–6|301–12|254–31|Unkarin tulos oli 182–6.",
     "Millä äänin Helsingin valtuusto hyväksyi Kruunusiltojen jatkon 2021?|71–8|64–14|49–36|80–5|Lopullinen päätös tehtiin 25.8.2021.",
     "Mikä oli Suomen väkiluku vuoden 2025 lopussa?|5 656 900|5 533 793|5 603 851|5 701 200|Naisia oli noin 53 000 enemmän kuin miehiä.",
