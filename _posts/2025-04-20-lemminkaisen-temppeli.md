@@ -9,6 +9,7 @@ tags:
   - Ior Bock
   - Lemminkäisen Temppeli
   - Sipoo
+  - nähtävyys
 ---
 
 Ior Bockin omalaatuisissa tarinoissa Sipoon Gumbostrand on lähes maailman napa: keskeinen paikka

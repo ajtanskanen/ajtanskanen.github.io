@@ -86,7 +86,7 @@
       { id: 'kehy', t: 'Kehitysyhteistyötä leikataan', e: 150, p: 'PS+2 KOK+1 VIHR-2 VAS-2 SDP-1 KD-1 RKP-1' },
       { id: 'elakevero', t: 'Eläketulon veronkevennykset perutaan', e: 200, p: 'VIHR+1 KESK-2 PS-1 KD-1 SDP-1' },
       { id: 'elakeindeksi', t: 'Eläkkeiden indeksikorotusta leikataan', e: 400, n: 'Työeläkelaitokset kuuluvat julkisyhteisöihin, joten eläkemenojen leikkaus pienentää julkisia nettomenoja.', p: 'KOK+1 LIIK+1 PS-2 KESK-2 KD-2 SDP-2 VAS-2 RKP-1' },
-      { id: 'yeltyel', t: 'Yrittäjien eläkevakuutus (YEL) yhdistetään työntekijöiden TyEL:iin', e: 300, n: 'Kelpaa, kun yrittäjien eläkemaksut nousevat. Valtion YEL-osuuden siirto eläkelaitoksille ei pienennä julkisia nettomenoja.', p: 'SDP+1 VAS+1 VIHR+1 KOK-1 KESK-1 LIIK-2' },
+      { id: 'yeltyel', t: 'Yrittäjien eläkevakuutus (YEL) yhdistetään työntekijöiden TyEL:iin', e: 700, real: 30, off: 'YEL:n ja TyEL:n yhdistämisestä 670 M€', n: 'Säästö on nimellisesti 700 M€, mutta polulla lasketaan vain 30 M€. Valtion YEL-osuuden siirto eläkelaitoksille ei pienennä julkisia nettomenoja.', p: 'SDP+1 VAS+1 VIHR+1 KOK-1 KESK-1 LIIK-2' },
       { id: 'puolustus', off: 'puolustusmenot (poikkeuslauseke)', t: 'Puolustusmenoja lisätään kohti kolmea prosenttia', e: -300, real: 0, n: 'EU:n kansallinen poikkeuslauseke sallii puolustusmenojen lisäyksen 2025–2028, joten sitä ei lasketa nettomenopolussa.', p: 'KOK+2 PS+2 KD+1 RKP+1 VAS-2 VIHR-1' },
       { id: 'dynaamiset', off: 'dynaamiset vaikutukset', t: 'Työllisyystoimien dynaamiset vaikutukset lasketaan mukaan', e: 500, real: 0, n: 'Nettomenopolussa lasketaan vain harkinnanvaraiset meno- ja tulopäätökset. Dynaamisia vaikutuksia ei hyväksytä.', p: 'KOK+1 PS+1 SDP+1 KESK+1 RKP+1 KD+1 LIIK+1' }
     ] }
@@ -459,9 +459,10 @@
       }
       var lbl = meur(m.e) + (m.real !== undefined ? '*' : '');
       text(lbl, r.x + r.w - 10, r.y + r.h / 2 + 5, 14, '800', m.e > 0 ? '#5fd3c6' : '#ff8fa3', 'right');
+      if (m.real) text('polulla ' + meur(m.real), r.x + r.w - 10, r.y + r.h - 3, 9, '700', '#f2b134', 'right');
       text(String(i + 1), r.x + r.w - 10, r.y + 11, 8, '600', 'rgba(255,255,255,0.35)', 'right');
     });
-    if (tb.m.some(function (m) { return m.real !== undefined; })) text('* ei lasketa nettomenopolussa', 20, 360, 10, '500', '#9fb3c8');
+    if (tb.m.some(function (m) { return m.real !== undefined; })) text(tb.m.some(function (m) { return m.real; }) ? '* ei lasketa nettomenopolussa tai lasketaan vain osin' : '* ei lasketa nettomenopolussa', 20, 360, 10, '500', '#9fb3c8');
     // satisfaction
     text('Tyytyväisyys', mx, 66, 11, '700', '#9fb3c8');
     text('★ pääministeri', mx + mw, 66, 9, '600', '#9fb3c8', 'right');
@@ -499,7 +500,7 @@
     var y = 96;
     text('Nettomenopolku 2028', 60, y, 13, '700', '#9fb3c8');
     text(mrd(r.real) + ' / 3,0 mrd €', 580, y, 15, '800', r.real >= TARGET ? '#5fd3c6' : '#ff6b8b', 'right');
-    if (r.off.length) fitText('Ei laskettu: ' + r.off.map(function (id) { return M[id].off; }).join(', ') + '.', 60, y + 6, 520, 18, 11, '500', '#f2b134', 'left');
+    if (r.off.length) fitText('Ei laskettu: ' + r.off.map(function (id) { return M[id].off; }).join(', ') + '.', 60, y + 4, 520, 24, 11, '500', '#f2b134', 'left');
     text('Paikat', 60, y + 40, 13, '700', '#9fb3c8');
     text(r.seats + ' / 200', 580, y + 40, 15, '800', r.seats >= 101 ? '#5fd3c6' : '#ff6b8b', 'right');
     text('Hallituspuolueet', 60, y + 68, 13, '700', '#9fb3c8');

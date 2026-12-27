@@ -1,0 +1,29 @@
+<div id="aikamatka" class="vmi-game aikamatka-game" markdown="0">
+  <div class="vmi-board-wrap aikamatka-board-wrap">
+    <canvas class="vmi-board aikamatka-board" tabindex="0" aria-label="Pelinäkymä: aiheen valinta, visakysymys ja neljä vastausvaihtoehtoa"></canvas>
+    <p class="vmi-msg aikamatka-msg" role="status" aria-live="polite"></p>
+  </div>
+  <div class="vmi-side">
+    <button type="button" class="fipo-btn fipo-start aikamatka-start">Valitse aihe</button>
+    <button type="button" class="fipo-btn aikamatka-sound" aria-label="Ääni päälle tai pois" aria-pressed="true">🔊 Ääni</button>
+    <table class="vmi-table vmi-stats">
+      <tbody>
+        <tr><th scope="row">Aihe</th><td class="aikamatka-topic">–</td></tr>
+        <tr><th scope="row">Kysymys</th><td class="aikamatka-q">–</td></tr>
+        <tr><th scope="row">Potti</th><td class="aikamatka-pot">–</td></tr>
+        <tr><th scope="row">Varma taso</th><td class="aikamatka-safe">–</td></tr>
+        <tr><th scope="row">Paras</th><td class="aikamatka-best">–</td></tr>
+      </tbody>
+    </table>
+    <div class="vmi-pad">
+      <button type="button" class="fipo-btn" data-ans="0">A</button>
+      <button type="button" class="fipo-btn" data-ans="1">B</button>
+      <button type="button" class="fipo-btn" data-ans="2">C</button>
+      <button type="button" class="fipo-btn" data-ans="3">D</button>
+    </div>
+    <p class="vmi-keys">Valitse aihe näppäimillä 1–7, numero 8 arpoo sen. Vastaa näppäimillä A–D ja lukitse Enterillä. K karsii kaksi väärää, P kysyy paikalliselta, H tekee aikahypyn ja L lopettaa. M vaihtaa äänen.</p>
+  </div>
+</div>
+
+<script src="/assets/js/aikamatka-kysymykset.js" defer></script>
+<script src="/assets/js/aikamatka.js" defer></script>
