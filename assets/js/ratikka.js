@@ -83,31 +83,10 @@
   var best = load('ratikka-best'), seen = load('ratikka-seen');
 
   // ---------- sound ----------
-  var AC = null, soundOn = true;
+  var sfx = window.visaAanet('tram'), soundOn = true; // visa-aanet.js
   try { soundOn = localStorage.getItem('ratikka-sound') !== '0'; } catch (e) { /* ignore */ }
-  function audio() {
-    if (!AC) { var C = window.AudioContext || window.webkitAudioContext; if (C) { try { AC = new C(); } catch (e) { AC = null; } } }
-    if (AC && AC.state === 'suspended') AC.resume();
-    return AC;
-  }
-  function tone(freq, dur, type, vol, slideTo, delay) {
-    if (!soundOn) return; var a = audio(); if (!a) return;
-    var t0 = a.currentTime + (delay || 0), o = a.createOscillator(), g = a.createGain();
-    o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t0);
-    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
-    g.gain.setValueAtTime(vol || 0.12, t0); g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
-    o.connect(g); g.connect(a.destination); o.start(t0); o.stop(t0 + dur + 0.05);
-  }
-  var sfx = {
-    pick: function () { tone(520, 0.08, 'triangle', 0.1); },
-    lock: function () { tone(220, 0.9, 'sawtooth', 0.05, 180); tone(330, 0.9, 'triangle', 0.05, 300); },
-    right: function () { [523, 659, 784, 1047].forEach(function (f, i) { tone(f, 0.25, 'triangle', 0.12, null, i * 0.09); }); },
-    wrong: function () { tone(300, 0.5, 'sawtooth', 0.1, 120); tone(200, 0.6, 'square', 0.05, 90, 0.1); },
-    life: function () { tone(700, 0.12, 'sine', 0.1, 1000); },
-    win: function () { [523, 659, 784, 1047, 784, 1047, 1319].forEach(function (f, i) { tone(f, 0.3, 'triangle', 0.13, null, i * 0.12); }); }
-  };
   function setSound(on) {
-    soundOn = on; try { localStorage.setItem('ratikka-sound', on ? '1' : '0'); } catch (e) { /* ignore */ }
+    soundOn = on; sfx.setOn(on); try { localStorage.setItem('ratikka-sound', on ? '1' : '0'); } catch (e) { /* ignore */ }
     if (soundBtn) { soundBtn.textContent = (on ? '🔊 ' : '🔇 ') + tx.sound; soundBtn.setAttribute('aria-pressed', on ? 'true' : 'false'); }
   }
 
@@ -145,12 +124,12 @@
 
   // ---------- game flow ----------
   function menu() {
-    clearTimeout(lockTimer); state = 'menu'; topic = null; hover = -1;
+    clearTimeout(lockTimer); sfx.hush(); state = 'menu'; topic = null; hover = -1;
     say(tx.mMenu);
     hud();
   }
   function newGame(tp) {
-    audio(); clearTimeout(lockTimer);
+    clearTimeout(lockTimer); sfx.hush(); sfx.start();
     topic = tp || TOPICS[Math.floor(Math.random() * TOPICS.length)];
     step = 0; tramX = 30; lifes = [true, true, true]; result = null;
     ask();
@@ -174,15 +153,16 @@
   function lock() {
     if (state !== 'ask' || sel < 0) return;
     if (sel === 4) { finish('stopped'); return; }
-    state = 'lock'; sfx.lock();
-    lockTimer = setTimeout(reveal, (1.2 + step * 0.07) * 1000); // the suspense grows with the prize
+    var wait = 1.2 + step * 0.07;
+    state = 'lock'; sfx.lock(wait, step);
+    lockTimer = setTimeout(reveal, wait * 1000); // the suspense grows with the prize
     say(tx.mLock);
   }
   function reveal() {
     if (state !== 'lock') return;
     var ok = sel === rightSlot();
     state = 'reveal'; revealAt = performance.now(); result = ok ? 'right' : 'wrong';
-    if (ok) { sfx.right(); say(tx.mRight + fmt(PRIZES[step]) + '. ' + cur.e); }
+    if (ok) { sfx.right(step, SAFE[step]); say(tx.mRight + fmt(PRIZES[step]) + '. ' + cur.e); }
     else { sfx.wrong(); say(tx.mWrong + cur.a[cur.c] + '. ' + cur.e); }
   }
   function next() {
@@ -196,7 +176,7 @@
   function finish(how) {
     state = 'over'; result = how; endT = performance.now();
     prize = how === 'won' ? PRIZES[PRIZES.length - 1] : how === 'stopped' ? banked() : safePrize();
-    if (how === 'won') sfx.win();
+    if (how === 'won') sfx.win(); else if (how === 'stopped') sfx.stop();
     if (prize > (best[topic.id] || 0)) { best[topic.id] = prize; save('ratikka-best', best); }
     say(how === 'won' ? tx.mWon : (how === 'stopped' ? tx.mStop : tx.mOver) + fmt(prize) + '.');
     hud();
@@ -205,7 +185,7 @@
   // ---------- aids ----------
   function useLife(i) {
     if (state !== 'ask' || !lifes[i]) return;
-    lifes[i] = false; sfx.life();
+    lifes[i] = false; sfx.life(i);
     if (i === 0) {
       var right = rightSlot(), wrong = [0, 1, 2, 3].filter(function (s) { return s !== right; });
       shuffle(wrong).slice(0, 2).forEach(function (s) { removed[s] = true; });
@@ -467,7 +447,7 @@
     if (state !== 'ask') return;
     if (s < 4 && removed[s]) return;
     if (sel === s) { lock(); return; }
-    sel = s; sfx.pick();
+    sel = s; sfx.pick(s);
   }
   function at(e) { var r = canvas.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; }
   function signAt(p) { for (var i = 0; i < 8; i++) if (inside(signRect(i), p[0], p[1])) return i; return -1; }
