@@ -1,4 +1,4 @@
-/* Ratikalla miljoonaan: seven Helsinki districts, 120 questions each, from easy to hard.
+/* Spåralla miljoonaa: seven Helsinki districts, 120 questions each, from easy to hard.
    One line per question: question | right answer | wrong | wrong | wrong | explanation.
    The game draws one question from each block of ten, so line order sets the difficulty. */
 window.RATIKKA = [

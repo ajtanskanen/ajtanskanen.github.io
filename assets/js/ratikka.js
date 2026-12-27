@@ -1,4 +1,4 @@
-/* Ratikalla miljoonaan: pick a Helsinki district and its decade, then ride twelve stops to a million.
+/* Spåralla miljoonaa: pick a Helsinki district and its decade, then ride twelve stops to a million.
    Each topic has 120 questions from easy to hard (ratikka-kysymykset.js). Stop n draws one question at random
    from the n:th block of ten. Two stops are safe levels, three aids help once each, and you may stop at any point.
    The game flow follows aikamatka.js. */
@@ -342,7 +342,7 @@
   }
   function drawMenu() {
     ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-    ctx.fillStyle = '#f2b134'; ctx.font = '900 36px ' + FONT; ctx.fillText('Ratikalla miljoonaan', W / 2, 48);
+    ctx.fillStyle = '#f2b134'; ctx.font = '900 36px ' + FONT; ctx.fillText('Spåralla miljoonaa', W / 2, 48);
     ctx.fillStyle = '#fff'; ctx.font = '600 16px ' + FONT;
     ctx.fillText(COVER ? '7 kaupunginosaa, 12 kysymystä, 1 miljoona' : (window.peliX ? 'Napauta kylttiä aloittaaksesi' : 'Valitse kaupunginosa') + '. 12 pysäkkiä vie miljoonaan.', W / 2, 78);
     for (var i = 0; i < 8; i++) drawSign(i);
