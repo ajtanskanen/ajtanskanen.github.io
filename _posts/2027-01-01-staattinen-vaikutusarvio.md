@@ -4,7 +4,7 @@ date: 2027-01-01
 permalink: /posts/2027/01/staattinen-vaikutusarvio/
 image: /images/vaikutusarvio/kansi.jpg
 largeimage: /images/vaikutusarvio/kansi.jpg
-summary: 'Blogi | Staattista vaikutusarviota pidetään usein luotettavana, koska siinä ei arvioida ihmisten käyttäytymistä. Nolla on kuitenkin myös oletus ja usein oletus myös oletuksista epäuskottavin. Jos ihmisten käyttäytyminen ei oikeasti muutu, on kyse dynaamisesta vaikutusarviosta, ei staattisesta.'
+summary: 'Blogi | Staattista vaikutusarviota pidetään usein luotettavana, koska siinä ei arvioida ihmisten käyttäytymistä. Nolla on kuitenkin myös oletus ja usein oletus myös oletuksista epäuskottavin.'
 tags:
   - vaikutusarviointi
   - julkinen talous
@@ -12,7 +12,8 @@ tags:
   - sosiaaliturva
 ---
 
-Kun hallitus ehdottaa, että veroja tai sosiaaliturvan etuuksia muutetaan, vaikutuksia arvioidaan usein kahdella tavalla. Toinen on staattinen arvio, jossa ei huomioida ihmisten käyttäytymisen muutosta. Arviota pidetään usein luotettavana, koska siinä ei arvioida käyttäytymistä. Toinen on dynaaminen arvio, jossa huomioidaan ihmisten käyttäytymisen muutos. Lukua pidetään usein tulkinnanvaraisena tai jopa poliittisena.
+Kun hallitus ehdottaa, että veroja tai sosiaaliturvan etuuksia muutetaan, vaikutuksia arvioidaan usein kahdella tavalla. Toinen on staattinen arvio, jossa ei huomioida ihmisten käyttäytymisen muutosta. Arviota pidetään usein luotettavana, koska siinä ei arvioida käyttäytymistä. Toinen on dynaaminen arvio, jossa huomioidaan ihmisten käyttäytymisen muutos. Lukua pidetään usein tulkinnanvaraisena tai jopa poliittisena. 
+
 Jako on harhaanjohtava. Jokainen vaikutusarvio sisältää oletuksen siitä, miten ihmiset reagoivat. Staattisessa arviossa oletus on, etteivät he reagoi lainkaan. Jos näin olettaa, pitää se sanoa ääneen.
 
 ## Nolla on myös oletus
@@ -50,6 +51,9 @@ Sama koskee menoja. Etuusleikkauksen säästö voi kasvaa, jos ihmiset työllist
 Nollaoletuksella on yksi vahva puolustus: se on kaikille sama ja helppo tarkistaa. Käyttäytymisvaikutusten koko on aidosti epävarma, ja usein tutkimustulokset vaihtelevat. Jos oletuksen saa valita vapaasti, melkein minkä tahansa uudistuksen voi laskea maksamaan itsensä takaisin.
 
 Huoli dynaamisten vaikutusten epävarmuudesta on perusteltu. Siitä ei kuitenkaan seuraa, että epävarma luku pitäisi korvata nollalla. Siitä seuraa, että epävarmuus arvioissa pitää näyttää ja perustella. Tieteellisestä kirjallisuudesta löytyy usein kokeellisia arvioita käyttäytymisvaikutuksen suuruudesta. Vain tekemällä arvion käyttäytymisen muutoksesta voi tehdä luotettavia vaikutusarvioita. 
+
+Dynaamisissa vaikutuksissa lisävaikeus tulee tarkastelun ajankohdasta. Ihmiset voivat muuttaa käyttäytymistään jo ennen lainsäädännön voimaantuloa, jos tietävät tulevasta muutoksesta. Tai he voivat muuttaa
+käyttäytymistään vasta pitkän ajan päästä lakien voimaantultua. Tämä vaikeuttaa käyttäytymisvaikutusten arviointia. Mutta myös tähän pätee sama kuin aiempaan: silmien sulkeminen käyttäytymismuutokselta ei tuota luotettavaa vaikutusarviota.
 
 ## Mitä pitäisi tehdä?
 
